@@ -7,7 +7,7 @@ colors
 animalsHome
 "kot","pies","ryba","chomik","papuga","krowa","koń","kaczka","osioł","kura","świnia","owca","kogut","indyk","koza","gęś","ptak","ślimak","motyl","mucha","mysz","pszczoła","królik","komar","szczur"
 animalsWild
-"lew","słoń","wilk","lis","żaba","tygrys","niedźwiedź","wąż","żyrafa","zebra","kangur","delfin","wieloryb","rekin","orzeł","sowa","jeleń","sarna","hipopotam","nosorożec","żółw","jeż","łoś"
+"lew","słoń","wilk","lis","żaba","tygrys","niedźwiedź","wąż","żyrafa","zebra","kangur","delfin","wieloryb","rekin","orzeł","sowa","jeleń","sarna","hipopotam","nosorożec","żółw","jeż","łoś","bocian","kapibara"
 animalWords
 "zwierzę","zwierzak_domowy","szczekać","miauczeć","głaskać","dziki","oswojony","futro","sierść","pióra","łapa","ogon","skrzydło","rżeć","muczeć","beczeć","kwakać","ryczeć","róg","kieł","pazur","grzywa","polować","wysiadywać jaja","znosić jaja","stado","gniazdo","nora"
 kitchen

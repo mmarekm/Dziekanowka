@@ -1,15 +1,16 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
-<div class="lasJezioroWidok widok rel">
-    <div class="abs jezioroDoLas"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.LasIntro)" class="wyroznionyGuzik" disabled="@(lowienie)"><img src='img/teren/las/jezioroDoLas.png' /></button></div>
-    <div class="abs jezioroDoRodzinaRybakow"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.LasRodzinaRybakow)" class="wyroznionyGuzik" disabled="@(lowienie)"><img src='img/teren/las/jezioroDoRodzinaRybakow.png' /></button></div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/teren/las/lasJezioroWidok.mp4" type="video/mp4" /></video>
+    <div class="abs jezioroDoLas" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.LasIntro)" disabled="@(lowienie)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs jezioroDoRodzinaRybakow" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.LasRodzinaRybakow)" disabled="@(lowienie)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs jezioroNaRyby @(Gracz.Monety > 1 && !lowienie ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="NaRyby"></div>
     @foreach (var ryba in ryby)
     {
-        <div class="abs lRybJezioro l@(ryba)Jezioro">@Gracz.Ryba(ryba).Ilosc</div>
+        <div class="abs lRybJezioro dCenter l@(ryba)Jezioro"><img class="obrazekJakTrzeba" src="img/przedmioty/ryby/@(ryba).png" />@Gracz.Ryba(ryba).Ilosc</div>
     }
-    <div class="abs lMonetLasJezioro">@Gracz.Monety</div>
+    <div class="abs dCenter lMonetLasJezioro">@Gracz.Monety<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /></div>
     @if (lowienie)
     {
         <div class="abs jezioroLowienie">

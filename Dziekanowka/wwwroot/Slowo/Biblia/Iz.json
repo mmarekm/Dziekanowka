@@ -7,7 +7,10 @@
 		"14": "Dni nowiu i świąt waszych na wskroś już nie cierpię, stały Mi się ciężarem, już nie mogę ich znieść.",
 		"15": "Gdy wyciągniecie do Mnie swe ręce, zasłonię przed wami moje oczy, choćbyście mnożyli modły, Ja ich nie wysłucham. Ręce wasze są pełne krwi!",
 		"16": "Obmyjcie się! Oczyśćcie! Usuńcie sprzed mojego oblicza zło waszych niecnych czynów. Przestańcie czynić źle!",
-		"17": "Uczcie się czynić dobrze! Szukajcie tego, co prawe! Poskramiajcie ciemięzcę, brońcie prawa sieroty, stawajcie w obronie wdowy!"
+		"17": "Uczcie się czynić dobrze! Szukajcie tego, co prawe! Poskramiajcie ciemięzcę, brońcie prawa sieroty, stawajcie w obronie wdowy!",
+		"18": "Chodźcie, rozsądźmy – mówi Pan. Choćby wasze grzechy były jak szkarłat – nad śnieg wybieleją. Choćby były czerwone jak purpura – staną się białe jak wełna.",
+		"19": "Jeżeli naprawdę posłuchacie, będziecie zażywali dóbr ziemi.",
+		"20": "Lecz jeśli będziecie trwać w uporze – miecz was wytępi”. Tak orzekły usta Pana!"
 	},
 	"2": {
 		"2": "Tak będzie przy końcu czasów: Góra świątyni Pana będzie utwierdzona jako pierwsza między górami i wyniesiona ponad wzgórza. Popłyną do niej wszystkie narody,",
@@ -305,12 +308,31 @@
 		"7": "wprowadzę na moją górę świętą i napełnię radością w moim domu modlitwy. Ich całopalenia i ofiary będą Mi miłe na moim ołtarzu. Bo dom mój będzie nazwany domem modlitwy dla wszystkich narodów!”."
 	},
 	"58": {
+		"1": "Wołaj donośnie, nie ustawaj! Podnoś głos jak dźwięk rogu i oznajmij mojemu ludowi jego występki, domowi Jakuba jego grzechy.",
+		"2": "To Mnie szukają każdego dnia i gorliwie zdobywają wiedzę o mych drogach, jak naród, który czyni sprawiedliwość i nie porzuca praw swojego Boga. Proszą mnie o sprawiedliwe sądy, gorliwie starają się być blisko Boga.",
+		"3": "„Dlaczego pościliśmy, a Ty nie wejrzałeś, umartwialiśmy się, a nie zwracałeś uwagi?”. Oto w dniu waszego postu załatwiacie swoje sprawy i wykorzystujecie swych pracowników.",
+		"4": "Oto pościcie wśród waśni i sporów, bijecie niegodziwą pięścią. Nie pośćcie tak jak dzisiaj, jeśli chcecie, aby wasz głos był słyszany w górze!",
+		"5": "Czyż post, jakiego pragnę, to dzień, w którym człowiek się umartwia? Czyż jest nim zwieszenie głowy jak trzcina albo leżenie w worze i popiele? Czyż coś takiego możesz nazwać postem i dniem miłym Panu?",
+		"6": "Lecz taki jest post, którego pragnę: zdjąć kajdany bezprawia, rozwiązać więzy jarzma, wyzwolić uciemiężonych, połamać wszelkie jarzmo;",
 		"6b": "zdjąć kajdany bezprawia, rozwiązać więzy jarzma, wyzwolić uciemiężonych, połamać wszelkie jarzmo;",
 		"7": "z głodnym dzielić się chlebem, przyjąć do domu biednych i bezdomnych, przyodziać nagiego, którego zobaczysz, i nie odwracać się od swoich bliskich!",
 		"8": "Wtedy jak jutrzenka zabłyśnie twoje światło i szybko zabliźnią się twe rany; twoja sprawiedliwość pójdzie przed tobą, a chwała Pana będzie bronić twych tyłów.",
 		"9": "Wtedy, gdy zawołasz, Pan odpowie, gdy wezwiesz pomocy, powie: „Oto jestem!”. Jeśli u siebie położysz kres uciskowi, przestaniesz wytykać palcem i mówić przewrotnie,",
+		"9a": "Wtedy, gdy zawołasz, Pan odpowie, gdy wezwiesz pomocy, powie: „Oto jestem!”.",
+		"9b": "Jeśli u siebie położysz kres uciskowi, przestaniesz wytykać palcem i mówić przewrotnie,",
 		"10": "z serca zatroszczysz się o głodnego i nasycisz człowieka zgnębionego, wówczas twoja światłość wzejdzie wśród ciemności, a twój mrok rozbłyśnie jak południe!",
-		"11": "Pan zawsze będzie cię prowadzić i nawet na pustyni nakarmi cię do syta. Odnowi twoje siły i uczyni cię jak nawodniony ogród i źródło, które nie wysycha."
+		"11": "Pan zawsze będzie cię prowadzić i nawet na pustyni nakarmi cię do syta. Odnowi twoje siły i uczyni cię jak nawodniony ogród i źródło, które nie wysycha.",
+		"12": "Odbudujecie pradawne ruiny, dźwigniecie fundamenty leżące w gruzach od pokoleń. Nazwą cię Odnowicielem zrujnowanych murów, który czyni ulice ponownie zamieszkałymi.",
+		"13": "Jeśli w szabat powstrzymasz swoje kroki, aby w mój święty dzień nie załatwiać swoich spraw; jeśli nazwiesz szabat rozkoszą i święty dzień Pana – chwalebnym; jeśli uczcisz go, rezygnując z podróży, załatwiania swoich spraw i ubijania interesów,",
+		"14": "wtedy znajdziesz swoją rozkosz w Panu! Wówczas zaprowadzę cię na wyżyny kraju i karmić cię będę dziedzictwem Jakuba, twego ojca. Tak orzekły usta Pana!"
+	},
+	"60": {
+		"1": "Powstań, zajaśniej, bo nadeszła twoja światłość i wzeszła nad tobą chwała Pana!",
+		"2": "Bo oto ciemność okrywa ziemię i mrok spowija narody, ale nad tobą wschodzi blask Pana i jawi się nad tobą Jego chwała!",
+		"3": "Narody pójdą do twojej światłości i królowie do blasku twojej jutrzenki.",
+		"4": "Podnieś oczy i spójrz dokoła! Wszyscy się gromadzą, przychodzą do ciebie. Twoi synowie przybywają z daleka, a twoje córki – jak dzieci są niesione na rękach.",
+		"5": "Na ten widok rozpromienisz się radością, a twoje serce przepełni wzruszenie, gdyż przez morze napłyną do ciebie bogactwa, tobie przypadnie majętność narodów.",
+		"6": "Zapełnisz się mnóstwem wielbłądów, dromaderami z Madianu i Efy. Wszystkie one przybędą do ciebie z Seby. Przyniosą złoto i kadzidło i będą z radością głosić chwałę Pana."
 	},
 	"61": {
 		"1": "Duch Pana Boga nade mną, bo Pan mnie namaścił, abym ubogim głosił dobrą nowinę. Posłał mnie, abym opatrzył rany złamanych na duchu, abym ogłosił więźniom wyzwolenie, a zniewolonych uczynił wolnymi,",

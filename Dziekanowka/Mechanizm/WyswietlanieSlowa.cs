@@ -177,10 +177,6 @@ namespace Dziekanowka.Mechanizm
         public static string[] PobierzDzis() => Klucz.TryGetValue(DateTime.Now.ToString("yyyyMMdd"), out var pliki) ? pliki : [];
         public static readonly Dictionary<string, string[]> Klucz = new()
         {
-            ["20261125"] = ["sr34zwII"],
-            ["20261126"] = ["cz34zwII"],
-            ["20261127"] = ["pt34zwII"],
-            ["20261128"] = ["sb34zwII"],
             ["20261129"] = ["Ndz1AdwB"],
             ["20261130"] = ["AndrzejaApostola"],
             ["20261201"] = ["wt1Adw"],
@@ -306,7 +302,31 @@ namespace Dziekanowka.Mechanizm
             ["20270331"] = ["SrWlk"],
             ["20270401"] = ["CzWlk"],
             ["20270402"] = ["PtWlk"],
-            ["20270403"] = ["SbWlk"]
+            ["20270403"] = ["SbWlk"],
+            ["20270404"] = ["Ndz2WlkB"],
+            ["20270405"] = ["ZwiastowaniePanskie"],
+            ["20270406"] = ["wt2Wlk"],
+            ["20270407"] = ["sr2Wlk", "JanaChrzcicielaDeLaSalle"],
+            ["20270408"] = ["cz2Wlk"],
+            ["20270409"] = ["pt2Wlk"],
+            ["20270410"] = ["sb2Wlk"],
+            ["20270411"] = ["Ndz3WlkB"],
+            ["20270412"] = ["pn3Wlk"],
+            ["20270413"] = ["wt3Wlk"],
+            ["20270414"] = ["sr3Wlk"],
+            ["20270415"] = ["cz3Wlk"],
+            ["20270416"] = ["pt3Wlk"],
+            ["20270417"] = ["sb3Wlk"],
+            ["20270418"] = ["Ndz4WlkB"],
+            ["20270419"] = ["pn4Wlk"],
+            ["20270420"] = ["wt4Wlk"],
+            ["20270421"] = ["sr4Wlk"],
+            ["20270422"] = ["cz4Wlk"],
+            ["20270423"] = ["WojciechaBiskupaMeczennikaPatronaPolski"],
+            ["20270424"] = ["sb4Wlk"],
+            ["20270425"] = ["Ndz5WlkB"],
+            ["20270426"] = ["pn5Wlk"],
+            ["20270427"] = ["wt5Wlk"]
         };
     };
 }

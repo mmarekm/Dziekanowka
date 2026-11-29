@@ -1,7 +1,8 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
-<div class="rodzinaRybakow@(nakarmieniRybacy ? "Je": "Czeka")Widok widok rel">
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/teren/las/rodzinaRybakow@(nakarmieniRybacy ? "Je" : "Czeka")Widok.mp4" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.LasJezioro)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs @KlasaPowitania"><img class="obrazekJakTrzeba" src="img/przedmioty/walutaTrzcina.png" /> @liczbaWygranychTrzcin <img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" /></div>
     @if (nakarmieniRybacy)

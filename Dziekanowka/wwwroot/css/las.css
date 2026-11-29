@@ -1,13 +1,4 @@
-﻿.lasJezioroWidok {
-    background-image: url('../img/teren/las/lasJezioroWidok.png');
-}
-.rodzinaRybakowJeWidok {
-    background-image: url('../img/teren/las/rodzinaRybakowJeWidok.png');
-}
-.rodzinaRybakowCzekaWidok {
-    background-image: url('../img/teren/las/rodzinaRybakowCzekaWidok.png');
-}
-.las2Widok {
+﻿.las2Widok {
     background-image: url('../img/teren/las/las2Widok.png');
 }
 .las3Widok {
@@ -258,26 +249,26 @@
 }
 .lRybJezioro {
     top: 90px;
-    width: 100px;
-    height: 60px;
+    width: 120px;
+    height: 80px;
     font-size: 59px;
-    text-align: center;
+    gap: 20px;
     color: yellow;
 }
 .llososJezioro {
     left: 30px;
 }
 .lpstragJezioro {
-    left: 210px;
+    left: 240px;
 }
 .lhalibutJezioro {
-    left: 390px;
+    left: 450px;
 }
 .lokonJezioro {
-    left: 540px;
+    left: 630px;
 }
 .lsledzJezioro {
-    left: 690px;
+    left: 810px;
 }
 .lMonetLasJezioro {
     color: wheat;
@@ -285,8 +276,8 @@
     left: 60px;
     width: 90px;
     height: 31px;
+    gap: 15px;
     font-size: 30px;
-    text-align: center;
 }
 .losowanaRyba img {
     transition: transform 0.15s ease;

@@ -73,6 +73,25 @@
 		"19": "Dźwięk rogu rozbrzmiewał coraz donośniej, Mojżesz zaś rozmawiał z Bogiem, a Bóg odpowiadał mu grzmiącym głosem.",
 		"20a": "Pan zstąpił na szczyt góry Synaj i wezwał tam również Mojżesza."
 	},
+	"20": {
+		"1": "Bóg wypowiedział wszystkie te słowa:",
+		"2": "„Ja jestem Panem, twoim Bogiem, który wyprowadził cię z ziemi egipskiej, gdzie byłeś niewolnikiem.",
+		"3": "Nie będziesz miał innych bogów oprócz Mnie.",
+		"4": "Nie zrobisz sobie bożka. I żadnej podobiźnie przedstawiającej to, co najwyżej na niebie, nisko na ziemi i w głębinach wód,",
+		"5": "nie będziesz oddawał czci ani nie oddasz się w niewolę. Ja jestem Panem, twoim Bogiem, Bogiem zazdrosnym. Za grzechy tych, którzy Mnie nienawidzą, wymierzam karę ich potomkom, nawet w trzecim i czwartym pokoleniu.",
+		"6": "Tym zaś, którzy Mnie miłują i przestrzegają moich przykazań, okazuję miłosierdzie do tysięcznego pokolenia.",
+		"7": "Nie będziesz wymawiał imienia Pana, twego Boga, bez szacunku, gdyż Pan nie pozostawi bez kary tego, kto wypowie Jego imię bez szacunku.",
+		"8": "Pamiętaj o dniu szabatu, aby należycie go świętować.",
+		"9": "Przez sześć dni będziesz wykonywał wszystkie swoje prace,",
+		"10": "lecz siódmy dzień jest szabatem dla Pana, twego Boga. W tym dniu nie podejmiesz żadnej pracy – ani ty, ani twój syn, ani twoja córka, ani twój sługa, ani twoja służąca, ani nawet bydło czy cudzoziemiec, który mieszka w twoim domu.",
+		"11": "W ciągu sześciu dni bowiem Pan uczynił niebo i ziemię, morze i wszystko, co w nich istnieje, a siódmego dnia odpoczął. Dlatego Pan pobłogosławił dzień szabatu i wyróżnił go jako święty.",
+		"12": "Czcij swojego ojca i matkę, abyś cieszył się długim życiem na ziemi, którą ci daje Pan, twój Bóg.",
+		"13": "Nie popełnisz morderstwa.",
+		"14": "Nie dopuścisz się cudzołóstwa.",
+		"15": "Nie będziesz kradł.",
+		"16": "Nie złożysz kłamliwego zeznania przeciwko swojemu bliźniemu.",
+		"17": "Nie będziesz pożądał dobytku swojego bliźniego. Nie będziesz pożądał jego żony, jego sługi, jego służącej, jego wołu, jego osła ani żadnej rzeczy, która należy do twojego bliźniego”."
+	},
 	"22": {
 		"20": "Nie będziesz dręczył ani uciskał cudzoziemca, gdyż i wy byliście cudzoziemcami w ziemi egipskiej.",
 		"21": "Nie skrzywdzisz wdowy ani sieroty.",
@@ -87,6 +106,16 @@
 		"21": "Miej wzgląd na niego i słuchaj jego głosu. Nie gardź nim, gdyż nie wybaczy wam waszych przewinień, bo występuje w moim imieniu.",
 		"22": "Jeśli będziesz pilnie słuchał jego głosu i spełnisz wszystkie moje słowa, stanę się wrogiem twoich wrogów i ciemięzcą tych, którzy ciebie ciemiężą.",
 		"23": "Mój anioł będzie cię prowadził i zawiedzie cię do kraju Amorytów, Chetytów, Peryzzytów, Kananejczyków, Chiwwitów, Jebusytów, a Ja ich wytracę."
+	},
+	"32": {
+		"7": "Pan przemówił wówczas do Mojżesza: „Zejdź zaraz, gdyż lud, który wyprowadziłeś z ziemi egipskiej, oddał się nieprawości.",
+		"8": "Zboczyli z drogi, którą im wskazałem. Zrobili sobie posąg cielca i padają przed nim na twarz; składają mu ofiary i mówią: «Izraelu, oto twój bóg, który cię wyprowadził z ziemi egipskiej»”.",
+		"9": "Pan mówił dalej do Mojżesza: „Przekonałem się, że to jest lud o twardym karku.",
+		"10": "Nie powstrzymuj mnie. Zapałam gniewem i zgładzę ich, a ciebie uczynię wielkim narodem”.",
+		"11": "Mojżesz jednak błagał w modlitwie Pana, swojego Boga: „Dlaczego, Panie, gniewasz się na swój lud, który wyprowadziłeś z ziemi egipskiej potężną mocą i wyciągniętym ramieniem?",
+		"12": "Dlaczego mieliby szydzić Egipcjanie: «Wyprowadził ich na ich własną zgubę, aby wytracić ich w górach i zgładzić z powierzchni ziemi!». Powstrzymaj swoją zapalczywość i zaniechaj zła, które ma spaść na twój lud.",
+		"13": "Wspomnij na twoje sługi – Abrahama, Izaaka i Izraela, którym przysiągłeś na samego siebie, że uczynisz ich potomstwo liczne jak gwiazdy na niebie, a całą tę ziemię obiecałeś dać im na wieczne dziedzictwo”.",
+		"14": "Pan zaniechał więc zła, które zamierzał zesłać na swój lud."
 	},
 	"34": {
 		"4b": "Wstał o świcie i wszedł na górę Synaj, jak mu Pan polecił, niosąc w dłoniach dwie kamienne tablice.",
