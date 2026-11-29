@@ -5,9 +5,6 @@
     height: 163px;
     z-index: 2;
 }
-.rzezniaWidok {
-    background-image: url('../img/budynki/rzezniaWidok.png');
-}
 .confirmRzeznia {
     bottom: 0;
     left: 0;
@@ -173,34 +170,34 @@
 }
 .guzikRzaznia {
     width: 120px;
-    height: 80px;
+    height: 70px;
     z-index: 3;
-    right: 65px;
+    right: 5px;
 }
 .kuraRzeznia {
-    top: 12px;
+    top: 2px;
 }
 .gesRzeznia {
-    top: 100px;
+    top: 80px;
 }
 .indykRzeznia {
-    top: 188px;
+    top: 174px;
 }
 .kaczkaRzeznia {
-    top: 276px;
+    top: 264px;
 }
 .krolikRzeznia {
     top: 360px;
 }
 .owcaRzeznia {
-    top: 457px;
+    top: 459px;
 }
 .kozaRzeznia {
-    top: 562px;
+    top: 577px;
 }
 .swiniaRzeznia {
-    top: 670px;
+    top: 687px;
 }
 .krowaRzeznia {
-    top: 775px;
+    top: 800px;
 }

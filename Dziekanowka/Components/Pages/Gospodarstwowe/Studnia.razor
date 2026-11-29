@@ -1,9 +1,10 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
-<div class="studniaWidok@(Gracz.PoziomBudynku("studnia")) widok rel">
-    <div class="abs liczbaMonetStudnia@(Gracz.PoziomBudynku("studnia"))">@Gracz.Monety</div>
-    <div class="abs guzikWyjsciaZeStudni@(Gracz.PoziomBudynku("studnia"))"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)" class="wyroznionyGuzik"><img src="img/budynki/confirmStudzienny@(Gracz.PoziomBudynku("studnia")).png" /></button></div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/budynki/studnia@(Gracz.PoziomBudynku("studnia")).mp4" type="video/mp4" /></video>
+    <div class="abs dCenter liczbaMonetStudnia@(Gracz.PoziomBudynku("studnia"))"><img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" />@Gracz.Monety</div>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs calaSzafaStudniarza@(Gracz.PoziomBudynku("studnia")) @(NieBedzieNalewane ? "nieMoznaKliknac" : "wyroznionyDiv wyroznionyZielonoDiv")" @onclick='async () => await NalejDoButelki(Gracz.PoziomBudynku("studnia"))'></div>
     <div class="abs pierwszyRzadButelekStudnia@(Gracz.PoziomBudynku("studnia"))">@RenderujPolke(0)</div>
     <div class="abs drugiRzadButelekStudnia@(Gracz.PoziomBudynku("studnia"))">@RenderujPolke(1)</div>

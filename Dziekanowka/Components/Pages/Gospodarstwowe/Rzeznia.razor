@@ -2,8 +2,9 @@
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
-<div class="rzezniaWidok widok rel">
-    <div class="abs confirmRzeznia"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)" class="wyroznionyGuzik"><img src="img/budynki/confirmRzeznia.png" /></button></div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/budynki/rzeznia.mp4" type="video/mp4" /></video>
+    <div class="abs confirmRzeznia" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs siekieraRzeznia @(Gracz.JestPrzedmiot("siekiera") ? "siekieraTrue" : "siekieraFalse")"><div class="abs lSiekierRzeznia">@Gracz.Przedmiot("siekiera").Ilosc</div></div>
     <div class="abs lZwierzatRzaznia lKurRzeznia">@Gracz.Zwierze("kura").Ilosc</div>
     <div class="abs lZwierzatRzaznia lGesiRzeznia">@Gracz.Zwierze("ges").Ilosc</div>
@@ -78,7 +79,15 @@
     }
     private async Task Ubij(string zwierz)
     {
-        if (!Gracz.JestPrzedmiot("siekiera") || (zwierz == "swinia" || zwierz == "krolik") ? Gracz.Zwierze(zwierz).Gotowe < 1 : !Gracz.JestZwierze(zwierz)) return;
+        if (!Gracz.JestPrzedmiot("siekiera")) return;
+        if (zwierz == "swinia" || zwierz == "krolik")
+        {
+            if (Gracz.Zwierze(zwierz).Gotowe < 1) return;
+        }
+        else
+        {
+            if (!Gracz.JestZwierze(zwierz)) return;
+        }
         ZwierzeGotowe(zwierz);
         Gracz.Przedmiot("siekiera").Ilosc--;
         Gracz.Zwierze(zwierz).Ilosc--;

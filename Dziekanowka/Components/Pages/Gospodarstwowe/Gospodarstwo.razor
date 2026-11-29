@@ -2,18 +2,19 @@
 @using Dziekanowka.Gracza
 @inject Dzwieki dzwieki
 @inject LadowanieGracza ladowanieGracza
-<div class="gospodarstwoWidok widok rel">
-    <div class="abs gospodarstwoUl @(Gracz.Statystyki.Bonusy.Contains("miodUl") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Miod"><img class="obrazekSieMiesci" src="img/teren/ul.png" /></div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/teren/gospodarstwo.mp4" type="video/mp4" /></video>
+    <div class="abs gospodarstwoUl niewidzialnyPrzycisk @(Gracz.Statystyki.Bonusy.Contains("miodUl") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Miod"><img class="obrazekSieMiesci" src="img/teren/ul.png" /></div>
     <div class="abs @KlasaPowitania"><img class="obrazekSieMiesci" src="img/zwierzyniec/miod.png" /></div>
-    <div class="abs doDomuGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomWiatrolap)" class="wyroznionyGuzik"><img src="img/teren/dom.png" /></button></div>
-    <div class="abs doGarazuGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Garaz)" class="wyroznionyGuzik"><img src="img/budynki/garaz.png" /></button></div>
-    <div class="abs garazGospodarczyGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.GarazGospodarczy)" class="wyroznionyGuzik"><img src='img/Budynki/garazGospodarczy@(Gracz.PoziomBudynku("garazGospodarczy")).png' /></button></div>
-    <div class="abs studniaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Studnia)" class="wyroznionyGuzik"><img src='img/Budynki/studnia@(Gracz.PoziomBudynku("studnia")).png' /></button></div>
-    <div class="abs zaBrameGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.ZaBrama)" class="wyroznionyGuzik"><img src='img/teren/zaBrameKlik.png' /></button></div>
-    <div class="abs doPrzetworniGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Przetwornia)" class="wyroznionyGuzik"><img src="img/budynki/przetwornia.png" /></button></div>
-    <div class="abs doRzezniGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Rzeznia)" class="wyroznionyGuzik"><img src="img/teren/doRzezni.png" /></button></div>
-    <div class="abs doStodolyGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Stodola)" class="wyroznionyGuzik"><img src="img/budynki/stodola.png" /></button></div>
-    <div class="abs doZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/teren/doZwierzyncaKlik.png"/></button></div>
+    <div class="abs doDomuGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomWiatrolap)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doGarazuGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Garaz)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs garazGospodarczyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.GarazGospodarczy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs studniaGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Studnia)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs zaBrameGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.ZaBrama)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doPrzetworniGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Przetwornia)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doRzezniGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Rzeznia)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doStodolyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Stodola)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doZwierzyncaGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     @if (poziomOgrodka > 0)
     {
         <div class="abs doOgrodekGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Ogrodek)" class="wyroznionyGuzik"><img class="obrazekContain" src="img/dom/ogrod/ogrod@(poziomOgrodka).png" /></button></div>
