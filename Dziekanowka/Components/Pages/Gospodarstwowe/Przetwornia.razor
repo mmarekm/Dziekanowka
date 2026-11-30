@@ -1,7 +1,8 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
-<div class="przetworniaWidok widok rel @(widok ? "" : "przygaszony")">
+<div class="widok powitanie rel @(widok ? "" : "przygaszony")">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/budynki/przetwornia.mp4" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs doMaselnicy" @onclick="() => maselnica = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs doSerowarni" @onclick="() => serowarnia = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk" ></button></div>
