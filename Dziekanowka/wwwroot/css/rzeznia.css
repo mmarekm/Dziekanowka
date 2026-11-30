@@ -41,6 +41,7 @@
     z-index: 2;
     text-align: center;
     right: 15px;
+    color: white;
 }
 .lKurRzeznia {
     top: 20px;
@@ -77,20 +78,20 @@
     text-align: center;
 }
 .lMiesoKura {
-    top: 38px;
-    right: 570px;
+    top: 20px;
+    right: 550px;
 }
 .lMiesoGes {
-    top: 124px;
-    right: 635px;
+    top: 115px;
+    right: 630px;
 }
 .lSmalecGes {
-    top: 124px;
-    right: 505px;
+    top: 115px;
+    right: 485px;
 }
 .lPioroGes {
-    top: 124px;
-    right: 350px;
+    top: 115px;
+    right: 330px;
 }
 .lMiesoIndyk {
     top: 217px;
@@ -98,15 +99,15 @@
 }
 .lMiesoKaczka {
     top: 300px;
-    right: 635px;
+    right: 625px;
 }
 .lSmalecKaczka {
     top: 300px;
-    right: 505px;
+    right: 475px;
 }
 .lPioroKaczka {
     top: 300px;
-    right: 350px;
+    right: 320px;
 }
 .lMiesoKrolik {
     top: 385px;

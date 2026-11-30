@@ -1,13 +1,13 @@
 ﻿@using Dziekanowka.Mechanizm
 @inject LadowanieGracza ladowanieGracza
 <div class="garazGospodarczyWidok widok rel">
-    <div class="abs guzikWyjsciaZGarazuGospodarczego"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)" class="wyroznionyGuzik"><img src="img/budynki/confirmGarazGospodarczy.png" /></button></div>
-    <div class="abs guzikNaPoleIntroZGarazu"><button class="wyroznionyGuzik @(Gracz.Paliwo.IloscPaliwa < 1 ? "nieMoznaKliknac" : "")" @onclick="NaPole"><img src="img/budynki/wyjazdZGarazuNaPole.png" /></button></div>
-    <div class="abs koszenieTrawy"><button class="wyroznionyGuzik @(Gracz.Paliwo.IloscPaliwa < 1 ? "nieMoznaKliknac" : "")" @onclick="Koszenie"><img src="img/budynki/garazKosiarka.png" /></button></div>
+    <div class="abs guzikWyjsciaZGarazuGospodarczego" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs guzikNaPoleIntroZGarazu @(Gracz.Paliwo.IloscPaliwa < 1 ? "nieMoznaKliknac" : "")" @onclick="NaPole"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs koszenieTrawy @(Gracz.Paliwo.IloscPaliwa < 1 ? "nieMoznaKliknac" : "")" @onclick="Koszenie"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 
     @if (Gracz.Paliwo.IloscPaliwa >= 1)
     {
-        <div class="abs wykorzystanieKosiarki">
+        <div class="abs wykorzystanieKosiarki dCenter">
             <select @bind="wykorzystanieKosiarki">
                 @for (int i = 1; i <= Gracz.Paliwo.IloscPaliwa; i++)
                 {

@@ -1,5 +1,5 @@
 ﻿.garazGospodarczyWidok {
-    background-image: url('../img/budynki/garazGospodarczyWidok.png');
+    background-image: url('../img/budynki/garazGospodarczyWidok.webp');
 }
 .stanPaliwaGarazGospodarczy {
     top: 480px;
@@ -65,9 +65,6 @@
     width: 607px;
     height: 80px;
     z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
     .wykorzystanieKosiarki select {
         width: 160px;
