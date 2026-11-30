@@ -2,19 +2,19 @@
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 <div class="przetworniaWidok widok rel @(widok ? "" : "przygaszony")">
-    <div class="abs przetworniaPowrot"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)"><img src="img/budynki/confirmPrzetwornia.png" /></button></div>
-    <div class="abs doMaselnicy"><button class="wyroznionyGuzik" @onclick="() => maselnica = true"><img src="img/budynki/maselnica.png" /></button></div>
-    <div class="abs doSerowarni"><button class="wyroznionyGuzik" @onclick="() => serowarnia = true"><img src="img/budynki/serowarnia.png" /></button></div>
-    <div class="abs doZaren"><button class="wyroznionyGuzik" @onclick="() => zarna = true"><img src="img/budynki/zarna.png" /></button></div>
-    <div class="abs doPlatkarni"><button class="wyroznionyGuzik" @onclick="() => platkarka = true"><img src="img/budynki/platkarnia.png" /></button></div>
-    <div class="abs doBeczki"><button class="wyroznionyGuzik" @onclick="() => beczka = true"><img src="img/budynki/beczka.png" /></button></div>
-    <div class="abs doMlynka"><button class="wyroznionyGuzik" @onclick="() => mlynek = true"><img src="img/budynki/mlynek.png" /></button></div>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs doMaselnicy" @onclick="() => maselnica = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doSerowarni" @onclick="() => serowarnia = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk" ></button></div>
+    <div class="abs doZaren" @onclick="() => zarna = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doPlatkarni" @onclick="() => platkarka = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doBeczki" @onclick="() => beczka = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doMlynka" @onclick="() => mlynek = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 <div class="abs narzedziePrzetwornia @(maselnica ? "maselnica" : serowarnia ? "serowarnia" : zarna ? "zarna" : platkarka ? "platkarnia" : beczka ? "beczka" : "mlynek")Widok @(widok ? "" : "aktywne")">
     <div class="abs przetworniaNarzedzieConfirm"><button class="wyroznionyGuzik" @onclick="ZamknijNarzedzie"><img src="img/budynki/przetworniaNarzedzieConfirm.png" /></button></div>
     @if (maselnica)
     {
-        <div class="abs guzikHandelMaselnica"><button class="wyroznionyGuzik" @onclick="Handel"><img class="obrazekSieMiesci" src="img/budynki/maselnicaPracuj.png" /></button></div>
+        <div class="abs guzikHandelMaselnica" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
         <div class="abs guzikMaselnicaProduktIn guzikMaselnicaJajoKurze @(@WPortfelu("kuraJajo") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("kuraJajo")'><div class="abs maselnicalProduktIn">@WPortfelu("kuraJajo")</div></div>
         <div class="abs guzikMaselnicaProduktIn guzikMaselnicaJajoGesie @(@WPortfelu("gesJajo") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("gesJajo")'><div class="abs maselnicalProduktIn">@WPortfelu("gesJajo")</div></div>
         <div class="abs guzikMaselnicaProduktIn guzikMaselnicaJajoKacze @(@WPortfelu("kaczkaJajo") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("kaczkaJajo")'><div class="abs maselnicalProduktIn">@WPortfelu("kaczkaJajo")</div></div>
@@ -63,7 +63,7 @@
     }
     else if (serowarnia)
     {
-        <div class="abs guzikHandelSerowarnia"><button class="wyroznionyGuzik" @onclick="Handel"><img class="obrazekSieMiesci" src="img/budynki/serowarniaPracuj.png" /></button></div>
+        <div class="abs guzikHandelSerowarnia" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
         <div class="abs guzikSerowarniaProduktIn guzikSerowarniaMlekoKrowie @(@WPortfelu("krowaMleko") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("krowaMleko")'><div class="abs serowarnialProduktIn">@WPortfelu("krowaMleko")</div></div>
         <div class="abs guzikSerowarniaProduktIn guzikSerowarniaMlekoKozie @(@WPortfelu("kozaMleko") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("kozaMleko")'><div class="abs serowarnialProduktIn">@WPortfelu("kozaMleko")</div></div>
         <div class="abs guzikSerowarniaProduktIn guzikSerowarniaMlekoOwcze @(@WPortfelu("owcaMleko") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("owcaMleko")'><div class="abs serowarnialProduktIn">@WPortfelu("owcaMleko")</div></div>
@@ -116,7 +116,7 @@
     }
     else if (zarna)
     {
-        <div class="abs guzikHandelZarna"><button class="wyroznionyGuzik" @onclick="Handel"><img class="obrazekSieMiesci" src="img/budynki/zarnaPracuj.png" /></button></div>
+        <div class="abs guzikHandelZarna" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
         <div class="abs guzikZarnaProduktIn guzikZarnaGryka @(@WPortfelu("gryka") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("gryka")'><div class="abs zarnalProduktIn">@WPortfelu("gryka")</div></div>
         <div class="abs guzikZarnaProduktIn guzikZarnaJeczmien @(@WPortfelu("jeczmien") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("jeczmien")'><div class="abs zarnalProduktIn">@WPortfelu("jeczmien")</div></div>
         <div class="abs guzikZarnaProduktIn guzikZarnaOrkisz @(@WPortfelu("orkisz") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("orkisz")'><div class="abs zarnalProduktIn">@WPortfelu("orkisz")</div></div>
@@ -214,7 +214,7 @@
     }
     else if (platkarka)
     {
-        <div class="abs guzikHandelPlatkarka"><button class="wyroznionyGuzik" @onclick="Handel"><img class="obrazekSieMiesci" src="img/budynki/platkarniaPracuj.png" /></button></div>
+        <div class="abs guzikHandelPlatkarka" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
         <div class="abs guzikPlatkarkaProduktIn guzikPlatkarkaGryka @(@WPortfelu("gryka") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("gryka")'><div class="abs zarnalProduktIn">@WPortfelu("gryka")</div></div>
         <div class="abs guzikPlatkarkaProduktIn guzikPlatkarkaJeczmien @(@WPortfelu("jeczmien") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("jeczmien")'><div class="abs zarnalProduktIn">@WPortfelu("jeczmien")</div></div>
         <div class="abs guzikPlatkarkaProduktIn guzikPlatkarkaOrkisz @(@WPortfelu("orkisz") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("orkisz")'><div class="abs zarnalProduktIn">@WPortfelu("orkisz")</div></div>
@@ -302,7 +302,7 @@
     }
     else if (beczka)
     {
-        <div class="abs guzikHandelBeczka"><button class="wyroznionyGuzik" @onclick="Handel"><img class="obrazekSieMiesci" src="img/budynki/beczkaPracuj.png" /></button></div>
+        <div class="abs guzikHandelBeczka" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
         <div class="abs guzikBeczkaProduktIn guzikBeczkaKapusta @(@WPortfelu("kapustaWłoska") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("kapustaWłoska")'><div class="abs zarnalProduktIn">@WPortfelu("kapustaWłoska")</div></div>
         <div class="abs guzikBeczkaProduktIn guzikBeczkaOgorek @(@WPortfelu("ogórek") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("ogórek")'><div class="abs zarnalProduktIn">@WPortfelu("ogórek")</div></div>
         <div class="abs guzikBeczkaProduktIn guzikBeczkaBurak @(@WPortfelu("burak") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("burak")'><div class="abs zarnalProduktIn">@WPortfelu("burak")</div></div>
@@ -357,7 +357,7 @@
     }
     else
     {
-        <div class="abs guzikHandelMlynek"><button class="wyroznionyGuzik" @onclick="Handel"><img class="obrazekSieMiesci" src="img/budynki/mlynekPracuj.png" /></button></div>
+        <div class="abs guzikHandelMlynek" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
         <div class="abs guzikMlynekProduktIn guzikMlynekMieloneDrob @(@WPortfelu("mieloneDrob") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("mieloneDrob")'><div class="abs mlyneklProduktIn">@WPortfelu("mieloneDrob")</div></div>
         <div class="abs guzikMlynekProduktIn guzikMlynekMieloneDzikie @(@WPortfelu("mieloneDzikie") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("mieloneDzikie")'><div class="abs mlyneklProduktIn">@WPortfelu("mieloneDzikie")</div></div>
         <div class="abs guzikMlynekProduktIn guzikMlynekMieloneSwinia @(@WPortfelu("mieloneSwinia") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("mieloneSwinia")'><div class="abs mlyneklProduktIn">@WPortfelu("mieloneSwinia")</div></div>

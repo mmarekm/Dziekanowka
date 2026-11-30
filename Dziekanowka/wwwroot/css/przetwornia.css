@@ -1,13 +1,6 @@
 ﻿.przetworniaWidok {
     background-image: url('../img/budynki/przetworniaWidok.png');
 }
-.przetworniaPowrot {
-    bottom: 0;
-    left: 0;
-    width: 310px;
-    height: 156px;
-    z-index: 2;
-}
 .doMaselnicy {
     top: 318px;
     left: 202px;
@@ -65,22 +58,22 @@
         pointer-events: all;
     }
 .maselnicaWidok {
-    background-image: url('../img/budynki/maselnicaPrzetwornia.png');
+    background-image: url('../img/budynki/maselnicaPrzetwornia.webp');
 }
 .serowarniaWidok {
-    background-image: url('../img/budynki/serowarniaPrzetwornia.png');
+    background-image: url('../img/budynki/serowarniaPrzetwornia.webp');
 }
 .zarnaWidok {
-    background-image: url('../img/budynki/zarnaPrzetwornia.png');
+    background-image: url('../img/budynki/zarnaPrzetwornia.webp');
 }
 .platkarniaWidok {
-    background-image: url('../img/budynki/platkarniaPrzetwornia.png');
+    background-image: url('../img/budynki/platkarniaPrzetwornia.webp');
 }
 .beczkaWidok {
-    background-image: url('../img/budynki/beczkaPrzetwornia.png');
+    background-image: url('../img/budynki/beczkaPrzetwornia.webp');
 }
 .mlynekWidok {
-    background-image: url('../img/budynki/mlynekPrzetwornia.png');
+    background-image: url('../img/budynki/mlynekPrzetwornia.webp');
 }
 .przetworniaNarzedzieConfirm {
     bottom: 0;
