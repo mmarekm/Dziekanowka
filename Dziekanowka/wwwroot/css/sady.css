@@ -1,10 +1,4 @@
-﻿.sad1Widok {
-    background-image: url('../img/pole/sad1.png');
-}
-.sad2Widok {
-    background-image: url('../img/pole/sad2.png');
-}
-.czyszczenieDrzewaWidok {
+﻿.czyszczenieDrzewaWidok {
     pointer-events: none;
 }
 .naPoleIntroZSad1 {
@@ -23,15 +17,15 @@
 }
 .doZbozaZSad1 {
     top: 0;
-    left: 832px;
-    width: 158px;
+    left: 850px;
+    width: 220px;
     height: 78px;
     z-index: 2;
 }
 .doZbozaZSad2 {
     top: 0;
     left: 861px;
-    width: 124px;
+    width: 175px;
     height: 95px;
     z-index: 2;
 }
@@ -267,32 +261,13 @@
     left: 400px;
 }
 @keyframes ruchSekatora {
-    0% {
-        top: 20%;
-        left: 10%;
-    }
-    25% {
-        top: 40%;
-        left: 30%;
-    }
-    50% {
-        top: 25%;
-        left: 60%;
-    }
-    75% {
-        top: 50%;
-        left: 40%;
-    }
-    100% {
-        top: 35%;
-        left: 70%;
-    }
+    0% { top: 20%; left: 10%; }
+    25% { top: 40%; left: 30%; }
+    50% { top: 25%; left: 60%; }
+    75% { top: 50%; left: 40%; }
+    100% { top: 35%; left: 70%; }
 }
 @keyframes obrotSekatoraRoboczego {
-    0%, 100% {
-        transform: rotate(-5deg);
-    }
-    50% {
-        transform: rotate(5deg);
-    }
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
 }

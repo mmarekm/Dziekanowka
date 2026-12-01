@@ -1,42 +1,22 @@
-﻿.pole1Widok {
-    background-image: url('../img/pole/pole1.png');
-}
-.pole2Widok {
-    background-image: url('../img/pole/pole2.png');
-}
-.zbozeWidok {
-    background-image: url('../img/pole/zboza.png');
-}
-.czyszczeniePolaWidok {
+﻿.czyszczeniePolaWidok {
     background-image: url('../img/pole/czyszczeniePola.png');
     pointer-events: none;
 }
-.stanButelekPole {
+.stanButelek {
     width: 200px;
     height: 80px;
-    top: 60px;
-    left: 950px;
-    position: absolute;
     z-index: 3;
-    display: flex;
     gap: 15px;
-    align-items: center;
-    justify-content: center;
     font-size: 70px;
     font-weight: bold;
 }
+.stanButelekPole {   
+    top: 60px;
+    left: 950px;
+}
 .stanButelekZboze {
-    width: 200px;
-    height: 80px;
     bottom: 40px;
-    left: 900px;
-    z-index: 3;
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    justify-content: center;
-    font-size: 70px;
-    font-weight: bold;
+    left: 900px; 
 }
 .naPoleIntroZPole1 {
     top: 351px;
@@ -136,9 +116,6 @@
 .liczbaWarzywPole {
     width: 23px;
     height: 23px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     top: 22px;
     left: 15px;
     z-index: 5;
@@ -192,9 +169,6 @@
 .liczbaZbozaPole {
     width: 60px;
     height: 70px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     top: 65px;
     left: 50px;
     z-index: 5;
@@ -203,52 +177,52 @@
     text-shadow: 1px 1px 2px black;
 }
 .pole111 {
-    top: 180px;
-    left: 480px;
+    top: 170px;
+    left: 460px;
 }
 .pole121 {
-    top: 180px;
-    left: 673px;
+    top: 170px;
+    left: 663px;
 }
 .pole131 {
-    top: 180px;
+    top: 170px;
     left: 866px;
 }
 .pole141 {
-    top: 180px;
-    left: 1059px;
+    top: 170px;
+    left: 1069px;
 }
 .pole151 {
-    top: 180px;
-    left: 1252px;
+    top: 170px;
+    left: 1272px;
 }
 .pole112 {
-    top: 344px;
-    left: 480px;
+    top: 340px;
+    left: 460px;
 }
 .pole122 {
-    top: 344px;
-    left: 673px;
+    top: 340px;
+    left: 663px;
 }
 .pole132 {
-    top: 344px;
+    top: 340px;
     left: 866px;
 }
 .pole142 {
-    top: 344px;
-    left: 1059px;
+    top: 340px;
+    left: 1069px;
 }
 .pole152 {
-    top: 344px;
-    left: 1252px;
+    top: 340px;
+    left: 1272px;
 }
 .pole113 {
     top: 502px;
-    left: 480px;
+    left: 460px;
 }
 .pole123 {
     top: 502px;
-    left: 673px;
+    left: 663px;
 }
 .pole133 {
     top: 502px;
@@ -256,31 +230,31 @@
 }
 .pole143 {
     top: 502px;
-    left: 1059px;
+    left: 1069px;
 }
 .pole153 {
     top: 502px;
-    left: 1252px;
+    left: 1272px;
 }
 .pole114 {
-    top: 663px;
-    left: 480px;
+    top: 670px;
+    left: 460px;
 }
 .pole124 {
-    top: 663px;
-    left: 673px;
+    top: 670px;
+    left: 663px;
 }
 .pole134 {
-    top: 663px;
+    top: 670px;
     left: 866px;
 }
 .pole144 {
-    top: 663px;
-    left: 1059px;
+    top: 670px;
+    left: 1069px;
 }
 .pole154 {
-    top: 663px;
-    left: 1252px;
+    top: 670px;
+    left: 1272px;
 }
 .zbozePole0 {
     left: 0;
@@ -304,29 +278,13 @@
     left: 1650px;
 }
 @keyframes ukryj {
-    to {
-        opacity: 0;
-    }
+    to { opacity: 0; }
 }
 @keyframes gornaPolowa {
-    0% {
-        opacity: 1;
-        transform: rotate(0deg) translateX(0);
-    }
-
-    100% {
-        opacity: 1;
-        transform: rotate(25deg) translateX(40px) translateY(-20px);
-    }
+    0% { opacity: 1; transform: rotate(0deg) translateX(0); }
+    100% { opacity: 1; transform: rotate(25deg) translateX(40px) translateY(-20px); }
 }
 @keyframes dolnaPolowa {
-    0% {
-        opacity: 1;
-        transform: rotate(0deg) translateX(0);
-    }
-
-    100% {
-        opacity: 1;
-        transform: rotate(-15deg) translateX(-30px) translateY(10px);
-    }
+    0% { opacity: 1; transform: rotate(0deg) translateX(0); }
+    100% { opacity: 1; transform: rotate(-15deg) translateX(-30px) translateY(10px); }
 }

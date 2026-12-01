@@ -1,10 +1,11 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
-<div class="sad2Widok widok rel">
-    <div class="abs stanButelekPole">@Gracz.Przedmiot("pelnaButelka").Ilosc <img class="obrazekSieMiesci" src="img/przedmioty/butelkaPelna.png" /></div>
-    <div class="abs naPoleIntroZSad2"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.PoleIntro)"><img src="img/pole/naPoleIntroZSad2.png" /></button></div>
-    <div class="abs doZbozaZSad2"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zboze)"><img src="img/pole/sad2DoZboza.png" /></button></div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/pole/sad2.mp4" type="video/mp4" /></video>
+    <div class="abs stanButelek stanButelekPole dCenter">@Gracz.Przedmiot("pelnaButelka").Ilosc <img class="obrazekSieMiesci" src="img/przedmioty/butelkaPelna.png" /></div>
+    <div class="abs naPoleIntroZSad2" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.PoleIntro)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs doZbozaZSad2" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zboze)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     @for (int x = 1; x <= 4; x++)
     {
         var localX = x;

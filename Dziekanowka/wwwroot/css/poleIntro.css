@@ -1,8 +1,4 @@
-﻿.poleIntroWidok {
-    background-image: url('../img/pole/poleIntro.png');
-    color: white;
-}
-.sprzedawaniePoleIntro {
+﻿.sprzedawaniePoleIntro {
     top: 680px;
     left: 920px;
     z-index: 2;
@@ -14,10 +10,7 @@
     width: 150px;
 }
 .cenaDrogaPoleIntro {
-    display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
 .tylko1PoleIntro {
     height: 75px;
