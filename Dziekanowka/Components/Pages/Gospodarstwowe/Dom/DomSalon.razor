@@ -2,10 +2,11 @@
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
-<div class="domSalonWidok widok rel">
-    <div class="abs salonDoWiatrolap"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomWiatrolap)" class="wyroznionyGuzik"><img src="img/dom/salon/salonDoWiatrolap.png" /></button></div>
-    <div class="abs salonDoGier"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.GryPlanszowe)" class="wyroznionyGuzik"><img src="img/dom/salon/salonDoGier.png" /></button></div>
-    <div class="abs salonDoSciagawki"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomSciagawka)" class="wyroznionyGuzik"><img src="img/dom/salon/salonDoSciagawki.png" /></button></div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/dom/salon.mp4" type="video/mp4" /></video>
+    <div class="abs salonDoWiatrolap" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomWiatrolap)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs salonDoGier" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.GryPlanszowe)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs salonDoSciagawki" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomSciagawka)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs salonKacik @(Gracz.Statystyki.Bonusy.Contains("kawaSalon") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Kawa"><img class="obrazekSieMiesci" src="img/dom/salon/salonKacik.png" /></div>
     <div class="abs @KlasaPowitania"><img class="obrazekSieMiesci" src="img/dom/kuchnia/ziarnaKawy.png" /></div>
 </div>

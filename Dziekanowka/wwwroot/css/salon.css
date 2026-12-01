@@ -1,11 +1,8 @@
-﻿.domSalonWidok {
-    background-image: url('../img/dom/salon/domSalonWidok.png');
-}
-.domSciagawkaWidok {
+﻿.domSciagawkaWidok {
     background-image: url('../img/dom/salon/domSciagawkaWidok.jpg');
 }
 .gryPlanszoweWidok {
-    background-image: url('../img/dom/salon/gryPlanszoweWidok.png');
+    background-image: url('../img/dom/salon/gryPlanszoweWidok.webp');
 }
 .salonDoWiatrolap {
     top: 0;
@@ -63,25 +60,11 @@
     color: yellow;
     letter-spacing: 1px;
 }
-.confirmSciagawka {
-    right: 0;
-    bottom: 0;
-    width: 200px;
-    height: 200px;
-    z-index: 2;
-}
 .salonDoGier {
     right: 485px;
     top: 354px;
     width: 149px;
     height: 211px;
-    z-index: 2;
-}
-.gryPlanszoweDoSalon {
-    left: 0;
-    bottom: 0;
-    width: 220px;
-    height: 107px;
     z-index: 2;
 }
 .doSzafkiZGrami {
@@ -118,8 +101,21 @@
     height: 205px;
     z-index: 2;
 }
-.telefonWidok {
-    background-image: url('../img/dom/salon/telefonWidok.png');
+.telefonPulpit {
+    overflow: hidden;
+}
+.filmTelefon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 0;
+    pointer-events: none;
+}
+.telefonPulpit .doSzafkiZGrami {
+    z-index: 2;
 }
 .rozgrywkaSalon {
     top: 50px;

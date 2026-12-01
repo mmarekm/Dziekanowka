@@ -5,9 +5,9 @@
 @inject LadowanieGracza ladowanieGracza
 @inject SerwisSzachowy serwisSzachowy
 <div class="gryPlanszoweWidok widok rel @(pokazPlansze || graTelefon ? "przygaszony" : "")">
-    <div class="abs gryPlanszoweDoSalon"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomSalon)" class="wyroznionyGuzik"><img src="img/dom/salon/confirmGryPlanszowe.png" /></button></div>
-    <div class="abs gramySzachy"><button class="wyroznionyGuzik" @onclick="() => wyborRywala2os = true"><img src="img/dom/salon/gramySzachy.png" /></button></div>
-    <div class="abs graTelefon"><button class="wyroznionyGuzik" @onclick="() => graTelefon = true"><img src="img/dom/salon/gramyTel.png" /></button></div>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomSalon)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs gramySzachy" @onclick="() => wyborRywala2os = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs graTelefon" @onclick="() => graTelefon = true"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     @if (wyborRywala2os)
     {
         <div class="abs wyborRywala2os">
@@ -39,8 +39,14 @@
 }
 @if (graTelefon)
 {
-    <div class="abs rozgrywkaSalon telefonWidok">
-        <div class="abs doSzafkiZGrami wyroznionyGuzik" @onclick="NieGramy"><img src="img/dom/potwierdzenie.png" class="obrazekContain" /></div>
+    <div class="abs rozgrywkaSalon widok telefonPulpit">
+        <video class="filmTelefon" autoplay muted loop playsinline preload="auto">
+            <source src="img/dom/salon/telefonPulpit.mp4" type="video/mp4" />
+        </video>
+
+        <div class="abs doSzafkiZGrami wyroznionyGuzik" @onclick="NieGramy">
+            <img src="img/dom/potwierdzenie.png" class="obrazekContain" />
+        </div>
     </div>
 }
 @code {
