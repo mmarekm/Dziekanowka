@@ -1,47 +1,44 @@
-﻿.domKuchniaWidok {
-    background-image: url('../img/dom/kuchnia/domKuchniaWidok.png');
-}
-.wyciskarkaWidok {
-    background-image: url('../img/dom/kuchnia/wyciskarkaKuchnia.png');
+﻿.wyciskarkaWidok {
+    background-image: url('../img/dom/kuchnia/wyciskarkaKuchnia.webp');
 }
 .deskaWidok {
-    background-image: url('../img/dom/kuchnia/deskaKuchnia.png');
+    background-image: url('../img/dom/kuchnia/deskaKuchnia.webp');
 }
 .garnekWidok {
-    background-image: url('../img/dom/kuchnia/garnekKuchnia.png');
+    background-image: url('../img/dom/kuchnia/garnekKuchnia.webp');
 }
 .patelniaWidok {
-    background-image: url('../img/dom/kuchnia/patelniaKuchnia.png');
+    background-image: url('../img/dom/kuchnia/patelniaKuchnia.webp');
 }
 .piecWidok {
-    background-image: url('../img/dom/kuchnia/piecKuchnia.png');
+    background-image: url('../img/dom/kuchnia/piecKuchnia.webp');
 }
 .mlynekKawaWidok {
-    background-image: url('../img/dom/kuchnia/mlynekKuchnia.png');
+    background-image: url('../img/dom/kuchnia/mlynekKuchnia.webp');
 }
 .zakwasWidok {
-    background-image: url('../img/dom/kuchnia/zakwasKuchnia.png');
+    background-image: url('../img/dom/kuchnia/zakwasKuchnia.webp');
 }
 .deskaKanapkiWidok {
-    background-image: url('../img/dom/kuchnia/deskaKanapkiWidok.png');
+    background-image: url('../img/dom/kuchnia/deskaKanapkiWidok.webp');
 }
 .deskaSalatkiWidok {
-    background-image: url('../img/dom/kuchnia/deskaSalatkiWidok.png');
+    background-image: url('../img/dom/kuchnia/deskaSalatkiWidok.webp');
 }
 .deskaSurowkiWidok {
-    background-image: url('../img/dom/kuchnia/deskaSurowkiWidok.png');
+    background-image: url('../img/dom/kuchnia/deskaSurowkiWidok.webp');
 }
 .piecPieczywoWidok {
-    background-image: url('../img/dom/kuchnia/piecPieczywoWidok.png');
+    background-image: url('../img/dom/kuchnia/piecPieczywoWidok.webp');
 }
 .piecPizzaWidok {
-    background-image: url('../img/dom/kuchnia/piecPizzaWidok.png');
+    background-image: url('../img/dom/kuchnia/piecPizzaWidok.webp');
 }
 .piecCiastoWidok {
-    background-image: url('../img/dom/kuchnia/piecCiastoWidok.png');
+    background-image: url('../img/dom/kuchnia/piecCiastoWidok.webp');
 }
 .piecWedlinaWidok {
-    background-image: url('../img/dom/kuchnia/piecWedlinaWidok.png');
+    background-image: url('../img/dom/kuchnia/piecWedlinaWidok.webp');
 }
 .narzedzieKuchnia {
     top: 150px;
@@ -194,8 +191,7 @@
     flex-wrap: wrap;
     gap: 10px;
 }
-.rezygnacjaZDania,
-.ugotujDanie {
+.rezygnacjaZDania, .ugotujDanie {
     bottom: 30px;
     width: 200px;
     height: 200px;

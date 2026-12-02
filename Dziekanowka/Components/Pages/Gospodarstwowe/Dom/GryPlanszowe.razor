@@ -20,7 +20,10 @@
 </div>
 @if (pokazPlansze)
 {
-    <div class="abs rozgrywkaSalon">
+    <div class="abs rozgrywkaSalon szachyTlo">
+        <video class="filmSzachy" autoplay muted loop playsinline preload="auto">
+            <source src="img/dom/salon/graSzachy@(nrFilmuSzachy).mp4" type="video/mp4" />
+        </video>
         <div class="abs doSzafkiZGrami wyroznionyGuzik" @onclick="NieGramy"><img src="img/dom/potwierdzenie.png" class="obrazekContain"/></div>
         @if (graDwuosobowa)
         {
@@ -52,6 +55,7 @@
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private int nrFilmuSzachy = Random.Shared.Next(1, 3);
     private void NieGramy()
     { 
         gramySzachy = false;

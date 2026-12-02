@@ -7,7 +7,7 @@
     <div class="abs salonDoWiatrolap" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomWiatrolap)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs salonDoGier" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.GryPlanszowe)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs salonDoSciagawki" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomSciagawka)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
-    <div class="abs salonKacik @(Gracz.Statystyki.Bonusy.Contains("kawaSalon") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Kawa"><img class="obrazekSieMiesci" src="img/dom/salon/salonKacik.png" /></div>
+    <div class="abs salonKacik @(Gracz.Statystyki.Bonusy.Contains("kawaSalon") ? "klikalneDivZielone" : "nieMoznaKliknac") niewidzialnyPrzycisk" @onclick="Kawa"></div>
     <div class="abs @KlasaPowitania"><img class="obrazekSieMiesci" src="img/dom/kuchnia/ziarnaKawy.png" /></div>
 </div>
 
