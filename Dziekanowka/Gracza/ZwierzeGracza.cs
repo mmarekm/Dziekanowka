@@ -1,12 +1,14 @@
 ﻿namespace Dziekanowka.Gracza
 {
-    public class ZwierzeGracza(string nazwa, int ilosc = 0, int nakarmione = 0, int gotowe = 0)
+    public class ZwierzeGracza(string nazwa, int ilosc = 0, int poziomBudynku = 0, int nakarmione = 0, int gotowe = 0)
     {
         public string Nazwa { get; set; } = nazwa;
         public int Ilosc { get; set; } = ilosc;
+        public int PoziomBudynku { get; set; } = poziomBudynku;
         public int Nakarmione { get; set; } = nakarmione;
         public int Gotowe { get; set; } = gotowe;
         public bool WszyscyObsluzeni => Ilosc == Gotowe;
+        public int MaxLiczbaZwierzat => PoziomBudynku * (PoziomBudynku + 1) / 2;
         public int DajeProdukt => Ilosc == 0 ? 1 : Nazwa switch
         {
             "kura" or "krowa" => Ilosc == 1 ? 8 : Ilosc < 4 ? 7 * (Ilosc - 1) + 8 : Ilosc < 7 ? 6 * (Ilosc - 3) + 22 : 5 * (Ilosc - 6) + 40,
@@ -34,6 +36,6 @@
             "krowa" => Ilosc < 1 ? 55 : Ilosc * 40 + 60,
             _ => 0
         };
-        public static List<ZwierzeGracza> StartoweZwierzaki() => [ new("kura", 1), new("ges"), new("indyk"), new("kaczka"), new("krolik"), new("swinia"), new("owca"), new("alpaka"), new("koza"), new("krowa") ];
+        public static List<ZwierzeGracza> StartoweZwierzaki() => [ new("kura", 1, 1), new("ges"), new("indyk"), new("kaczka"), new("krolik"), new("swinia"), new("owca"), new("alpaka"), new("koza"), new("krowa") ];
     }
 }

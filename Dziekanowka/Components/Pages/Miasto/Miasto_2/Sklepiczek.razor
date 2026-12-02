@@ -14,14 +14,11 @@
     <div class="abs upgSiekierySklepiczek @(Gracz.Monety < @Math.Pow(2, Gracz.Przedmioty.First(p => p.Nazwa == "siekiera").Poziom) ? "nieMoznaKliknac" : "klikalneDivZielone")" @onclick="UpgSiekiery"></div>
     <div class="abs cenaUpgSiekieraSklepiczek">@Math.Pow(2, Gracz.Przedmioty.First(p => p.Nazwa == "siekiera").Poziom)</div>
     <div class="abs poziomSiekierySklepiczek">@Gracz.Przedmioty.First(p => p.Nazwa == "siekiera").Poziom</div>
-    <div class="abs przedmiotSklepiczek @(!Gracz.JestPrzedmiot(Gra.SklepiczekWymagane[Gracz.Statystyki.Sklepiczek]) ? "nieMoznaKliknac" : "klikalneDivZielone")" @onclick="UzyskajPrzedmiot" @onmouseenter="() => pokazPodpowiedz = true" @onmouseleave="() => pokazPodpowiedz = false"><img src="img/przedmioty/sklepiczek/@(Gra.Sklepiczek[Gracz.Statystyki.Sklepiczek]).png" /></div>
-    <div class="abs podpowiedzSklepiczek @(pokazPodpowiedz ? "widocznySklepiczek" : "")"><img src="img/przedmioty/sklepiczek/@(Gra.SklepiczekWymagane[Gracz.Statystyki.Sklepiczek]).png" /></div>
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-    private bool pokazPodpowiedz = false;
     private string[] towary = ["oliwki", "sol", "olej", "czarnyPieprz", "majeranek", "oregano", "bazylia", "proszekDoPieczenia", "cynamon"];
     private async Task KupTowar(string towar)
     {
@@ -42,13 +39,6 @@
         if (Gracz.Monety < @Math.Pow(2, Gracz.Przedmioty.First(p => p.Nazwa == "siekiera").Poziom)) return;
         Gracz.Monety -= (int)@Math.Pow(2, Gracz.Przedmioty.First(p => p.Nazwa == "siekiera").Poziom);
         Gracz.Przedmioty.First(p => p.Nazwa == "siekiera").Poziom++;
-        await ladowanieGracza.ZapiszAktualnegoGracza();
-    }
-    private async Task UzyskajPrzedmiot()
-    {
-        if (!Gracz.JestPrzedmiot(Gra.SklepiczekWymagane[Gracz.Statystyki.Sklepiczek])) return;
-        Gracz.Przedmiot(Gra.Sklepiczek[Gracz.Statystyki.Sklepiczek]).Ilosc++;
-        Gracz.Statystyki.Sklepiczek++;
         await ladowanieGracza.ZapiszAktualnegoGracza();
     }
 }

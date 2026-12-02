@@ -47,6 +47,7 @@
     <div class="abs guzikRzaznia kozaRzeznia @(Gracz.JestZwierze("koza") && Gracz.JestPrzedmiot("siekiera") ? "klikalneDivCzerwone" : "nieMoznaKliknac")" @onclick='async () => await Ubij("koza")'></div>
     <div class="abs guzikRzaznia swiniaRzeznia @(Gracz.Zwierze("swinia").Gotowe > 0 && Gracz.JestPrzedmiot("siekiera") ? "klikalneDivCzerwone" : "nieMoznaKliknac")" @onclick='async () => await Ubij("swinia")'></div>
     <div class="abs guzikRzaznia krowaRzeznia @(Gracz.JestZwierze("krowa") && Gracz.JestPrzedmiot("siekiera") ? "klikalneDivCzerwone" : "nieMoznaKliknac")" @onclick='async () => await Ubij("krowa")'></div>
+    <div class="abs dCenter stanSloninyRzeznia">@Gracz.ProduktZ("swiniaSlonina").Ilosc<img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaSlonina.png" /></div>
 </div>
 
 @code {
@@ -93,6 +94,8 @@
         Gracz.Zwierze(zwierz).Ilosc--;
         Gracz.Zwierze(zwierz).Nakarmione = 0;
         MiesoZwierza(zwierz);
+        if (zwierz == "swinia")
+            Gracz.ProduktZ("swiniaSlonina").Ilosc += 3;
         if (zwierz == "ges" || zwierz == "kaczka" || zwierz == "swinia")
             Gracz.ProduktZ($"{zwierz}Smalec").Ilosc += 2;
         if (zwierz == "ges" || zwierz == "kaczka")

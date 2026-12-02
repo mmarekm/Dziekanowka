@@ -387,6 +387,18 @@
         <div class="abs mlynekLCelow mlynekLMieloneSwinia">@Gracz.ProduktP("mieloneSwinia").Ilosc</div>
         <div class="abs mlynekLCelow mlynekLMieloneKrowa">@Gracz.ProduktP("mieloneKrowa").Ilosc</div>
         <div class="abs mlynekLCelow mlynekLKielbasa">@Gracz.ProduktP("kielbasaWedlina").Ilosc</div>
+        <div class="abs dCenter zrobSalami niewidzialnyPrzycisk" @onclick='() => ZrobSalami()'>
+            <div class="dCenter pierwszyRzadRobSalami">
+                <div class="rel skladnikSalami"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaSzynka.png" /></div>
+                <div class="rel skladnikSalami"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaSlonina.png" /><div class="abs licznikSalami">@Dostepne("swiniaSlonina")</div></div>
+                <div class="rel skladnikSalami"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/sol.png" /></div>
+                <div class="rel skladnikSalami"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/seler.png" /><div class="abs licznikSalami">@Dostepne("seler")</div></div>
+            </div>
+            <div class="dCenter drugiRzadRobSalami">
+                @SalamiWynik
+                <div class="rel skladnikSalami"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/salamiWedlina.png" /><div class="abs licznikSalami">@Gracz.ProduktP("salamiWedlina").Ilosc</div></div>
+            </div>
+        </div>
         <div class="abs tacaPodajnikMlynek">
             @foreach (var produkt in taca)
             {
@@ -524,6 +536,30 @@
         taca.First(t => t.Nazwa == nazwa).Ilosc++;
     }
     private void ZTacy(string nazwa) => taca.First(t => t.Nazwa == nazwa).Ilosc--;
+    private const int SalamiSzynka = 1, SalamiSlonina = 1, SalamiSol = 1, SalamiSeler = 1, SalamiWynik = 2;
+    private IDar UGracza(string nazwa) => Gracz.Owoce.Cast<IDar>().Concat(Gracz.Warzywa.Cast<IDar>()).Concat(Gracz.Zboza.Cast<IDar>())
+        .Concat(Gracz.ProduktyZwierzece.Cast<IDar>()).Concat(Gracz.ProduktyPrzetworzone.Cast<IDar>()).Concat(Gracz.ZywnoscPozostala.Cast<IDar>())
+        .First(p => p.Nazwa == nazwa);
+    private int Dostepne(string nazwa) => UGracza(nazwa).Ilosc - (taca.FirstOrDefault(t => t.Nazwa == nazwa)?.Ilosc ?? 0);
+
+    private bool MoznaSalami => Dostepne("swiniaSzynka") >= SalamiSzynka
+                             && Dostepne("swiniaSlonina") >= SalamiSlonina
+                             && Dostepne("sol") >= SalamiSol
+                             && Dostepne("seler") >= SalamiSeler;
+    private async Task ZrobSalami()
+    {
+        if (!MoznaSalami) return;
+        UGracza("swiniaSzynka").Ilosc -= SalamiSzynka;
+        UGracza("swiniaSlonina").Ilosc -= SalamiSlonina;
+        UGracza("sol").Ilosc -= SalamiSol;
+        UGracza("seler").Ilosc -= SalamiSeler;
+        Gracz.ProduktP("salamiWedlina").Ilosc += SalamiWynik;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.MlynekPraca);
+        await Task.Delay(8100);
+        Gracz.Statystyki.OtwarteOkno = "mlynekPraca";
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Przetwornia);
+    }
     private async Task Handel()
     {
         foreach (var produkt in taca)

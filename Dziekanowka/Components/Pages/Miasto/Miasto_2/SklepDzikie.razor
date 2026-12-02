@@ -7,12 +7,12 @@
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/sklepDzikieWidok@(nrFilmu).mp4" type="video/mp4" /></video>
     <div class="abs lMonetSklepDzikie dCenter">@Gracz.Monety<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /></div>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Miasto2)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs zwierzeSklepDrobiu krolikSklepDzikie @(Gracz.Zwierze("krolik").Cena <= Gracz.Monety ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("krolik")'>
+    <div class="abs zwierzeSklepDrobiu krolikSklepDzikie @(Gracz.MoznaKupicZwierze("krolik") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("krolik")'>
         <div class="abs infoZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/zwierzyniecDoKrolikarnia.png" /><div>@Gracz.Zwierze("krolik").Ilosc</div></div>
         <div class="abs rysunekZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/krolik.png" /></div>
         <div class="abs cenaSklepDrobiu"><div>@Gracz.Zwierze("krolik").Cena</div><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
     </div>
-    <div class="abs zwierzeSklepDrobiu swiniaSklepDzikie @(Gracz.Zwierze("swinia").Cena <= Gracz.Monety ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("swinia")'>
+    <div class="abs zwierzeSklepDrobiu swiniaSklepDzikie @(Gracz.MoznaKupicZwierze("swinia") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("swinia")'>
         <div class="abs infoZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/zwierzyniecDoChlew.png" /><div>@Gracz.Zwierze("swinia").Ilosc</div></div>
         <div class="abs rysunekZwierzaSklepDrobiu"><img class="obrazekContain" src="img/zwierzyniec/swinia.png" /></div>
         <div class="abs cenaSklepDrobiu"><div>@Gracz.Zwierze("swinia").Cena</div><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
@@ -30,21 +30,26 @@
         ChrumkanieSwini();
     }
     private void ChrumkanieSwini() => timerSwini = new System.Threading.Timer(async _ =>
-    { 
-        await dzwieki.GraDzwiek("mp3/Dzwieki/kwikSwini.mp3");
-        timerSwini?.Change(TimeSpan.FromSeconds(random.Next(5, 8)), Timeout.InfiniteTimeSpan);
+    {
+        try
+        {
+            await dzwieki.GraDzwiek("mp3/Dzwieki/kwikSwini.mp3");
+            timerSwini?.Change(TimeSpan.FromSeconds(random.Next(5, 8)), Timeout.InfiniteTimeSpan);
+        }
+        catch { }
     }, null, TimeSpan.FromSeconds(4), Timeout.InfiniteTimeSpan);
     private async Task Kup(string zwierz)
     {
+        if (!Gracz.MoznaKupicZwierze(zwierz)) return;
         var zwierze = Gracz.Zwierze(zwierz);
-        if (Gracz.Monety >= zwierze.Cena)
+        Gracz.Monety -= zwierze.Cena;
+        zwierze.Ilosc += 1;
+        zwierze.Nakarmione = 0;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        if (zwierz == "swinia")
         {
-            Gracz.Monety -= zwierze.Cena;
-            zwierze.Ilosc += 1;
-            zwierze.Nakarmione = 0;
-            await ladowanieGracza.ZapiszAktualnegoGracza();
-            if (zwierz == "swinia")
-                await dzwieki.GraDzwiek("mp3/Dzwieki/kwikSwini.mp3");
+            try { await dzwieki.GraDzwiek("mp3/Dzwieki/kwikSwini.mp3"); }
+            catch { }
         }
     }
     public void Dispose()

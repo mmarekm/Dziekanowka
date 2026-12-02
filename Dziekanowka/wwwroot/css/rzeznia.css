@@ -202,3 +202,12 @@
 .krowaRzeznia {
     top: 800px;
 }
+.stanSloninyRzeznia {
+    bottom: 230px;
+    right: 600px;
+    font-size: 30px;
+    width: 200px;
+    height: 50px;
+    gap: 10px;
+    z-index: 2;
+}

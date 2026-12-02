@@ -15,7 +15,7 @@
         if (Gracz.Statystyki.Kolekcje < 2) return;
         if (!Gracz.Statystyki.Bonusy.Contains("dzieciCiekawe")) return;
         Gracz.Statystyki.Kolekcje -= 2;
-        Gracz.Monety += 555;
+        Gracz.Monety += 333;
         Gracz.Statystyki.Bonusy.Remove("dzieciCiekawe");
         await ladowanieGracza.ZapiszAktualnegoGracza();
         await NaZmianeEkranu.InvokeAsync(EkranGry.DzieciCiekaweCiesza);

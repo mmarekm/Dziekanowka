@@ -41,7 +41,7 @@
     private string[] zwierzeta = ["kura", "kaczka", "ges", "indyk"];
     private async Task WezZwierze(string zwierze)
     {
-        Gracz.Zwierze(zwierze).Ilosc++;
+        Gracz.ZdobadzZwierze(zwierze);
         await NaZmianeEkranu.InvokeAsync(EkranGry.PociagCzarnyZTunelu);
         await Task.Delay(5500);
         await NaZmianeEkranu.InvokeAsync(EkranGry.Stacja);

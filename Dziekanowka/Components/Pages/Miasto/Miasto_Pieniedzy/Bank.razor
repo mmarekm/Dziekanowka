@@ -17,7 +17,7 @@
     private string sciezkaPucharu => Gracz.Statystyki.MoznaOdebracObraz ? "" : "Nie";
     private async Task Zaplaty()
     {
-        Gracz.Monety = 500;
+        Gracz.Monety = 300;
         Gracz.Przedmiot("siano").Ilosc = 50;
         Gracz.LosujNowaMisje();
         await ladowanieGracza.ZapiszAktualnegoGracza();

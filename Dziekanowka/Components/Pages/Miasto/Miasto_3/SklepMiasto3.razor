@@ -28,7 +28,7 @@
         public int Cena { get; set; } = cena;
         public int Ilosc { get; set; } = ilosc;
     }
-    private IEnumerable<(List<ProduktSklep> lista, string folder, Func<string, dynamic> pobierz)> wszystkieProdukty = [];
+    private List<(List<ProduktSklep> lista, string folder, Func<string, dynamic> pobierz)> wszystkieProdukty = [];
     protected override void OnParametersSet()
     {
         var produkty = new List<ProduktSklep>

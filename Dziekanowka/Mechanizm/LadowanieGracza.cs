@@ -90,7 +90,7 @@ namespace Dziekanowka.Mechanizm
         }
         private static void PrzyznajBonusDzienny(Gracz gracz)
         {
-            gracz.Monety += gracz.Statystyki.BonusDzienny + gracz.Przedmiot("siano").Ilosc;
+            gracz.Monety += gracz.Przedmiot("siano").Ilosc;
             gracz.Statystyki.Bonusy = ["miodUl", "kawaSalon", "karczowiskoSiano", "winoMorskie", "owceGorskie", "dzieciCiekawe", "pociagZGor"];
             gracz.Statystyki.ZwierzeNaDrodze = Gra.ZwierzetaNaDrodze[Random.Shared.Next(Gra.ZwierzetaNaDrodze.Count)];
         }

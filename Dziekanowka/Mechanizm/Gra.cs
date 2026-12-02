@@ -40,8 +40,13 @@ namespace Dziekanowka.Mechanizm
         public static IDar Obiad(this Gracz g, string obiad) => g.Obiady.First(o => o.Nazwa == obiad);
         public static IDar Przedmiot(this Gracz g, string przedmiot) => g.Przedmioty.First(p => p.Nazwa == przedmiot);
         public static DzieloZPiorIFutra Dzielo(this Gracz g, string dzielo) => g.DzielaZPiorIFutra.First(d => d.Nazwa == dzielo);
-        public static string[] Sklepiczek = ["kosc", ""];
-        public static string[] SklepiczekWymagane = ["zielonaKuleczka", ""];
+        public static void ZdobadzZwierze(this Gracz g, string zwierze)
+        {
+            var z = g.Zwierze(zwierze);
+            if (z.Ilosc < z.MaxLiczbaZwierzat)
+                z.Ilosc++;
+        }
+        public static bool MoznaKupicZwierze(this Gracz g, string zwierz) { var z = g.Zwierze(zwierz); return g.Monety >= z.Cena && z.Ilosc < z.MaxLiczbaZwierzat; }
         public static List<string> ZwierzetaNaDrodze = ["krowa", "owca", "koza", "koń", "słoń", "żyrafa"];
         public static readonly List<string> WszystkieMisje = [Misje.Chlopiec, Misje.Kot, Misje.FanZdrowia, Misje.DomMleka, Misje.KuchniaMorska, Misje.RatuszSentymentalny,
             Misje.SlodkaBuleczka, Misje.SeryLesne, Misje.PlatkiGorskie, Misje.Stajenny, Misje.WiesSurowkaWarzywna, Misje.Bankier, Misje.AltruistaJaskiniowy,

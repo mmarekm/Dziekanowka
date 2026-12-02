@@ -4,7 +4,7 @@
     {
         public string Nazwa { get; set; } = nazwa;
         public int Ilosc { get; set; } = 0;
-        public int PoziomZakwasu { get; set; } = 0;
+        public int PoziomZakwasu { get; set; } = 2;
         public int OstatniDzienZakwaszenia { get; set; } = 0;
         public int OstatniMiesiacZakwaszenia { get; set; } = 0;
         public bool MoznaZakwasicDzisiaj => OstatniDzienZakwaszenia != DateTime.Now.Day || OstatniMiesiacZakwaszenia != DateTime.Now.Month;
