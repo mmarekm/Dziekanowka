@@ -4,9 +4,9 @@
 @inject Dzwieki dzwieki
 @implements IDisposable
 <div class="widok powitanie rel">
-    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/zwierzyniec/kurnik@(kurnik).mp4" type="video/mp4" /></video>
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs liczbaPtakDomek liczbaKurKurnik">@(Gracz.Zwierze("kura").Ilosc)</div>
+    <div class="abs dCenter liczbaKurKurnik"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/kura.png" />@liczbaKur/@maxLiczbaKur</div>
     <div class="abs progresNakarmieniaKury"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kura").Nakarmione" max="@Gracz.Zwierze("kura").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kura").Nakarmione / Gracz.Zwierze("kura").DajeProdukt * 100) / 10) "></progress></div>
     <div class="abs lJajBud liczbaJajKurnik">@(Gracz.ProduktZ("kuraJajo").Ilosc)</div>
     <div class="abs nadJajemKurnik @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/jajo.png"/></div>
@@ -23,7 +23,10 @@
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
     private int liczbaKur => Gracz.Zwierze("kura").Ilosc;
-    private string kurnik => liczbaKur == 1 ? "1" : "";
+    private int poziomKurnika => Gracz.Zwierzeta.First(z => z.Nazwa == "kura").PoziomBudynku;
+    private int maxLiczbaKur => Gracz.Zwierzeta.First(z => z.Nazwa == "kura").MaxLiczbaZwierzat;
+    private int kury => liczbaKur;
+    private string sciezkaWideo => $"img/zwierzyniec/kurnik/kurnik{kury}_{poziomKurnika}.mp4";
     private System.Threading.Timer? timerDzwiekKury;
     private bool animujJajo = false;
     protected override void OnInitialized()
