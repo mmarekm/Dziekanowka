@@ -47,6 +47,14 @@ namespace Dziekanowka.Mechanizm
                 z.Ilosc++;
         }
         public static bool MoznaKupicZwierze(this Gracz g, string zwierz) { var z = g.Zwierze(zwierz); return g.Monety >= z.Cena && z.Ilosc < z.MaxLiczbaZwierzat; }
+        public static int MaxSiana(this Gracz g) => g.Przedmioty.First(p => p.Nazwa == "siano").Poziom * 20;
+        public static void DajSiano(this Gracz g, int ilosc = 1)
+        {
+            var siano = g.Przedmioty.First(p => p.Nazwa == "siano");
+            int wolne = g.MaxSiana() - siano.Ilosc;
+            if (wolne > 0)
+                siano.Ilosc += Math.Min(ilosc, wolne);
+        }
         public static List<string> ZwierzetaNaDrodze = ["krowa", "owca", "koza", "koń", "słoń", "żyrafa"];
         public static readonly List<string> WszystkieMisje = [Misje.Chlopiec, Misje.Kot, Misje.FanZdrowia, Misje.DomMleka, Misje.KuchniaMorska, Misje.RatuszSentymentalny,
             Misje.SlodkaBuleczka, Misje.SeryLesne, Misje.PlatkiGorskie, Misje.Stajenny, Misje.WiesSurowkaWarzywna, Misje.Bankier, Misje.AltruistaJaskiniowy,

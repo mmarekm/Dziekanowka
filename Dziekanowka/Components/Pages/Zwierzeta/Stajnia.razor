@@ -2,13 +2,15 @@
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
-<div class="stajniaWidok widok rel">
-    <div class="abs stajniaDoZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/zwierzyniec/stajniaDoZwierzyniec.png" /></button></div>
-    <div class="abs stajniaDoStajenny"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Stajenny)" class="wyroznionyGuzik"><img src="img/zwierzyniec/stajniaDoStajenny.png" /></button></div>
-    <div class="abs liczbaSianoStajnia">@Gracz.Przedmiot("siano").Ilosc</div>
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/zwierzyniec/stajnia.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)"><button class="wyroznionyGuzik"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs stajniaDoStajenny" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Stajenny)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs dCenter liczbaSianoStajnia"><img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" />@Gracz.Przedmiot("siano").Ilosc/@maxSiana</div>
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private int maxSiana => Gracz.MaxSiana();
 }

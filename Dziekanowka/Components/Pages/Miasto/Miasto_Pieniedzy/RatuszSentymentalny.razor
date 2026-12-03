@@ -5,7 +5,7 @@
         <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoPieniedzy/ratuszSentymentalny@(tuMisja ? $"Czeka{nrFilmuNieMa.ToString()}" : "Ma").mp4" type="video/mp4" /></video>
     <div class="abs kiosk1Puchar @(Gracz.Statystyki.MoznaOdebracObraz ? "poblyskuje" : "")"><img src="img/przedmioty/medalRestauracyjny@(sciezkaPucharu)Zdobyty.png" /></div>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Ratusz)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs @KlasaPowitania">1 <img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/walutaGlina.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" /></div>
+    <div class="abs @KlasaPowitania">1 <img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/walutaGlina.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" /> 1 <img class="obrazekSieMiesci" src="img/przedmioty/siano.png" /></div>
     @if (tuMisja)
     {
         <div class="abs dajObrazekSentymentalnemu" @onclick="Daj">-1 <img src="img/przedmioty/medalRestauracyjny@(sciezkaPucharu)Zdobyty.png" /></div>
@@ -46,6 +46,7 @@
         Gracz.Przedmiot("drewno").Ilosc++;
         Gracz.Przedmiot("walutaGlina").Ilosc++;
         Gracz.Przedmiot("walutaTrzcina").Ilosc++;
+        Gracz.DajSiano();
         Gracz.LosujNowaMisje();
         await ladowanieGracza.ZapiszAktualnegoGracza();
         Gracz.Statystyki.OtwarteOkno = "ratuszSentymentalny";

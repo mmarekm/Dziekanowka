@@ -29,7 +29,7 @@
     private async Task Siano()
     {
         if (!Gracz.Statystyki.Bonusy.Contains("karczowiskoSiano")) return;
-        Gracz.Przedmiot("siano").Ilosc++;
+        Gracz.DajSiano();
         Gracz.Statystyki.Bonusy.Remove("karczowiskoSiano");
         await ladowanieGracza.ZapiszAktualnegoGracza();
         Powitaj = true;

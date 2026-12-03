@@ -8,7 +8,7 @@
     @if (Gracz.Statystyki.AktualnaMisja == Misje.Stajenny)
     {
         <div class="abs potrzebneStajennemu @(jestCiasto ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="DajCiasto"></div>
-        <div class="abs elementyDlaStajennego">3 <img class="obrazekContain" src="img/przedmioty/siano.png" /><img class="obrazekContain" src="img/dom/kuchnia/ciasto/@(Gracz.Statystyki.DaneMisji[0]).png" /></div>
+        <div class="abs elementyDlaStajennego dCenter">3 <img class="obrazekContain" src="img/przedmioty/siano.png" /><img class="obrazekContain" src="img/dom/kuchnia/ciasto/@(Gracz.Statystyki.DaneMisji[0]).png" /></div>
     }
     <div class="abs @KlasaPowitania"><img class="obrazekSieMiesci" src="img/dom/kuchnia/krowaMleko.png" /><img class="obrazekSieMiesci" src="img/dom/kuchnia/owcaMleko.png" /><img class="obrazekSieMiesci" src="img/dom/kuchnia/kozaMleko.png" /></div>
 </div>
