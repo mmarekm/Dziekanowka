@@ -372,13 +372,7 @@
     height: 18px;
     z-index: 4;
 }
-.liczbaPtakDomek {
-    font-size: 74px;
-    font-weight: bold;
-    text-align: center;
-    z-index: 2;
-}
-.liczbaKurKurnik {
+.liczbaZwierzaZwierzyniec {
     top: 50px;
     left: 50px;
     width: 300px;
@@ -387,6 +381,23 @@
     font-size: 60px;
     gap: 30px;
     color: yellow;
+}
+.produktZwierzecyBudynek {
+    top: 200px;
+    left: 50px;
+    width: 250px;
+    height: 80px;
+    gap: 25px;
+    z-index: 5;
+}
+.produktZwierzaObrazek {
+    width: 75px;
+    height: 80px;
+}
+.lProduktowBudynek {
+    font-size: 64px;
+    font-weight: bold;
+    color: tan;
 }
 .liczbaGesiGesiarnia {
     top: 75px;
@@ -460,6 +471,24 @@
     width: 150px;
     height: 150px;
     z-index: 3;
+    flex-direction: column;
+    gap: 6px;
+    user-select: none;
+}
+    .guzikWarzywoKurnik img {
+        height: 80px;
+    }
+.guzikKukurydzaKurnik {
+    right: 440px;
+}
+.liczbaWarzywaKurnik {
+    width: 90px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 0, 0.7);
+    font-size: 36px;
+    text-align: center;
 }
 .guzikWarzywoOwczarnia {
     top: 286px;
@@ -483,12 +512,6 @@
     width: 170px;
     height: 220px;
     z-index: 3;
-}
-.liczbaKukurydzyKurnik {
-    right: 465px;
-}
-.guzikKukurydzaKurnik {
-    right: 440px;
 }
 .liczbaJeczmieniaKurnik {
     right: 270px;
@@ -690,7 +713,7 @@
 .progresNakarmieniaKury {
     top: 508px;
     right: 103px;
-    width: 435px;
+    width: 400px;
     height: 40px;
     z-index: 2;
 }
@@ -785,18 +808,6 @@
     height: 120px;
     z-index: 2;
 }
-.lJajBud {
-    font-size: 74px;
-    font-weight: bold;
-    text-align: center;
-    z-index: 2;
-}
-.liczbaJajKurnik {
-    top: 619px;
-    right: 115px;
-    width: 250px;
-    height: 80px;
-}
 .liczbaJajGesiarnia {
     top: 613px;
     right: 425px;
@@ -844,15 +855,6 @@
     right: 150px;
     width: 200px;
     height: 90px;
-}
-.nadJajemKurnik {
-    top: 609px;
-    right: 455px;
-    width: 75px;
-    height: 100px;
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center center;
 }
 .nadJajemGesiarnia {
     top: 600px;
@@ -933,13 +935,6 @@
     0%, 100% { transform: rotate(0deg); }
     10%, 30%, 50%, 70%, 90% { transform: rotate(-15deg); }
     20%, 40%, 60%, 80% { transform: rotate(15deg); }
-}
-.jajoNaKure {
-    top: 246px;
-    left: 649px;
-    width: 118px;
-    height: 81px;
-    z-index: 2;
 }
 .jajoNaKaczke {
     top: 442px;

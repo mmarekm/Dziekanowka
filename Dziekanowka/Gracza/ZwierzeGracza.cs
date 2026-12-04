@@ -1,10 +1,11 @@
 ﻿namespace Dziekanowka.Gracza
 {
-    public class ZwierzeGracza(string nazwa, int ilosc = 0, int poziomBudynku = 0, int nakarmione = 0, int gotowe = 0)
+    public class ZwierzeGracza(string nazwa, int ilosc = 0, int poziomBudynku = 0, bool moznaUpgBudynek = false, int nakarmione = 0, int gotowe = 0)
     {
         public string Nazwa { get; set; } = nazwa;
         public int Ilosc { get; set; } = ilosc;
         public int PoziomBudynku { get; set; } = poziomBudynku;
+        public bool MoznaUpgBudynek { get; set; } = moznaUpgBudynek;
         public int Nakarmione { get; set; } = nakarmione;
         public int Gotowe { get; set; } = gotowe;
         public bool WszyscyObsluzeni => Ilosc == Gotowe;

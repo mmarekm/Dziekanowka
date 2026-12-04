@@ -6,17 +6,29 @@
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs dCenter liczbaKurKurnik"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/kura.png" />@liczbaKur/@maxLiczbaKur</div>
-    <div class="abs progresNakarmieniaKury"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kura").Nakarmione" max="@Gracz.Zwierze("kura").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kura").Nakarmione / Gracz.Zwierze("kura").DajeProdukt * 100) / 10) "></progress></div>
-    <div class="abs lJajBud liczbaJajKurnik">@(Gracz.ProduktZ("kuraJajo").Ilosc)</div>
-    <div class="abs nadJajemKurnik @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/jajo.png"/></div>
-    <div class="abs ramkaWarzywKurnik liczbaKukurydzyKurnik">@(Gracz.Warzywo("kukurydza").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikKukurydzaKurnik @(Gracz.JestZwierze("kura") && Gracz.JestWarzywo("kukurydza") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKure("kukurydza")'></div>
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/kura.png" />@liczbaKur/@maxLiczbaKur</div>  
+    <div class="abs dCenter produktZwierzecyBudynek">
+        <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/jajo.png" /></div>
+        <div class="lProduktowBudynek">@(Gracz.ProduktZ("kuraJajo").Ilosc)</div>
+    </div>
+
+    <div class="abs dCenter guzikWarzywoKurnik guzikKukurydzaKurnik @(Gracz.JestZwierze("kura") && Gracz.JestWarzywo("kukurydza") ? "klikalneDivZielone" : "nieMoznaKliknac")"
+         @onmousedown='async () => await StartKarmienia("kukurydza")'
+         @onmouseup="() => trzymam = false"
+         @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/dom/kuchnia/kukurydza.png" draggable="false" />
+        <div class="liczbaWarzywaKurnik">@(Gracz.Warzywo("kukurydza").Ilosc)</div>
+    </div>
+
+    <!--<div class="abs ramkaWarzywKurnik liczbaKukurydzyKurnik">@(Gracz.Warzywo("kukurydza").Ilosc)</div>
+    <div class="abs guzikWarzywoKurnik guzikKukurydzaKurnik @(Gracz.JestZwierze("kura") && Gracz.JestWarzywo("kukurydza") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("kukurydza")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false"></div>
+    -->
     <div class="abs ramkaWarzywKurnik liczbaJeczmieniaKurnik">@(Gracz.Zboze("jeczmien").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikJeczmienKurnik @(Gracz.JestZwierze("kura") && Gracz.JestZboze("jeczmien") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKure("jeczmien")'></div>
+    <div class="abs guzikWarzywoKurnik guzikJeczmienKurnik @(Gracz.JestZwierze("kura") && Gracz.JestZboze("jeczmien") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("jeczmien")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false"></div>
     <div class="abs ramkaWarzywKurnik liczbaKapustyKurnik">@(Gracz.Warzywo("kapustaWłoska").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikKapustaKurnik @(Gracz.JestZwierze("kura") && Gracz.JestWarzywo("kapustaWłoska") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKure("kapustaWłoska")'></div>
-    <!--<div class="abs jajoNaKure @(Gracz.JestZwierze("kura") && Gracz.JestProduktZ("kuraJajo") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Wyklucie"><img class="obrazekSieMiesci" src="img/zwierzyniec/jajoNaKure.png" /></div>-->
+    <div class="abs guzikWarzywoKurnik guzikKapustaKurnik @(Gracz.JestZwierze("kura") && Gracz.JestWarzywo("kapustaWłoska") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("kapustaWłoska")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false"></div>
+    <div class="abs progresNakarmieniaKury"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kura").Nakarmione" max="@Gracz.Zwierze("kura").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kura").Nakarmione / Gracz.Zwierze("kura").DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs ulepszBudynekZwierza" @onclick="UlepszKurnik"></div>
 </div>
 
 @code {
@@ -25,23 +37,44 @@
     private int liczbaKur => Gracz.Zwierze("kura").Ilosc;
     private int poziomKurnika => Gracz.Zwierzeta.First(z => z.Nazwa == "kura").PoziomBudynku;
     private int maxLiczbaKur => Gracz.Zwierzeta.First(z => z.Nazwa == "kura").MaxLiczbaZwierzat;
-    private int kury => liczbaKur;
+    private int kury => liczbaKur < 7 ? liczbaKur : 9;
     private string sciezkaWideo => $"img/zwierzyniec/kurnik/kurnik{kury}_{poziomKurnika}.mp4";
     private System.Threading.Timer? timerDzwiekKury;
     private bool animujJajo = false;
+    private bool trzymam = false;
+    private int seria = 0;
     protected override void OnInitialized()
     {
         if (Gracz.JestZwierze("kura"))
             GdakanieKury();
     }
     private void GdakanieKury() => timerDzwiekKury = new System.Threading.Timer(async _ => { await dzwieki.GraDzwiek("mp3/Dzwieki/kuraGdacze.mp3"); }, null, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(8));
-    private async Task KarmKure(string karma)
+    private async Task StartKarmienia(string karma)
     {
-        if (!Gracz.JestZwierze("kura") || !(karma != "jeczmien" ? Gracz.JestWarzywo(karma) : Gracz.JestZboze(karma))) return;
+        trzymam = true;
+        int mojaSeria = ++seria;
+        if (!await KarmKure(karma))
+        {
+            trzymam = false;
+            return;
+        }
+        await Task.Delay(1000);
+        while (trzymam && mojaSeria == seria)
+        {
+            if (!await KarmKure(karma)) break;
+            await Task.Delay(100);
+        }
+        trzymam = false;
+    }
+    private async Task<bool> KarmKure(string karma)
+    {
+        if (!Gracz.JestZwierze("kura") || !(karma != "jeczmien" ? Gracz.JestWarzywo(karma) : Gracz.JestZboze(karma))) return false;
         (karma != "jeczmien" ? Gracz.Warzywo(karma) : Gracz.Zboze(karma)).Ilosc--;
         Gracz.Zwierze("kura").Nakarmione++;
         if (Gracz.Zwierze("kura").Nakarmione >= Gracz.Zwierze("kura").DajeProdukt)
         {
+            await InvokeAsync(StateHasChanged);
+            await Task.Delay(300);
             Gracz.Zwierze("kura").Nakarmione = 0;
             Gracz.ProduktZ("kuraJajo").Ilosc += Gracz.Zwierze("kura").Ilosc;
             animujJajo = true;
@@ -49,18 +82,24 @@
             await Task.Delay(1000);
             animujJajo = false;
             await InvokeAsync(StateHasChanged);
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            return false;
         }
+        await InvokeAsync(StateHasChanged);
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        return true;
+    }
+    private async Task UlepszKurnik()
+    {
+        var kura = Gracz.Zwierzeta.First(z => z.Nazwa == "kura");
+        if (!kura.MoznaUpgBudynek) return;
+        kura.PoziomBudynku++;
+        kura.MoznaUpgBudynek = false;
         await ladowanieGracza.ZapiszAktualnegoGracza();
     }
-    /*private async Task Wyklucie()
-    {
-        if (!Gracz.JestZwierze("kura") || !Gracz.JestProduktZ("kuraJajo")) return;
-        Gracz.ProduktZ("kuraJajo").Ilosc--;
-        Gracz.Zwierze("kura").Ilosc++;
-        await ladowanieGracza.ZapiszAktualnegoGracza();
-    }*/
     public void Dispose()
     {
+        trzymam = false;
         timerDzwiekKury?.Dispose();
     }
 }
