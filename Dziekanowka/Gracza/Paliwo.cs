@@ -3,7 +3,7 @@
     public class Paliwo
     {
         public int PoziomKanistera { get; set; } = 1;
-        public int IloscPaliwa { get; set; } = 3;
+        public int IloscPaliwa { get; set; } = 0;
         public int MaksymalnaIloscPaliwa => 5 + (PoziomKanistera - 1) * 6;
         public int PolowaPaliwa => MaksymalnaIloscPaliwa / 2;
         public int CwiercPaliwa => MaksymalnaIloscPaliwa / 4;

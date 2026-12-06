@@ -11,7 +11,7 @@ namespace Dziekanowka.Gracza
         public List<string> BiezacyWorekMisji { get; set; } = new(Gra.WszystkieMisje);
         public string AktualnaMisja { get; set; } = "";
         public string[] DaneMisji { get; set; } = ["", "", "", "", "", "", "", "", "", ""];
-        public int Kolekcje { get; set; } = 18;
+        public int Kolekcje { get; set; } = 1;
         public HashSet<int> Figurki { get; set; } = [];
         public int[] NotowaniaGieldy { get; set; } = [0,0,0];
         public HashSet<string> Bonusy { get; set; } = ["miodUl", "kawaSalon", "karczowiskoSiano", "winoMorskie", "owceGorskie", "dzieciCiekawe", "pociagZGor"];

@@ -199,5 +199,17 @@ namespace Dziekanowka.Mechanizm
             await File.WriteAllTextAsync(tmp, json);
             File.Move(tmp, sciezka, overwrite: true);
         }
+        public async Task ZrestartujAktualnegoGracza()
+        {
+            var stary = AktualnyGracz!;
+            var klucz = stary.Nazwa.ToLower();
+            var nowy = new Gracz(stary.Nazwa);
+            nowy.Haslo = stary.Haslo;
+            nowy.LosujNowaMisje();
+            var gracze = await WczytajWszystkichGraczy();
+            gracze[klucz] = nowy;
+            await ZapiszWszystkichGraczy(gracze);
+            await ZaladujGracza(stary.Nazwa);
+        }
     }
 }

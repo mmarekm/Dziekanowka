@@ -15,6 +15,20 @@
         </div>
     }
     <div class="abs hodowcaPrawyDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DomSalon)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs restartPanel @(pokazPotwierdzenie ? "restartOtwarty" : "")">
+        @if (!pokazPotwierdzenie)
+        {
+            <button class="restartBtn" @onclick="() => pokazPotwierdzenie = true">Zacznij od nowa</button>
+        }
+        else
+        {
+            <div class="restartPytanie">Na pewno? Stracisz cały postęp!</div>
+            <div class="restartPrzyciski">
+                <button class="restartBtn restartNie" @onclick="() => pokazPotwierdzenie = false">Nie</button>
+                <button class="restartBtn restartTak" @onclick="Restartuj">Tak, usuń</button>
+            </div>
+        }
+    </div>
 </div>
 
 @code {
@@ -27,4 +41,10 @@
     private string[] gieldy = ["Glownej", "Duzej", "Malej"];
     private int CenaAkcji(string akcja) => akcja == "Glownej" ? wartoscGlownej : akcja == "Duzej" ? wartoscDuzej : wartoscMalej;
     private int IndeksAkcjiGracza(string akcja) => akcja == "Glownej" ? 0 : akcja == "Duzej" ? 1 : 2;
+    private bool pokazPotwierdzenie = false;
+    private async Task Restartuj()
+    {
+        await ladowanieGracza.ZrestartujAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo);
+    }
 }

@@ -11,16 +11,16 @@
     @for (int x = 0; x < 7; x++)
     {
         var localX = x;
-        var zboze = Gracz.UprawyZboza.First(z => z.X == localX);
+        var zboze = Gracz.Zboza.First(z => z.PoleX == localX);
         <div class="@($"abs zbozePole{localX} pojedynczeZboze")">
             <div class="abs obrysPola @(!MoznaUprawiac(zboze) ? "nieMoznaKliknac" : "wyroznionyDiv wyroznionyZielonoDiv")" @onclick="async () => await UprawiajZboze(zboze)">
-                <div class="abs ileZyskuZboza">+ @zboze.Poziom</div>
+                <div class="abs ileZyskuZboza">+ @zboze.PoziomUprawy</div>
                 <div class="abs ileZbozaPole">
                     <img class="obrazekWypelnia" src="img/przedmioty/worekPole.png" />
-                    <div class="abs liczbaZbozaPole dCenter">@zboze.LiczbaPosiadanych(Gracz)</div>
+                    <div class="abs liczbaZbozaPole dCenter">@zboze.Ilosc</div>
                 </div>
             </div>
-        </div>        
+        </div>
     }
 </div>
 
@@ -29,11 +29,11 @@
     public Gracz Gracz { get; set; } = null!;
     [Parameter]
     public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-    private bool MoznaUprawiac(UprawaZboza zboze) => Gracz.IloscPrzedmiotow("pelnaButelka") > 0 && zboze.Poziom > 0;
-    public async Task UprawiajZboze(UprawaZboza zboze)
+    private bool MoznaUprawiac(ZbozeGracza zboze) => Gracz.IloscPrzedmiotow("pelnaButelka") > 0 && zboze.PoziomUprawy > 0;
+    public async Task UprawiajZboze(ZbozeGracza zboze)
     {
         if (!MoznaUprawiac(zboze)) return;
-        Gracz.Zboze(zboze.Zboze).Ilosc += zboze.Poziom;
+        zboze.Ilosc += zboze.PoziomUprawy;
         Gracz.Przedmiot("pelnaButelka").Ilosc--;
         Gracz.Przedmiot("pustaButelka").Ilosc++;
         await ladowanieGracza.ZapiszAktualnegoGracza();

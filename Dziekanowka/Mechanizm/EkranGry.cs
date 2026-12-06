@@ -123,6 +123,8 @@
         Ratusz,
         RatuszSentymentalny,
         RatuszSentymentalnyDostal,
+        RatuszUrzedyIntro,
+        RatuszUrzadKury,
         AnimacjaTraktora,
         AnimacjaTraktoraPowrot,
         AutobusJedzie,
@@ -189,6 +191,7 @@
         BankierDziala,
         AltruistaJaskiniowyDaje,
         AutobusTargowisko,
-        RzezbiarzWrecza
+        RzezbiarzWrecza,
+        UrzadKurAkceptuje
     }
 }

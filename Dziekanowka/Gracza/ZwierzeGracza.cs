@@ -37,6 +37,20 @@
             "krowa" => Ilosc < 1 ? 55 : Ilosc * 40 + 60,
             _ => 0
         };
+        public int MaxPoziomBudynku => Nazwa switch
+            {
+                "kura" => 4,
+                "ges" => 0,
+                "indyk" => 0,
+                "kaczka" => 0,
+                "krolik" => 0,
+                "swinia" => 0,
+                "owca" => 0,
+                "alpaka" => 0,
+                "koza" => 0,
+                "krowa" => 0,
+                _ => 0
+            };
         public static List<ZwierzeGracza> StartoweZwierzaki() => [ new("kura", 1, 1), new("ges"), new("indyk"), new("kaczka"), new("krolik"), new("swinia"), new("owca"), new("alpaka"), new("koza"), new("krowa") ];
     }
 }

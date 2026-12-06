@@ -251,3 +251,56 @@
 .promocjaHetman {
     left: 375px;
 }
+.restartPanel {
+    top: 2%;
+    right: 2%;
+    z-index: 5;
+    text-align: right;
+    font-family: Arial, sans-serif;
+}
+.restartOtwarty {
+    background: rgba(45, 22, 6, 0.88);
+    border: 2px solid #8a5a2b;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.restartPytanie {
+    color: #fbe9c8;
+    font-size: 1.1vw;
+    margin-bottom: 10px;
+}
+.restartPrzyciski {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+.restartBtn {
+    background: rgba(45, 22, 6, 0.45);
+    color: #fbe9c8;
+    border: 1px solid rgba(251, 233, 200, 0.5);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 0.9vw;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s, background 0.2s;
+}
+    .restartBtn:hover {
+        opacity: 1;
+        background: rgba(45, 22, 6, 0.85);
+    }
+.restartOtwarty .restartBtn {
+    opacity: 1;
+    font-size: 1vw;
+    padding: 6px 16px;
+}
+.restartNie {
+    background: #4a6b2a;
+    border-color: #7fa653;
+}
+.restartTak {
+    background: #8b2a1a;
+    border-color: #c9573f;
+}

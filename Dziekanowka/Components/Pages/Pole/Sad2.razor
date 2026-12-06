@@ -12,22 +12,22 @@
         @for (int y = 1; y <= 4; y++)
         {
             var localY = y;
-            var drzewo = Gracz.Sady.First(p => p.Id == 2 && p.X == localX && p.Y == localY);
+            var drzewo = Gracz.Owoce.First(o => o.SadId == 2 && o.SadX == localX && o.SadY == localY);
             <div class="@($"abs drzewo2{localX}{localY} {PojedynczaRoslina(drzewo)}")">
                 <div class="abs obrysPola @(!MoznaUprawiac(drzewo) ? "nieMoznaKliknac" : "wyroznionyDiv wyroznionyZielonoDiv")" @onclick="async () => await UprawiajDrzewo(drzewo)">
-                    <img class="obrazekWypelnia" src="@($"img/pole/{Roslina(drzewo)}{(drzewo.Poziom > -1 ? $"Zadban{Sufiks(drzewo)}" : $"Zaniedban{Sufiks(drzewo)}")}.png")" />
-                    @if (drzewo.Poziom < 0)
+                    <img class="obrazekWypelnia" src="@($"img/pole/{Roslina(drzewo)}{(drzewo.PoziomDrzewa > -1 ? $"Zadban{Sufiks(drzewo)}" : $"Zaniedban{Sufiks(drzewo)}")}.png")" />
+                    @if (drzewo.PoziomDrzewa < 0)
                     {
                         <div class="abs ramkaSekator @(Gracz.JestPrzedmiot("sekator") ? "motykaTrue" : "motykaFalse")"></div>
                     }
                     else
                     {
-                        <div class="abs ileZyskuZPola">+ @drzewo.Poziom</div>
+                        <div class="abs ileZyskuZPola">+ @drzewo.PoziomDrzewa</div>
                     }
-                    <div class="abs @OwocNaPolu(drzewo)"><img class="obrazekWypelnia" src="@($"img/przedmioty/owoce/{drzewo.Owoc}.png")" /></div>
+                    <div class="abs @OwocNaPolu(drzewo)"><img class="obrazekWypelnia" src="@($"img/przedmioty/owoce/{drzewo.Nazwa}.png")" /></div>
                     <div class="abs ileWarzywPole">
                         <img class="obrazekWypelnia" src="img/przedmioty/worekPole.png" />
-                        <div class="abs liczbaWarzywPole">@drzewo.LiczbaPosiadanych(Gracz)</div>
+                        <div class="abs liczbaWarzywPole">@drzewo.Ilosc</div>
                     </div>
                 </div>
             </div>
@@ -45,25 +45,28 @@
     private List<string> krzewowe = ["malina", "jeżyna", "borówka", "porzeczkaCzerwona", "porzeczkaCzarna", "żurawina"];
     private List<string> pnące = ["winogronoJasne", "winogronoRóżowe", "winogronoCiemne", "kiwi", "marakuja"];
     private List<string> ziemne = ["truskawka", "ananas", "arbuz", "melon"];
-    private string PojedynczaRoslina(SadyGracza drzewo) => drzewo.Owoc == "banan" ? "pojedynczaPalma" : krzewowe.Contains(drzewo.Owoc) ? "pojedynczyKrzew" : pnące.Contains(drzewo.Owoc) ? "pojedynczePnacze" : "pojedynczeZiemne";
-    private string Roslina(SadyGracza drzewo) => drzewo.Owoc == "banan" ? "palma" : krzewowe.Contains(drzewo.Owoc) ? "krzew" : pnące.Contains(drzewo.Owoc) ? "pnacze" : "ziemne";
-    private string Sufiks(SadyGracza drzewo) => Roslina(drzewo) == "palma" ? "a" : Roslina(drzewo) == "krzew" ? "y" : "e";
-    private string OwocNaPolu(SadyGracza drzewo) => drzewo.Owoc == "banan" ? "owocNaPalmie" : krzewowe.Contains(drzewo.Owoc) ? "owocNaKrzewie" : pnące.Contains(drzewo.Owoc) ? "owocNaPnaczu" : "owocNaZiemnym";
-    private bool MoznaUprawiac(SadyGracza drzewo) => (drzewo.Poziom < 0 && Gracz.JestPrzedmiot("sekator")) || (drzewo.Poziom > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
-    public async Task UprawiajDrzewo(SadyGracza drzewo)
+    private string PojedynczaRoslina(OwocGracza drzewo) => drzewo.Nazwa == "banan" ? "pojedynczaPalma" : krzewowe.Contains(drzewo.Nazwa) ? "pojedynczyKrzew" : pnące.Contains(drzewo.Nazwa) ? "pojedynczePnacze" : "pojedynczeZiemne";
+    private string Roslina(OwocGracza drzewo) => drzewo.Nazwa == "banan" ? "palma" : krzewowe.Contains(drzewo.Nazwa) ? "krzew" : pnące.Contains(drzewo.Nazwa) ? "pnacze" : "ziemne";
+    private string Sufiks(OwocGracza drzewo) => Roslina(drzewo) == "palma" ? "a" : Roslina(drzewo) == "krzew" ? "y" : "e";
+    private string OwocNaPolu(OwocGracza drzewo) => drzewo.Nazwa == "banan" ? "owocNaPalmie" : krzewowe.Contains(drzewo.Nazwa) ? "owocNaKrzewie" : pnące.Contains(drzewo.Nazwa) ? "owocNaPnaczu" : "owocNaZiemnym";
+    private bool MoznaUprawiac(OwocGracza drzewo) =>
+        (drzewo.PoziomDrzewa < 0 && Gracz.JestPrzedmiot("sekator")) ||
+        (drzewo.PoziomDrzewa > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
+
+    public async Task UprawiajDrzewo(OwocGracza drzewo)
     {
         if (!MoznaUprawiac(drzewo)) return;
-        if (drzewo.Poziom < 0 && Gracz.JestPrzedmiot("sekator"))
+        if (drzewo.PoziomDrzewa < 0 && Gracz.JestPrzedmiot("sekator"))
         {
             Palma = false;
             Krzew = false;
             Pnacze = false;
             Ziemne = false;
-            if (drzewo.Owoc == "banan") Palma = true;
-            if (krzewowe.Contains(drzewo.Owoc)) Krzew = true;
-            if (pnące.Contains(drzewo.Owoc)) Pnacze = true;
-            if (ziemne.Contains(drzewo.Owoc)) Ziemne = true;
-            drzewo.Poziom = 0;
+            if (drzewo.Nazwa == "banan") Palma = true;
+            if (krzewowe.Contains(drzewo.Nazwa)) Krzew = true;
+            if (pnące.Contains(drzewo.Nazwa)) Pnacze = true;
+            if (ziemne.Contains(drzewo.Nazwa)) Ziemne = true;
+            drzewo.PoziomDrzewa = 0;
             Gracz.Przedmioty.RemoveAll(p => p.Nazwa == "sekator");
             await NaZmianeEkranu.InvokeAsync(EkranGry.CzyszczenieDrzewa);
             if (Palma)
@@ -76,7 +79,7 @@
         }
         else
         {
-            Gracz.Owoce.First(o => o.Nazwa == drzewo.Owoc).Ilosc += drzewo.Poziom;
+            drzewo.Ilosc += drzewo.PoziomDrzewa;
             Gracz.Przedmiot("pelnaButelka").Ilosc--;
             Gracz.Przedmiot("pustaButelka").Ilosc++;
         }

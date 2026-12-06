@@ -6,7 +6,7 @@ namespace Dziekanowka
     {
         public string Nazwa { get; set; } = nazwa;
         public string Haslo { get; set; } = "";
-        public int Monety { get; set; } = 500;
+        public int Monety { get; set; } = 0;
         public Statystyki Statystyki { get; set; } = new Statystyki();
         public List<ZwierzeGracza> Zwierzeta { get; set; } = ZwierzeGracza.StartoweZwierzaki();
         public List<ProduktZwierzecy> ProduktyZwierzece { get; set; } = ProduktZwierzecy.StartoweProdukty();
@@ -16,11 +16,8 @@ namespace Dziekanowka
         public List<Ryba> Ryby { get; set; } = Ryba.StartoweRyby();
         public List<ZywnoscPozostale> ZywnoscPozostala { get; set; } = ZywnoscPozostale.StartowaZywnosc();
         public List<BudynekGracza> Budynki { get; set; } = BudynekGracza.StartoweBudynki();
-        public List<PoleUprawne> PolaUprawne { get; set; } = PoleUprawne.StartowePola();
         public List<WarzywoGracza> Warzywa { get; set; } = WarzywoGracza.StartoweWarzywa();
-        public List<SadyGracza> Sady { get; set; } = SadyGracza.StartoweSady();
         public List<OwocGracza> Owoce { get; set; } = OwocGracza.StartoweOwoce();
-        public List<UprawaZboza> UprawyZboza { get; set; } = UprawaZboza.StartoweUprawyZboza();
         public List<ZbozeGracza> Zboza { get; set; } = ZbozeGracza.StartoweZboza();
         public List<KanapkaGracza> Kanapki { get; set; } = [];
         public List<SalatkaGracza> Salatki { get; set; } = [];

@@ -13,23 +13,23 @@
         @for (int y = 1; y <= 4; y++)
         {
             var localY = y;
-            var pole = Gracz.PolaUprawne.First(p => p.Id == 1 && p.X == localX && p.Y == localY);
+            var pole = Gracz.Warzywa.First(w => w.PoleId == 1 && w.PoleX == localX && w.PoleY == localY);
             <div class="@($"abs pojedynczePole1 pole1{localX}{localY}")">
                 <div class="abs obrysPola @(!MoznaUprawiac(pole) ? "nieMoznaKliknac" : "wyroznionyDiv wyroznionyZielonoDiv")" @onclick="async () => await UprawiajPole(pole)">
-                <img class="obrazekWypelnia" src="@($"img/pole/pole{(pole.Poziom > -1 ? "Zadbane" : "Zaniedbane")}.png")" />
-                @if (pole.Poziom < 0)
-                {
-                    <div class="abs ramkaMotyka @(Gracz.JestPrzedmiot("motyka") ? "motykaTrue" : "motykaFalse")"></div>
-                }
-                else
-                {
-                    <div class="abs ileZyskuZPola">+ @pole.Poziom</div>
-                }
-                <div class="abs warzywoNaPolu"><img class="obrazekWypelnia" src="@($"img/przedmioty/warzywa/{pole.Warzywo}.png")" /></div>
-                <div class="abs ileWarzywPole">
-                    <img class="obrazekWypelnia" src="img/przedmioty/worekPole.png" />
-                    <div class="abs liczbaWarzywPole dCenter">@pole.LiczbaPosiadanych(Gracz)</div>
-                </div>
+                    <img class="obrazekWypelnia" src="@($"img/pole/pole{(pole.PoziomPola > -1 ? "Zadbane" : "Zaniedbane")}.png")" />
+                    @if (pole.PoziomPola < 0)
+                    {
+                        <div class="abs ramkaMotyka @(Gracz.JestPrzedmiot("motyka") ? "motykaTrue" : "motykaFalse")"></div>
+                    }
+                    else
+                    {
+                        <div class="abs ileZyskuZPola">+ @pole.PoziomPola</div>
+                    }
+                    <div class="abs warzywoNaPolu"><img class="obrazekWypelnia" src="@($"img/przedmioty/warzywa/{pole.Nazwa}.png")" /></div>
+                    <div class="abs ileWarzywPole">
+                        <img class="obrazekWypelnia" src="img/przedmioty/worekPole.png" />
+                        <div class="abs liczbaWarzywPole dCenter">@pole.Ilosc</div>
+                    </div>
                 </div>
             </div>
         }
@@ -41,13 +41,17 @@
     public Gracz Gracz { get; set; } = null!;
     [Parameter]
     public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-    private bool MoznaUprawiac(PoleUprawne pole) => (pole.Poziom < 0 && Gracz.JestPrzedmiot("motyka")) || (pole.Poziom > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
-    public async Task UprawiajPole(PoleUprawne pole)
+
+    private bool MoznaUprawiac(WarzywoGracza pole) =>
+        (pole.PoziomPola < 0 && Gracz.JestPrzedmiot("motyka")) ||
+        (pole.PoziomPola > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
+
+    public async Task UprawiajPole(WarzywoGracza pole)
     {
         if (!MoznaUprawiac(pole)) return;
-        if (pole.Poziom < 0 && Gracz.JestPrzedmiot("motyka"))
+        if (pole.PoziomPola < 0 && Gracz.JestPrzedmiot("motyka"))
         {
-            pole.Poziom = 0;
+            pole.PoziomPola = 0;
             Gracz.Przedmioty.RemoveAll(p => p.Nazwa == "motyka");
             await NaZmianeEkranu.InvokeAsync(EkranGry.CzyszczeniePola);
             await Task.Delay(5000);
@@ -55,8 +59,8 @@
         }
         else
         {
-            Gracz.Warzywa.First(w => w.Nazwa == pole.Warzywo).Ilosc += pole.Poziom;
-            Gracz.Przedmiot("pelnaButelka").Ilosc --;
+            pole.Ilosc += pole.PoziomPola;
+            Gracz.Przedmiot("pelnaButelka").Ilosc--;
             Gracz.Przedmiot("pustaButelka").Ilosc++;
         }
         await ladowanieGracza.ZapiszAktualnegoGracza();

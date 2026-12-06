@@ -6,11 +6,11 @@
     <div class="abs guzikSklepikWarzywaDoGlownego" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Sklepik)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs sklepikMonetyGracza">@Gracz.Monety <img src="img/przedmioty/monetaStanSklepik.png" /></div>
     <div class="abs warzywaGrid">
-        @foreach (var pole in Gracz.PolaUprawne)
+        @foreach (var pole in Gracz.Warzywa)
         {
             <div class="polkaItem @(NieKupi(pole) ? "szaryCien nieMoznaKliknac" : "cPoint zielonyCienHover")" @onclick="async () => await KupPoziom(pole)">
                 <div class="polkaItem-gora">@KupnoPoziomu(pole)</div>
-                <div class="polkaItem-obrazek"><img src="img/przedmioty/warzywa/@(pole.Warzywo).png" /></div>
+                <div class="polkaItem-obrazek"><img src="img/przedmioty/warzywa/@(pole.Nazwa).png" /></div>
                 <div class="polkaItem-cena">@CenaPoziomu(pole)<img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
             </div>
         }
@@ -22,14 +22,16 @@
     public Gracz Gracz { get; set; } = null!;
     [Parameter]
     public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-    private string KupnoPoziomu(PoleUprawne pole) => pole.Poziom >= 0 ? $"+ {pole.Poziom + 1}" : "";
-    private int CenaPoziomu(PoleUprawne pole) => (int)Math.Pow(pole.Poziom + 1, 2) * 4;
-    private bool NieKupi(PoleUprawne pole) => pole.Poziom < 0 || Gracz.Monety < CenaPoziomu(pole);
-    public async Task KupPoziom(PoleUprawne pole)
+
+    private string KupnoPoziomu(WarzywoGracza pole) => pole.PoziomPola >= 0 ? $"+ {pole.PoziomPola + 1}" : "";
+    private int CenaPoziomu(WarzywoGracza pole) => (int)Math.Pow(pole.PoziomPola + 1, 2) * 4;
+    private bool NieKupi(WarzywoGracza pole) => pole.PoziomPola < 0 || Gracz.Monety < CenaPoziomu(pole);
+
+    public async Task KupPoziom(WarzywoGracza pole)
     {
         if (NieKupi(pole)) return;
         Gracz.Monety -= CenaPoziomu(pole);
-        pole.Poziom++;
+        pole.PoziomPola++;
         await ladowanieGracza.ZapiszAktualnegoGracza();
     }
 }
