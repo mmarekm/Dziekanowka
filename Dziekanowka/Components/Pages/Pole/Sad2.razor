@@ -49,10 +49,7 @@
     private string Roslina(OwocGracza drzewo) => drzewo.Nazwa == "banan" ? "palma" : krzewowe.Contains(drzewo.Nazwa) ? "krzew" : pnące.Contains(drzewo.Nazwa) ? "pnacze" : "ziemne";
     private string Sufiks(OwocGracza drzewo) => Roslina(drzewo) == "palma" ? "a" : Roslina(drzewo) == "krzew" ? "y" : "e";
     private string OwocNaPolu(OwocGracza drzewo) => drzewo.Nazwa == "banan" ? "owocNaPalmie" : krzewowe.Contains(drzewo.Nazwa) ? "owocNaKrzewie" : pnące.Contains(drzewo.Nazwa) ? "owocNaPnaczu" : "owocNaZiemnym";
-    private bool MoznaUprawiac(OwocGracza drzewo) =>
-        (drzewo.PoziomDrzewa < 0 && Gracz.JestPrzedmiot("sekator")) ||
-        (drzewo.PoziomDrzewa > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
-
+    private bool MoznaUprawiac(OwocGracza drzewo) => (drzewo.PoziomDrzewa < 0 && Gracz.JestPrzedmiot("sekator")) || (drzewo.PoziomDrzewa > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
     public async Task UprawiajDrzewo(OwocGracza drzewo)
     {
         if (!MoznaUprawiac(drzewo)) return;

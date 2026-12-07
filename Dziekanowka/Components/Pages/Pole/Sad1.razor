@@ -35,15 +35,9 @@
     }
 </div>
 @code {
-    [Parameter]
-    public Gracz Gracz { get; set; } = null!;
-    [Parameter]
-    public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-
-    private bool MoznaUprawiac(OwocGracza drzewo) =>
-        (drzewo.PoziomDrzewa < 0 && Gracz.JestPrzedmiot("sekator")) ||
-        (drzewo.PoziomDrzewa > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
-
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool MoznaUprawiac(OwocGracza drzewo) => (drzewo.PoziomDrzewa < 0 && Gracz.JestPrzedmiot("sekator")) || (drzewo.PoziomDrzewa > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
     public async Task UprawiajDrzewo(OwocGracza drzewo)
     {
         if (!MoznaUprawiac(drzewo)) return;

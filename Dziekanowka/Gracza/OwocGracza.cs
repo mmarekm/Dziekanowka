@@ -10,11 +10,8 @@
         public int PoziomDrzewa { get; set; } = -1;
         public static List<OwocGracza> StartoweOwoce()
         {
-            string[] sad1 = [ "brzoskwinia", "nektarynka", "morela", "śliwka", "wiśnia", "czereśnia", "jabłko", "gruszka", "pomarańcza",
-                "mandarynka", "cytryna", "grejpfrut", "mango", "papaja", "awokado", "kokos" ];
-            string[] sad2 = [ "truskawka", "malina", "jeżyna", "borówka", "porzeczkaCzerwona", "porzeczkaCzarna", "żurawina", "banan", "ananas",
-                "marakuja", "arbuz", "melon", "winogronoJasne", "winogronoRóżowe", "winogronoCiemne", "kiwi" ];
-
+            string[] sad1 = [ "brzoskwinia", "nektarynka", "morela", "śliwka", "wiśnia", "czereśnia", "jabłko", "gruszka", "pomarańcza", "mandarynka", "cytryna", "grejpfrut", "mango", "papaja", "awokado", "kokos" ];
+            string[] sad2 = [ "truskawka", "malina", "jeżyna", "borówka", "porzeczkaCzerwona", "porzeczkaCzarna", "żurawina", "banan", "ananas", "marakuja", "arbuz", "melon", "winogronoJasne", "winogronoRóżowe", "winogronoCiemne", "kiwi" ];
             var wynik = new List<OwocGracza>();
             DodajOwoceSadu(wynik, 1, sad1);
             DodajOwoceSadu(wynik, 2, sad2);

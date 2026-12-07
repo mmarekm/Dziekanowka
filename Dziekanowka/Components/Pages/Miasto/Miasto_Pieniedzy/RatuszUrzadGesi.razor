@@ -1,0 +1,58 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoPieniedzy/ratuszUrzadGesi.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.RatuszUrzedyIntro)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter urzadZwierzaAkceptuje @(moznaAkceptacja ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="UrzadAkceptuje">@((ges.PoziomBudynku + 1) * 10)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/gesJajo.png" /></div>
+    <div class="abs @KlasaPowitania">25<img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/walutaGlina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/siano.png" /></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool Powitaj { get; set; } = false;
+    private bool Znikanie { get; set; } = false;
+    private string KlasaPowitania => Powitaj ? (Znikanie ? "powitanieDzienne zanikaj" : "powitanieDzienne") : "ukryty";
+    private ZwierzeGracza ges => Gracz.Zwierzeta.First(z => z.Nazwa == "ges");
+    private bool moznaAkceptacja => Gracz.ProduktZ("gesJajo").Ilosc >= (ges.PoziomBudynku + 1) * 10;
+    protected override async Task OnInitializedAsync()
+    {
+        if (Gracz.Statystyki.OtwarteOkno == "urzadGesiAkceptuje")
+        {
+            Gracz.Statystyki.OtwarteOkno = "";
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            Powitaj = true;
+            Znikanie = false;
+            StateHasChanged();
+            await Task.Delay(100);
+            Znikanie = true;
+            StateHasChanged();
+            await Task.Delay(4000);
+            Powitaj = false;
+            Znikanie = false;
+            StateHasChanged();
+        }
+    }
+    private async Task UrzadAkceptuje()
+    {
+        if (Gracz.ProduktZ("gesJajo").Ilosc >= (ges.PoziomBudynku + 1) * 10)
+        {
+            Gracz.ProduktZ("gesJajo").Ilosc -= (ges.PoziomBudynku + 1) * 10;
+            if (ges.PoziomBudynku < ges.MaxPoziomBudynku)
+                ges.MoznaUpgBudynek = true;
+            else
+            {
+                Gracz.Przedmiot("drewno").Ilosc += 25;
+                Gracz.Przedmiot("walutaGlina").Ilosc++;
+                Gracz.Przedmiot("walutaTrzcina").Ilosc++;
+                Gracz.DajSiano();
+                Gracz.Statystyki.OtwarteOkno = "urzadGesiAkceptuje";
+            }
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            await NaZmianeEkranu.InvokeAsync(EkranGry.UrzadGesiAkceptuje);
+            await Task.Delay(10000);
+            await NaZmianeEkranu.InvokeAsync(EkranGry.RatuszUrzadGesi);
+        }
+    }
+}

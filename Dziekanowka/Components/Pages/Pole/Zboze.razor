@@ -25,10 +25,8 @@
 </div>
 
 @code {
-    [Parameter]
-    public Gracz Gracz { get; set; } = null!;
-    [Parameter]
-    public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
     private bool MoznaUprawiac(ZbozeGracza zboze) => Gracz.IloscPrzedmiotow("pelnaButelka") > 0 && zboze.PoziomUprawy > 0;
     public async Task UprawiajZboze(ZbozeGracza zboze)
     {

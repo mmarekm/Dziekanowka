@@ -4,7 +4,7 @@
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoPieniedzy/ratuszUrzadKury.mp4" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.RatuszUrzedyIntro)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs dCenter urzadKurAkceptuje @(moznaAkceptacja ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="UrzadAkceptuje">@((kura.PoziomBudynku + 1) * 10)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/kuraJajo.png" /></div>
+    <div class="abs dCenter urzadZwierzaAkceptuje @(moznaAkceptacja ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="UrzadAkceptuje">@((kura.PoziomBudynku + 1) * 10)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/kuraJajo.png" /></div>
     <div class="abs @KlasaPowitania">20<img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/walutaGlina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/siano.png" /></div>
 </div>
 

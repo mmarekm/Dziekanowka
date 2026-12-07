@@ -99,6 +99,9 @@
         kura.PoziomBudynku++;
         kura.MoznaUpgBudynek = false;
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.RozbudowaZwierzynca);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Kurnik);
     }
     public void Dispose()
     {

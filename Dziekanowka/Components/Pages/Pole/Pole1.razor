@@ -37,15 +37,9 @@
 </div>
 
 @code {
-    [Parameter]
-    public Gracz Gracz { get; set; } = null!;
-    [Parameter]
-    public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-
-    private bool MoznaUprawiac(WarzywoGracza pole) =>
-        (pole.PoziomPola < 0 && Gracz.JestPrzedmiot("motyka")) ||
-        (pole.PoziomPola > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
-
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool MoznaUprawiac(WarzywoGracza pole) => (pole.PoziomPola < 0 && Gracz.JestPrzedmiot("motyka")) || (pole.PoziomPola > 0 && Gracz.IloscPrzedmiotow("pelnaButelka") > 0);
     public async Task UprawiajPole(WarzywoGracza pole)
     {
         if (!MoznaUprawiac(pole)) return;

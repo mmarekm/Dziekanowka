@@ -42,8 +42,8 @@ else
         EkranGry.MlekoLeciWDomMleka, EkranGry.KuchniaPracuje, EkranGry.WinoMorskieDlaPlebana, EkranGry.WniesionoBuleczke, EkranGry.LesneMyszyZjedza, EkranGry.BonusZaOwce, EkranGry.DzieciCiekaweCiesza, EkranGry.ZjedzaPlatki, EkranGry.CiastoDlaStajennego,
         EkranGry.PociagCzarnyDoTunelu, EkranGry.PociagCzarnyZTunelu, EkranGry.KlaunNalewaKawe, EkranGry.DoczekalPiorIFuter, EkranGry.SzyjeZPiorIFutra, EkranGry.SprzedajeTowarZGliny, EkranGry.SprzedajeTowarZTrzciny, EkranGry.BiletWStodole, EkranGry.WjazdStacjaKopalnie, EkranGry.WyjazdStacjaKopalnie,
         EkranGry.WjazdKopalniaGliny, EkranGry.ChlopiecStodolaOtrzymal, EkranGry.KopalniaGlinyWygrana, EkranGry.KopalniaGlinyPrzegrana, EkranGry.PlynieNaWyspeTrzcin, EkranGry.RybacyKarmieni, EkranGry.KopalniaTrzcinyWygrana, EkranGry.KopalniaTrzcinyRemis, EkranGry.KopalniaTrzcinyPrzegrana,
-        EkranGry.ZielarzDostal, EkranGry.LingwistaDostal, EkranGry.BankierDziala, EkranGry.RatuszSentymentalnyDostal, EkranGry.AutobusTargowisko, EkranGry.RzezbiarzWrecza,
-        EkranGry.UrzadKurAkceptuje];
+        EkranGry.ZielarzDostal, EkranGry.LingwistaDostal, EkranGry.BankierDziala, EkranGry.RatuszSentymentalnyDostal, EkranGry.AutobusTargowisko, EkranGry.RzezbiarzWrecza, EkranGry.RozbudowaZwierzynca,
+        EkranGry.UrzadKurAkceptuje, EkranGry.UrzadGesiAkceptuje];
     private Type GetComponentType() => Type.GetType(aktualnyEkran.ToString()) ?? GetType().Assembly.GetTypes().FirstOrDefault(t => t.Name == aktualnyEkran.ToString())!;
     private Dictionary<string, object>? GetParameters() => ekranyBezParametrow.Contains(aktualnyEkran) ? null : aktualnyEkran == EkranGry.Start ? new() { ["NaStartGry"] = EventCallback.Factory.Create<string>(this, WywolajStartGry) } : new() { ["Gracz"] = gracz!, ["NaZmianeEkranu"] = EventCallback.Factory.Create<EkranGry>(this, ZmienEkran) };
     private bool Powitaj { get; set; } = false;
@@ -76,6 +76,7 @@ else
         EkranGry.CzyszczeniePola or EkranGry.CzyszczenieDrzewa => EkranGry.PoleIntro,
         EkranGry.PsySasiadaSzczekaja or EkranGry.SamochodDoMiasta or EkranGry.SamochodDoDomu => EkranGry.ZaBrama,
         EkranGry.KoszenieTrawy => EkranGry.GarazGospodarczy,
+        EkranGry.RozbudowaZwierzynca => EkranGry.Zwierzyniec,
         EkranGry.PtaszkiZjedza or EkranGry.GarnekGotowanie or EkranGry.PatelniaSmazenie or EkranGry.PieczenieChleba or EkranGry.PieczenieCiasta or EkranGry.PieczenieWedliny or EkranGry.WyciskarkaPraca or EkranGry.KawaPraca => EkranGry.DomKuchnia,
         EkranGry.MaselnicaPraca or EkranGry.SerowarniaPraca or EkranGry.ZarnaPraca or EkranGry.PlatkarkaPraca or EkranGry.BeczkaPraca or EkranGry.MlynekPraca => EkranGry.Przetwornia,
         EkranGry.LasGrzyby or EkranGry.GrzybyZnalezione => EkranGry.LasIntro,
@@ -112,6 +113,7 @@ else
         EkranGry.AutobusTargowisko => EkranGry.MiastoHandlu,
         EkranGry.RzezbiarzWrecza => EkranGry.RzezbiarzDrewno,
         EkranGry.UrzadKurAkceptuje => EkranGry.RatuszUrzadKury,
+        EkranGry.UrzadGesiAkceptuje => EkranGry.RatuszUrzadGesi,
         EkranGry.PlynieNaWyspeTrzcin or EkranGry.RybacyKarmieni or EkranGry.KopalniaTrzcinyWygrana or EkranGry.KopalniaTrzcinyRemis or EkranGry.KopalniaTrzcinyPrzegrana or EkranGry.KopalniaTrzciny=> EkranGry.LasRodzinaRybakow,
         EkranGry.WjazdStacjaKopalnie or EkranGry.KopalniaGliny or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana or EkranGry.KopalniaGlinyPrzegrana => EkranGry.StacjaKopalnie,
         _ => ekran
@@ -176,6 +178,7 @@ else
             EkranGry.TargowiskoBilety or EkranGry.TargowiskoGlina or EkranGry.TargowiskoTrzcina or EkranGry.AutobusTargowisko => "mp3/Tla/miastohandlu.mp3",
             EkranGry.Bank or EkranGry.Gielda or EkranGry.Ratusz or EkranGry.RatuszSentymentalny or EkranGry.RatuszUrzedyIntro => "mp3/Tla/miastopieniedzy.mp3",
             EkranGry.RatuszUrzadKury or EkranGry.UrzadKurAkceptuje => "mp3/Tla/kurnik.mp3",
+            EkranGry.RatuszUrzadGesi or EkranGry.UrzadGesiAkceptuje => "mp3/Tla/gesiarnia.mp3",
             EkranGry.AltruistaJaskiniowy => "mp3/Tla/stacjajaskinia.mp3",
             EkranGry.WyjazdStacjaKopalnie or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana => "mp3/Tla/stacjakopalnie.mp3",
             EkranGry.KopalniaGlinyPrzegrana => "mp3/Tla/kopalniagliny.mp3",
@@ -183,7 +186,8 @@ else
             EkranGry.KopalniaTrzcinyPrzegrana => "mp3/Tla/kopalniatrzciny.mp3",
             EkranGry.RzezbiarzDrewno or EkranGry.DomSkrytkaFigurki => "mp3/Tla/drewnianaoaza.mp3",
             EkranGry.ChlopiecZje or EkranGry.KotZje or EkranGry.FanZdrowyRadosc or EkranGry.MlekoLeciWDomMleka or EkranGry.KuchniaPracuje or EkranGry.WniesionoBuleczke or EkranGry.LesneMyszyZjedza or EkranGry.ZjedzaPlatki or EkranGry.CiastoDlaStajennego
-            or EkranGry.KlaunNalewaKawe or EkranGry.DoczekalPiorIFuter or EkranGry.ChlopiecStodolaOtrzymal or EkranGry.ZielarzDostal or EkranGry.LingwistaDostal or EkranGry.AltruistaJaskiniowyDaje or EkranGry.RatuszSentymentalnyDostal => "mp3/Dzwieki/fanfara.mp3",
+            or EkranGry.KlaunNalewaKawe or EkranGry.DoczekalPiorIFuter or EkranGry.ChlopiecStodolaOtrzymal or EkranGry.ZielarzDostal or EkranGry.LingwistaDostal or EkranGry.AltruistaJaskiniowyDaje or EkranGry.RatuszSentymentalnyDostal
+            or EkranGry.RozbudowaZwierzynca => "mp3/Dzwieki/fanfara.mp3",
             EkranGry.CzyszczeniePola or EkranGry.CzyszczenieDrzewa or EkranGry.PtaszkiZjedza => null,
             _ => $"mp3/Tla/{ekran.ToString().ToLower()}.mp3"
         };

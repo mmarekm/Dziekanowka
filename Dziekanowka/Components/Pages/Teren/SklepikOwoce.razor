@@ -21,11 +21,9 @@
     public Gracz Gracz { get; set; } = null!;
     [Parameter]
     public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-
     private string KupnoPoziomu(OwocGracza drzewo) => drzewo.PoziomDrzewa >= 0 ? $"+ {drzewo.PoziomDrzewa + 1}" : "";
     private int CenaPoziomu(OwocGracza drzewo) => (int)Math.Pow(drzewo.PoziomDrzewa + 1, 2) * 4;
     private bool NieKupi(OwocGracza drzewo) => drzewo.PoziomDrzewa < 0 || Gracz.Monety < CenaPoziomu(drzewo);
-
     public async Task KupPoziom(OwocGracza drzewo)
     {
         if (NieKupi(drzewo)) return;

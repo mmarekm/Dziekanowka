@@ -1,9 +1,6 @@
 ﻿.zwierzyniecWidok {
     background-image: url('../img/zwierzyniec/zwierzyniecWidok.webp');
 }
-.gesiarniaWidok {
-    background-image: url('../img/zwierzyniec/gesiarniaWidok.png');
-}
 .indyczarniaWidok {
     background-image: url('../img/zwierzyniec/indyczarniaWidok.png');
 }
@@ -146,13 +143,6 @@
     bottom: 200px;
     z-index: 2;
 }
-.calaGesiarnia {
-    top: 380px;
-    left: 330px;
-    width: 750px;
-    height: 450px;
-    z-index: 2;
-}
 .calaIndyczarnia {
     top: 480px;
     left: 250px;
@@ -209,9 +199,6 @@
     height: 640px;
     z-index: 2;
 }
-.gesWGesiarni {
-    width: 120px;
-}
 .indykWIndyczarni {
     width: 120px;
 }
@@ -235,13 +222,6 @@
 }
 .krowaWOborze {
     width: 500px;
-}
-.gesiarniaDoZwierzyncaGuzik {
-    bottom: 0;
-    right: 0;
-    width: 565px;
-    height: 242px;
-    z-index: 3;
 }
 .indyczarniaDoZwierzyncaGuzik {
     bottom: 0;
@@ -433,12 +413,6 @@
     font-weight: bold;
     color: tan;
 }
-.liczbaGesiGesiarnia {
-    top: 75px;
-    right: 70px;
-    width: 240px;
-    height: 100px;
-}
 .liczbaIndykowIndyczarnia {
     top: 85px;
     right: 90px;
@@ -488,17 +462,6 @@
     width: 170px;
     font-size: 110px;
     height: 112px;
-}
-.ramkaWarzywKurnik {
-    top: 310px;
-    width: 90px;
-    height: 36px;
-    z-index: 2;
-    border-radius: 10px;
-    background-color: yellow;
-    font-size: 36px;
-    text-align: center;
-    opacity: 0.7;
 }
 .guzikPokarmDomZwierza {
     right: 50px;
@@ -552,24 +515,6 @@
     width: 170px;
     height: 220px;
     z-index: 3;
-}
-.liczbaJarmuzGesiarnia {
-    right: 445px;
-}
-.guzikJarmuzGesiarnia {
-    right: 420px;
-}
-.liczbaOwiesGesiarnia {
-    right: 250px;
-}
-.guzikOwiesGesiarnia {
-    right: 220px;
-}
-.liczbaOgorekGesiarnia {
-    right: 55px;
-}
-.guzikOgorekGesiarnia {
-    right: 30px;
 }
 .liczbaPszenicyIndyczarnia {
     right: 460px;
@@ -745,13 +690,6 @@
     height: 40px;
     z-index: 2;
 }
-.progresNakarmieniaGesi {
-    top: 511px;
-    right: 75px;
-    width: 430px;
-    height: 40px;
-    z-index: 2;
-}
 .progresNakarmieniaIndykow {
     top: 511px;
     right: 85px;
@@ -836,12 +774,6 @@
     height: 120px;
     z-index: 2;
 }
-.liczbaJajGesiarnia {
-    top: 613px;
-    right: 425px;
-    width: 100px;
-    height: 100px;
-}
 .liczbaJajIndyczarnia {
     top: 622px;
     right: 435px;
@@ -883,15 +815,6 @@
     right: 150px;
     width: 200px;
     height: 90px;
-}
-.nadJajemGesiarnia {
-    top: 600px;
-    right: 70px;
-    width: 254px;
-    height: 112px;
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center center;
 }
 .nadJajemIndyczarnia {
     top: 612px;
@@ -969,13 +892,6 @@
     left: 813px;
     width: 141px;
     height: 72px;
-    z-index: 2;
-}
-.jajoNaGes {
-    top: 363px;
-    left: 695px;
-    width: 159px;
-    height: 77px;
     z-index: 2;
 }
 .jajoNaIndyka {

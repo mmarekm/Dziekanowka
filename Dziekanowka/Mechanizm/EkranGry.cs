@@ -29,6 +29,7 @@
         Obora,
         Stajnia,
         Stajenny,
+        RozbudowaZwierzynca,
         ZaBrama,
         LasIntro,
         LasKarczowisko,
@@ -125,6 +126,7 @@
         RatuszSentymentalnyDostal,
         RatuszUrzedyIntro,
         RatuszUrzadKury,
+        RatuszUrzadGesi,
         AnimacjaTraktora,
         AnimacjaTraktoraPowrot,
         AutobusJedzie,
@@ -192,6 +194,7 @@
         AltruistaJaskiniowyDaje,
         AutobusTargowisko,
         RzezbiarzWrecza,
-        UrzadKurAkceptuje
+        UrzadKurAkceptuje,
+        UrzadGesiAkceptuje
     }
 }

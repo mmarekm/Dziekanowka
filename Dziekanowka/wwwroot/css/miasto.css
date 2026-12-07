@@ -1748,20 +1748,25 @@
         filter: brightness(1.1);
         filter: blur(3px);
     }
-.urzedyIntroDoUrzadKury {
-    left: 170px;
+.urzedyIntroDoUrzad {
     top: 330px;
     width: 300px;
     height: 500px;
     z-index: 2;
 }
-.urzadKurAkceptuje {
+.urzedyIntroDoUrzadKury {
+    left: 180px;   
+}
+.urzedyIntroDoUrzadGesi {
+    left: 590px;
+}
+.urzadZwierzaAkceptuje {
     top: 100px;
     left: 20px;
     gap: 30px;
     width: 200px;
     height: 60px;
-    color: peru;
+    color: purple;
     font-size: 50px;
 }
 .oazaDoRzezbiarza {
