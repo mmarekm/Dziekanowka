@@ -127,6 +127,7 @@
         RatuszUrzedyIntro,
         RatuszUrzadKury,
         RatuszUrzadGesi,
+        RatuszUrzadIndyka,
         AnimacjaTraktora,
         AnimacjaTraktoraPowrot,
         AutobusJedzie,
@@ -195,6 +196,7 @@
         AutobusTargowisko,
         RzezbiarzWrecza,
         UrzadKurAkceptuje,
-        UrzadGesiAkceptuje
+        UrzadGesiAkceptuje,
+        UrzadIndykaAkceptuje
     }
 }

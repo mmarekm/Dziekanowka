@@ -1,9 +1,6 @@
 ﻿.zwierzyniecWidok {
     background-image: url('../img/zwierzyniec/zwierzyniecWidok.webp');
 }
-.indyczarniaWidok {
-    background-image: url('../img/zwierzyniec/indyczarniaWidok.png');
-}
 .kacznikWidok {
     background-image: url('../img/zwierzyniec/kacznikWidok.png');
 }
@@ -143,13 +140,6 @@
     bottom: 200px;
     z-index: 2;
 }
-.calaIndyczarnia {
-    top: 480px;
-    left: 250px;
-    width: 800px;
-    height: 500px;
-    z-index: 2;
-}
 .calyKacznik {
     top: 730px;
     left: 355px;
@@ -199,9 +189,6 @@
     height: 640px;
     z-index: 2;
 }
-.indykWIndyczarni {
-    width: 120px;
-}
 .kaczkaWKaczniku {
     width: 80px;
 }
@@ -222,13 +209,6 @@
 }
 .krowaWOborze {
     width: 500px;
-}
-.indyczarniaDoZwierzyncaGuzik {
-    bottom: 0;
-    right: 0;
-    width: 564px;
-    height: 220px;
-    z-index: 3;
 }
 .kacznikDoZwierzyncaGuzik {
     bottom: 0;
@@ -413,12 +393,6 @@
     font-weight: bold;
     color: tan;
 }
-.liczbaIndykowIndyczarnia {
-    top: 85px;
-    right: 90px;
-    width: 240px;
-    height: 100px;
-}
 .liczbaKaczekKacznik {
     top: 80px;
     right: 70px;
@@ -515,24 +489,6 @@
     width: 170px;
     height: 220px;
     z-index: 3;
-}
-.liczbaPszenicyIndyczarnia {
-    right: 460px;
-}
-.guzikPszenicyIndyczarnia {
-    right: 420px;
-}
-.liczbaFasolaIndyczarnia {
-    right: 265px;
-}
-.guzikFasolaIndyczarnia {
-    right: 220px;
-}
-.liczbaSoczewicaIndyczarnia {
-    right: 70px;
-}
-.guzikSoczewicaIndyczarnia {
-    right: 30px;
 }
 .liczbaGrochKacznik {
     right: 440px;
@@ -774,12 +730,6 @@
     height: 120px;
     z-index: 2;
 }
-.liczbaJajIndyczarnia {
-    top: 622px;
-    right: 435px;
-    width: 100px;
-    height: 100px;
-}
 .liczbaJajKacznik {
     top: 615px;
     right: 410px;
@@ -815,15 +765,6 @@
     right: 150px;
     width: 200px;
     height: 90px;
-}
-.nadJajemIndyczarnia {
-    top: 612px;
-    right: 69px;
-    width: 328px;
-    height: 103px;
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center center
 }
 .nadJajemKacznik {
     top: 596px;
@@ -892,13 +833,6 @@
     left: 813px;
     width: 141px;
     height: 72px;
-    z-index: 2;
-}
-.jajoNaIndyka {
-    top: 249px;
-    left: 655px;
-    width: 101px;
-    height: 63px;
     z-index: 2;
 }
 .stajniaDoStajenny {

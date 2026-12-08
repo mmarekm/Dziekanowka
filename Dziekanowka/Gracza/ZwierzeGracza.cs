@@ -40,8 +40,8 @@
         public int MaxPoziomBudynku => Nazwa switch
             {
                 "kura" => 4,
-                "ges" => 0,
-                "indyk" => 0,
+                "ges" => 4,
+                "indyk" => 4,
                 "kaczka" => 0,
                 "krolik" => 0,
                 "swinia" => 0,

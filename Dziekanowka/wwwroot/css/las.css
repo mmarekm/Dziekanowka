@@ -306,11 +306,12 @@
         opacity: 0.5;
     }
 .daniaDlaRybakow {
-    width: 450px;
+    width: 400px;
     height: 200px;
-    right: 50px;
+    right: 75px;
     top: 200px;
-    display: flex;
+    font-size: 50px;
+    gap: 20px;
 }
 @keyframes migniecieAnim {
     0% { opacity: 0; }

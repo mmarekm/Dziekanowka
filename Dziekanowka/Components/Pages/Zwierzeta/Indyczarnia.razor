@@ -3,90 +3,78 @@
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
 @implements IDisposable
-<div class="indyczarniaWidok widok rel">
-    <div class="abs indyczarniaDoZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/zwierzyniec/indyczarniaDoZwierzyniec.png" /></button></div>
-    <div class="abs calaIndyczarnia">
-        @for (int i = 0; i < Gracz.Zwierze("indyk").Ilosc; i++)
-        {
-            int index = i;
-            <img class="abs indykWIndyczarni obrazekSieMiesci" src="img/zwierzyniec/indyk.png" style="@StylIndykaWIndyczarni(index)" />
-        }
+<div class="widok powitanie rel">
+    <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/indyk.png" />@indyk.Ilosc/@indyk.MaxLiczbaZwierzat</div>
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@Gracz.Zwierze("indyk").Nakarmione" max="@Gracz.Zwierze("indyk").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("indyk").Nakarmione / Gracz.Zwierze("indyk").DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs dCenter produktZwierzecyBudynek">
+        <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/jajo.png" /></div>
+        <div class="lProduktowBudynek">@(Gracz.ProduktZ("indykJajo").Ilosc)</div>
     </div>
-    <div class="abs liczbaPtakDomek liczbaIndykowIndyczarnia">@(Gracz.Zwierze("indyk").Ilosc)</div>
-    <div class="abs progresNakarmieniaIndykow"><progress class="pasekPaliwa" value="@Gracz.Zwierze("indyk").Nakarmione" max="@Gracz.Zwierze("indyk").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("indyk").Nakarmione / Gracz.Zwierze("indyk").DajeProdukt * 100) / 10) "></progress></div>
-    <div class="abs lJajBud liczbaJajIndyczarnia">@(Gracz.ProduktZ("indykJajo").Ilosc)</div>
-    <div class="abs nadJajemIndyczarnia @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/jajaIndyczarnia.png" /></div>
-    <div class="abs ramkaWarzywKurnik liczbaPszenicyIndyczarnia">@(Gracz.Zboze("pszenica").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikPszenicyIndyczarnia @(Gracz.JestZwierze("indyk") && Gracz.JestZboze("pszenica") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmIndyka("pszenica")'></div>
-    <div class="abs ramkaWarzywKurnik liczbaFasolaIndyczarnia">@(Gracz.Warzywo("fasola").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikFasolaIndyczarnia @(Gracz.JestZwierze("indyk") && Gracz.JestWarzywo("fasola") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmIndyka("fasola")'></div>
-    <div class="abs ramkaWarzywKurnik liczbaSoczewicaIndyczarnia">@(Gracz.Warzywo("soczewica").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikSoczewicaIndyczarnia @(Gracz.JestZwierze("indyk") && Gracz.JestWarzywo("soczewica") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmIndyka("soczewica")'></div>
-    <div class="abs jajoNaIndyka @(Gracz.JestZwierze("indyk") && Gracz.JestProduktZ("indykJajo") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Wyklucie"><img class="obrazekSieMiesci" src="img/zwierzyniec/jajoNaIndyka.png" /></div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm1DomZwierza @(Gracz.JestZwierze("indyk") && Gracz.JestWarzywo("fasola") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("fasola")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/fasola.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("fasola").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm2DomZwierza @(Gracz.JestZwierze("indyk") && Gracz.JestWarzywo("soczewica") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("soczewica")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/soczewica.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("soczewica").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm3DomZwierza @(Gracz.JestZwierze("indyk") && Gracz.JestZboze("pszenica") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("pszenica")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/zboza/pszenica.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Zboze("pszenica").Ilosc)</div>
+    </div>
+    @if (indyk.PoziomBudynku < indyk.MaxPoziomBudynku)
+    {
+        <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszIndyczarnie" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
+        <div class="abs dCenter cenaUpgBudynekZwierza">@((indyk.PoziomBudynku + 1) * 7)<img class="obrazekJakTrzeba" src="img/przedmioty/drewno.png" />@(indyk.PoziomBudynku + 1)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaGlina.png" />@(indyk.PoziomBudynku + 1)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaTrzcina.png" />@((indyk.PoziomBudynku + 3) * 3)<img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" /></div>
+        <div class="abs kwitUrzeduBudynekZwierza"><img class="obrazekJakTrzeba" src="img/zwierzyniec/indyczarnia/certyfikatIndyk@(indyk.MoznaUpgBudynek ? "" : "Nie").png" /></div>
+    }
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private ZwierzeGracza indyk => Gracz.Zwierzeta.First(z => z.Nazwa == "indyk");
+    private int indyki => indyk.Ilosc < 7 ? indyk.Ilosc : 9;
+    private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= (indyk.PoziomBudynku + 1) * 7 && Gracz.Przedmiot("walutaGlina").Ilosc >= indyk.PoziomBudynku + 1 && Gracz.Przedmiot("walutaTrzcina").Ilosc >= indyk.PoziomBudynku + 1 && Gracz.Przedmiot("siano").Ilosc >= (indyk.PoziomBudynku + 3) * 3;
+    private string sciezkaWideo => $"img/zwierzyniec/indyczarnia/indyczarnia{indyki}_{indyk.PoziomBudynku}.mp4";
     private bool animujJajo = false;
-    private List<PozycjaIndyka> pozycjeIndyka = new();
+    private bool trzymam = false;
+    private int seria = 0;
     private System.Threading.Timer? timerDzwiekIndyka;
-    private List<System.Threading.Timer?> timeryIndyka = new();
-    private Random random = new Random();
-    private class PozycjaIndyka
-    {
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double CzasPrzejscia { get; set; } = 2;
-        public bool PatrzyWLewo { get; set; }
-    }
     protected override void OnInitialized()
     {
         if (Gracz.JestZwierze("indyk"))
-        {
-            InicjalizujIndyki();
             GulgotanieIndyka();
-        }
-    }
-    private void InicjalizujIndyki()
-    {
-        pozycjeIndyka.Clear();
-        foreach (var timer in timeryIndyka)
-            timer?.Dispose();
-        timeryIndyka.Clear();
-        for (int i = 0; i < Gracz.Zwierze("indyk").Ilosc; i++)
-        {
-            pozycjeIndyka.Add(new PozycjaIndyka { X = random.Next(0, 680), Y = random.Next(0, 380), PatrzyWLewo = random.Next(0, 2) == 0, CzasPrzejscia = random.Next(2, 5) });
-            int index = i;
-            var timer = new System.Threading.Timer(async _ => { await ZmienPozycjeIndyka(index); SpacerowanieIndyka(index); }, null, TimeSpan.FromSeconds(random.Next(1, 5)), Timeout.InfiniteTimeSpan);
-            timeryIndyka.Add(timer);
-        }
     }
     private void GulgotanieIndyka() => timerDzwiekIndyka = new System.Threading.Timer(async _ => { await dzwieki.GraDzwiek("mp3/Dzwieki/indykGulgocze.mp3"); }, null, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(8));
-    private void SpacerowanieIndyka(int index)
+    private async Task StartKarmienia(string karma)
     {
-        if (index >= timeryIndyka.Count) return;
-        timeryIndyka[index]?.Dispose();
-        timeryIndyka[index] = new System.Threading.Timer(async _ => { await ZmienPozycjeIndyka(index); SpacerowanieIndyka(index); }, null, TimeSpan.FromSeconds(random.Next(3, 8)), Timeout.InfiniteTimeSpan);
+        trzymam = true;
+        int mojaSeria = ++seria;
+        if (!await KarmIndyka(karma))
+        {
+            trzymam = false;
+            return;
+        }
+        await Task.Delay(1000);
+        while (trzymam && mojaSeria == seria)
+        {
+            if (!await KarmIndyka(karma)) break;
+            await Task.Delay(100);
+        }
+        trzymam = false;
     }
-    private async Task ZmienPozycjeIndyka(int index)
+    private async Task<bool> KarmIndyka(string karma)
     {
-        if (index >= pozycjeIndyka.Count) return;
-        var kura = pozycjeIndyka[index];
-        var nowaX = random.Next(0, 680);
-        kura.PatrzyWLewo = nowaX < kura.X;
-        kura.X = nowaX;
-        kura.Y = random.Next(0, 380);
-        kura.CzasPrzejscia = random.Next(2, 5);
-        await InvokeAsync(StateHasChanged);
-    }
-    private async Task KarmIndyka(string karma)
-    {
-        if (!Gracz.JestZwierze("indyk") || !(karma != "pszenica" ? Gracz.JestWarzywo(karma) : Gracz.JestZboze(karma))) return;
+        if (!Gracz.JestZwierze("indyk") || !(karma != "pszenica" ? Gracz.JestWarzywo(karma) : Gracz.JestZboze(karma))) return false;
         (karma != "pszenica" ? Gracz.Warzywo(karma) : Gracz.Zboze(karma)).Ilosc--;
         Gracz.Zwierze("indyk").Nakarmione++;
         if (Gracz.Zwierze("indyk").Nakarmione >= Gracz.Zwierze("indyk").DajeProdukt)
         {
+            await InvokeAsync(StateHasChanged);
+            await Task.Delay(300);
             Gracz.Zwierze("indyk").Nakarmione = 0;
             Gracz.ProduktZ("indykJajo").Ilosc += Gracz.Zwierze("indyk").Ilosc;
             animujJajo = true;
@@ -94,26 +82,30 @@
             await Task.Delay(1000);
             animujJajo = false;
             await InvokeAsync(StateHasChanged);
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            return false;
         }
+        await InvokeAsync(StateHasChanged);
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        return true;
     }
-    private string StylIndykaWIndyczarni(int index)
+    private async Task UlepszIndyczarnie()
     {
-        if (index >= pozycjeIndyka.Count) return "";
-        var indyk = pozycjeIndyka[index];
-        return $"left: {indyk.X}px; top: {indyk.Y}px; transform: scaleX({(indyk.PatrzyWLewo ? -1 : 1)}); transition: left {indyk.CzasPrzejscia}s ease-in-out, top {indyk.CzasPrzejscia}s ease-in-out;";
-    }
-    private async Task Wyklucie()
-    {
-        if (!Gracz.JestZwierze("indyk") || !Gracz.JestProduktZ("indykJajo")) return;
-        Gracz.ProduktZ("indykJajo").Ilosc--;
-        Gracz.Zwierze("indyk").Ilosc++;
+        if (!indyk.MoznaUpgBudynek || !stacNaUpg) return;
+        Gracz.Przedmiot("drewno").Ilosc -= (indyk.PoziomBudynku + 1) * 7;
+        Gracz.Przedmiot("walutaGlina").Ilosc -= indyk.PoziomBudynku + 1;
+        Gracz.Przedmiot("walutaTrzcina").Ilosc -= indyk.PoziomBudynku + 1;
+        Gracz.Przedmiot("siano").Ilosc -= (indyk.PoziomBudynku + 3) * 3;
+        indyk.PoziomBudynku++;
+        indyk.MoznaUpgBudynek = false;
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.RozbudowaZwierzynca);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Indyczarnia);
     }
     public void Dispose()
     {
-        foreach (var timer in timeryIndyka)
-            timer?.Dispose();
         timerDzwiekIndyka?.Dispose();
+        trzymam = false;
     }
 }
