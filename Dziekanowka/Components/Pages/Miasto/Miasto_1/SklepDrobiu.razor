@@ -8,22 +8,22 @@
     <div class="abs lMonetSklepDrobiu dCenter">@Gracz.Monety<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /></div>
     <div class="abs hodowcaPrawyDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Miasto1)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs zwierzeSklepDrobiu kuraSklepDrobiu @(Gracz.MoznaKupicZwierze("kura") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("kura")'>
-        <div class="abs infoZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/zwierzyniecDoKurnik.png" /><div>@Gracz.Zwierze("kura").Ilosc</div></div>
+        <div class="abs infoZwierzaSklepDrobiu">@Gracz.Zwierze("kura").Ilosc</div>
         <div class="abs rysunekZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/kura.png" /></div>
         <div class="abs cenaSklepDrobiu"><div>@Gracz.Zwierze("kura").Cena</div><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
     </div>
     <div class="abs zwierzeSklepDrobiu gesSklepDrobiu @(Gracz.MoznaKupicZwierze("ges") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("ges")'>
-        <div class="abs infoZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/zwierzyniecDoGesiarnia.png" /><div>@Gracz.Zwierze("ges").Ilosc</div></div>
+        <div class="abs infoZwierzaSklepDrobiu">@Gracz.Zwierze("ges").Ilosc</div>
         <div class="abs rysunekZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/ges.png" /></div>
         <div class="abs cenaSklepDrobiu"><div>@Gracz.Zwierze("ges").Cena</div><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
     </div>
     <div class="abs zwierzeSklepDrobiu indykSklepDrobiu @(Gracz.MoznaKupicZwierze("indyk") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("indyk")'>
-        <div class="abs infoZwierzaSklepDrobiu" style="gap: 10px;"><img class="obrazekSieMiesci" src="img/zwierzyniec/zwierzyniecDoIndyczarnia.png" /><div>@Gracz.Zwierze("indyk").Ilosc</div></div>
+        <div class="abs infoZwierzaSklepDrobiu" style="gap: 10px;">@Gracz.Zwierze("indyk").Ilosc</div>
         <div class="abs rysunekZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/indyk.png" /></div>
         <div class="abs cenaSklepDrobiu"><div>@Gracz.Zwierze("indyk").Cena</div><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
     </div>
     <div class="abs zwierzeSklepDrobiu kaczkaSklepDrobiu @(Gracz.MoznaKupicZwierze("kaczka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await Kup("kaczka")'>
-        <div class="abs infoZwierzaSklepDrobiu" style="gap: 10px;"><img class="obrazekSieMiesci" src="img/zwierzyniec/zwierzyniecDoKacznik.png" /><div>@Gracz.Zwierze("kaczka").Ilosc</div></div>
+        <div class="abs infoZwierzaSklepDrobiu" style="gap: 10px;">@Gracz.Zwierze("kaczka").Ilosc</div>
         <div class="abs rysunekZwierzaSklepDrobiu"><img class="obrazekSieMiesci" src="img/zwierzyniec/kaczkaIdzie.png" /></div>
         <div class="abs cenaSklepDrobiu"><div>@Gracz.Zwierze("kaczka").Cena</div><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /></div>
     </div>

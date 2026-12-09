@@ -2,11 +2,11 @@
 @using Dziekanowka.Gracza
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/szkola/szkolaIntroWidok@(nrFilmu).mp4" type="video/mp4" /></video>
-    <div class="abs szkolaCel szkolaDoMiasta"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Miasto1)"><img class="obrazekJakTrzeba" src="img/miasto/szkola/strzalkaSzkola.png" /></button></div>
-    <div class="abs szkolaCel szkolaIntroDoReligia"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaReligia)"><img class="obrazekJakTrzeba" src="img/miasto/szkola/strzalkaSzkola.png" /></button></div>
-    <div class="abs szkolaCel szkolaIntroDoInformatyki"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaInformatyka)"><img class="obrazekJakTrzeba" src="img/miasto/szkola/strzalkaSzkola.png" /></button></div>
-    <div class="abs szkolaCel szkolaIntroDoJezyki"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaJezykiIntro)"><img class="obrazekJakTrzeba" src="img/miasto/szkola/strzalkaSzkola.png" /></button></div>
-    <div class="abs szkolaCel szkolaIntroDoMatematyka"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaMatematykaIntro)"><img class="obrazekJakTrzeba" src="img/miasto/szkola/strzalkaSzkola.png" /></button></div>
+    <div class="abs szkolaDoMiasta" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Miasto1)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs szkolaIntroDoReligia" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaReligia)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs szkolaIntroDoInformatyki" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaInformatyka)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs szkolaIntroDoJezyki" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaJezykiIntro)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs szkolaIntroDoMatematyka" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaMatematykaIntro)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 
 @code {

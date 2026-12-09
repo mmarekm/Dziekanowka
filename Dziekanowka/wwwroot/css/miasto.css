@@ -15,15 +15,12 @@
     width: 200px;
     height: 80px;
 }
-.miastoCel {
-    width: 132px;
+.miasto1Powrot {
+    top: 270px;
+    right: 0;
+    width: 180px;
     height: 150px;
     z-index: 2;
-}
-.miasto1Powrot {
-    top: 400px;
-    right: 10px;
-    transform: rotate(-90deg);
 }
 .stanPaliwaMiasto {
     top: 80px;
@@ -44,31 +41,45 @@
     height: 100px;
 }
 .miastoDoBiblioteki {
-    bottom: 70px;
-    left: 1200px;
-    transform: rotate(90deg) scaleX(-1);
+    top: 40px;
+    left: 980px;
+    width: 360px;
+    height: 700px;
+    z-index: 2;
 }
 .sprzedawcaMiasto1 {
     width: 80px;
 }
 .miasto1doSklepDrobiu {
-    bottom: 10px;
-    left: 661px;
-    transform: scaleX(-1) rotate(-90deg);
+    bottom: 210px;
+    left: 650px;
+    width: 300px;
+    height: 200px;
+    transform: rotate(-30deg);
+    z-index: 2;
 }
 .miasto1doSzkoly {
-    top: 250px;
-    left: 450px;
-    transform: scaleY(-1) rotate(135deg);
+    top: 70px;
+    left: 160px;
+    width: 350px;
+    height: 220px;
+    transform: rotate(-25deg);
 }
 .miasto3doSklepBydlo {
-    top: 600px;
-    left: 300px;
-    transform: scaleX(-1) rotate(-90deg);
+    top: 300px;
+    left: 50px;
+    width: 400px;
+    height: 250px;
+    transform: rotate(-15deg);
+    z-index: 2;
 }
 .miasto3DoSklep {
-    bottom: 190px;
-    left: 865px;
+    bottom: 260px;
+    left: 840px;
+    width: 550px;
+    height: 310px;
+    transform: rotate(15deg);
+    z-index: 2;
 }
 .sklepiczekWidok {
     background-image: url('../img/miasto/sklepiczekWidok.webp');
@@ -161,11 +172,8 @@
 .infoZwierzaSklepDrobiu {
     height: 50px;
     width: 100%;
-    gap: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-size: 48px;
+    color: yellow;
 }
 .rysunekZwierzaSklepDrobiu {
     top: 50px;
@@ -188,13 +196,20 @@
     top: 200px;
 }
 .miasto2doSklepDzikich {
-    top: 550px;
+    top: 270px;
     left: 200px;
+    width: 450px;
+    height: 330px;
+    transform: rotate(20deg);
+    z-index: 2;
 }
 .miasto3DoApteka {
-    top: 540px;
-    right: 150px;
-    transform: rotate(-120deg);
+    top: 340px;
+    right: 80px;
+    width: 350px;
+    height: 200px;
+    transform: rotate(15deg);
+    z-index: 2;
 }
 .aptekalSmalcu {
     width: 100px;
@@ -249,8 +264,10 @@
     }
 .miasto2doSklepiczek {
     top: 50px;
-    left: 700px;
-    transform: rotate(-180deg);
+    left: 520px;
+    width: 200px;
+    height: 150px;
+    z-index: 2;
 }
 .lMonetSklepiczek {
     width: 400px;
@@ -433,19 +450,25 @@
     font-size: 16px;
 }
 .miasto1DoKiosk {
-    bottom: 30px;
-    left: 170px;
-    transform: scaleX(-1);
+    bottom: 120px;
+    left: 40px;
+    width: 210px;
+    height: 120px;
+    transform: rotate(-30deg);
 }
 .miasto2DoKiosk {
-    bottom: 20px;
-    left: 450px;
-    transform: scaleX(-1);
+    bottom: 80px;
+    left: 210px;
+    width: 220px;
+    height: 170px;
+    transform: rotate(20deg);
 }
 .miasto3DoKiosk {
-    top: 100px;
-    left: 1100px;
-    transform: rotate(-120deg);
+    top: 5px;
+    left: 980px;
+    width: 220px;
+    height: 100px;
+    z-index: 2;
 }
 .cenaBiletuKiosk {
     top: 35px;
@@ -674,9 +697,11 @@
     transition: opacity 0.3s ease;
 }
 .miasto3NaStacje {
-    left: 500px;
-    top: 130px;
-    transform: scaleX(-1);
+    left: 10px;
+    top: 50px;
+    width: 400px;
+    height: 120px;
+    transform: rotate(-15deg);
 }
 .miastoLesneNaStacje {
     top: 420px;

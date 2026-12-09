@@ -16,29 +16,40 @@
     z-index: 2;
 }
 .szkolaDoMiasta {
-    bottom: 250px;
-    left: 830px;
-    transform: rotate(90deg);
+    bottom: 0;
+    left: 750px;
+    width: 350px;
+    height: 200px;
+    z-index: 2;
 }
 .szkolaIntroDoInformatyki {
-    left: 1080px;
-    top: 520px;
-    transform: rotate(-45deg);
+    left: 1210px;
+    top: 370px;
+    width: 160px;
+    height: 160px;
+    z-index: 2;
 }
 .szkolaIntroDoReligia {
-    left: 600px;
-    bottom: 400px;
-    transform: rotate(135deg);
+    left: 300px;
+    bottom: 150px;
+    width: 400px;
+    height: 300px;
+    transform: rotate(30deg);
+    z-index: 2;
 }
 .szkolaIntroDoJezyki {
-    left: 830px;
-    top: 300px;
-    transform: rotate(-90deg);
+    left: 800px;
+    top: 0;
+    width: 280px;
+    height: 230px;
+    z-index: 2;
 }
 .szkolaIntroDoMatematyka {
-    top: 450px;
-    left: 350px;
-    transform: rotate(180deg);
+    top: 300px;
+    left: 80px;
+    width: 320px;
+    height: 250px;
+    transform: rotate(-45deg);
 }
 .szkolaJezykiIntroDoIntro {
     top: 400px;
@@ -165,9 +176,11 @@
     top: 200px;
 }
 .doSlowa {
-    left: 1100px;
-    top: 200px;
-    transform: rotate(150deg);
+    left: 615px;
+    top: 300px;
+    width: 700px;
+    height: 500px;
+    z-index: 2;
 }
 .slowoDzis {
     left: 80px;
@@ -300,13 +313,18 @@ panelAdminWprowadz {
     background-color: green;
 }
 .szkolaMatematykaIntroDoIntro {
-    right: 125px;
-    top: 400px;
-    transform: rotate(-90deg);
+    right: 70px;
+    top: 100px;
+    width: 300px;
+    height: 400px;
+    z-index: 2;
 }
 .szkolaMatematykaIntroDoGry {
     top: 335px;
-    left: 950px;
+    left: 1160px;
+    width: 200px;
+    height: 150px;
+    z-index: 2;
 }
 .liczbaSzkolaMatematykaGlina {
     height: 180px;

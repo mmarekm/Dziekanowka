@@ -8,10 +8,10 @@
     <div class="abs lBiletowMiasto1 dCenter">@Gracz.Przedmiot("biletAutobus").Ilosc<img class="obrazekJakTrzeba" src="img/przedmioty/biletAutobus.png" /></div>
     <div class="abs autobusAnimacjaM21 @klasaAutobusu1" @onclick="WsiadzDoAutobusu1"><img class="obrazekWypelnia" src="img/miasto/autobus.png" /></div>
     <div class="abs autobusAnimacjaM22 @klasaAutobusu2" @onclick="WsiadzDoAutobusu2"><img class="obrazekWypelnia" src="img/miasto/autobus.png" /></div>
-    <div class="abs miastoCel miasto2doSklepDzikich"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SklepDzikie)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaMiasto.png" /></button></div>
-    <div class="abs miastoCel miasto2doSklepiczek"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Sklepiczek)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaMiasto.png" /></button></div>
-    <div class="abs miastoCel miastoDoBiblioteki"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.BibliotekaIntro)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaMiasto.png" /></button></div>
-    <div class="abs miastoCel miasto2DoKiosk"><button class="wyroznionyGuzik" @onclick="DoKiosku"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaMiasto.png" /></button></div>
+    <div class="abs miasto2doSklepDzikich" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SklepDzikie)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miasto2doSklepiczek" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Sklepiczek)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoDoBiblioteki" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.BibliotekaIntro)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miasto2DoKiosk" @onclick="DoKiosku"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 
 @code {
