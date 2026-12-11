@@ -3,90 +3,78 @@
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
 @implements IDisposable
-<div class="kacznikWidok widok rel">
-    <div class="abs kacznikDoZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/zwierzyniec/kacznikDoZwierzyniec.png" /></button></div>
-    <div class="abs calyKacznik">
-        @for (int i = 0; i < Gracz.Zwierze("kaczka").Ilosc; i++)
-        {
-            int index = i;
-            <img class="abs kaczkaWKaczniku obrazekSieMiesci" src="img/zwierzyniec/kaczkaIdzie.png" style="@StylKaczkiWKaczniku(index)" />
-        }
+<div class="widok powitanie rel">
+    <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/kaczkaIdzie.png" />@kaczka.Ilosc/@kaczka.MaxLiczbaZwierzat</div>
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kaczka").Nakarmione" max="@Gracz.Zwierze("kaczka").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kaczka").Nakarmione / Gracz.Zwierze("kaczka").DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs dCenter produktZwierzecyBudynek">
+        <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/jajo.png" /></div>
+        <div class="lProduktowBudynek">@(Gracz.ProduktZ("kaczkaJajo").Ilosc)</div>
     </div>
-    <div class="abs liczbaPtakDomek liczbaKaczekKacznik">@(Gracz.Zwierze("kaczka").Ilosc)</div>
-    <div class="abs progresNakarmieniaKaczek"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kaczka").Nakarmione" max="@Gracz.Zwierze("kaczka").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kaczka").Nakarmione / Gracz.Zwierze("kaczka").DajeProdukt * 100) / 10) "></progress></div>
-    <div class="abs lJajBud liczbaJajKacznik">@(Gracz.ProduktZ("kaczkaJajo").Ilosc)</div>
-    <div class="abs nadJajemKacznik @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/jajaKacznik.png" /></div>
-    <div class="abs ramkaWarzywKurnik liczbaGrochKacznik">@(Gracz.Warzywo("groch").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikGrochKacznik @(Gracz.JestZwierze("kaczka") && Gracz.JestWarzywo("groch") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKaczke("groch")'></div>
-    <div class="abs ramkaWarzywKurnik liczbaCukiniaKacznik">@(Gracz.Warzywo("cukinia").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikCukiniaKacznik @(Gracz.JestZwierze("kaczka") && Gracz.JestWarzywo("cukinia") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKaczke("cukinia")'></div>
-    <div class="abs ramkaWarzywKurnik liczbaBatatKacznik">@(Gracz.Warzywo("batat").Ilosc)</div>
-    <div class="abs guzikWarzywoKurnik guzikBatatKacznik @(Gracz.JestZwierze("kaczka") && Gracz.JestWarzywo("batat") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKaczke("batat")'></div>
-    <div class="abs jajoNaKaczke @(Gracz.JestZwierze("kaczka") && Gracz.JestProduktZ("kaczkaJajo") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="Wyklucie"><img class="obrazekSieMiesci" src="img/zwierzyniec/jajoNaKaczke.png" /></div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm1DomZwierza @(Gracz.JestZwierze("kaczka") && Gracz.JestWarzywo("groch") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("groch")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/groch.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("groch").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm2DomZwierza @(Gracz.JestZwierze("kaczka") && Gracz.JestWarzywo("cukinia") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("cukinia")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/cukinia.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("cukinia").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm3DomZwierza @(Gracz.JestZwierze("kaczka") && Gracz.JestWarzywo("batat") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("batat")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/batat.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("batat").Ilosc)</div>
+    </div>
+    @if (kaczka.PoziomBudynku < kaczka.MaxPoziomBudynku)
+    {
+        <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszKacznik" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
+        <div class="abs dCenter cenaUpgBudynekZwierza">@((kaczka.PoziomBudynku + 1) * 8)<img class="obrazekJakTrzeba" src="img/przedmioty/drewno.png" />@(kaczka.PoziomBudynku + 1)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaGlina.png" />@(kaczka.PoziomBudynku + 1)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaTrzcina.png" />@((kaczka.PoziomBudynku + 4) * 3)<img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" /></div>
+        <div class="abs kwitUrzeduBudynekZwierza"><img class="obrazekJakTrzeba" src="img/zwierzyniec/kacznik/certyfikatKaczka@(kaczka.MoznaUpgBudynek ? "" : "Nie").png" /></div>
+    }
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private ZwierzeGracza kaczka => Gracz.Zwierzeta.First(z => z.Nazwa == "kaczka");
+    private int kaczki => kaczka.Ilosc < 7 ? kaczka.Ilosc : 9;
+    private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= (kaczka.PoziomBudynku + 1) * 8 && Gracz.Przedmiot("walutaGlina").Ilosc >= kaczka.PoziomBudynku + 1 && Gracz.Przedmiot("walutaTrzcina").Ilosc >= kaczka.PoziomBudynku + 1 && Gracz.Przedmiot("siano").Ilosc >= (kaczka.PoziomBudynku + 4) * 3;
+    private string sciezkaWideo => $"img/zwierzyniec/kacznik/kacznik{kaczki}_{kaczka.PoziomBudynku}.mp4";
     private bool animujJajo = false;
-    private List<PozycjaKaczki> pozycjeKaczki = new();
+    private bool trzymam = false;
+    private int seria = 0;
     private System.Threading.Timer? timerDzwiekKaczki;
-    private List<System.Threading.Timer?> timeryKaczki = new();
-    private Random random = new Random();
-    private class PozycjaKaczki
-    {
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double CzasPrzejscia { get; set; } = 2;
-        public bool PatrzyWLewo { get; set; }
-    }
     protected override void OnInitialized()
     {
         if (Gracz.JestZwierze("kaczka"))
-        {
-            InicjalizujKaczki();
             KwakanieKaczki();
-        }
-    }
-    private void InicjalizujKaczki()
-    {
-        pozycjeKaczki.Clear();
-        foreach (var timer in timeryKaczki)
-            timer?.Dispose();
-        timeryKaczki.Clear();
-        for (int i = 0; i < Gracz.Zwierze("kaczka").Ilosc; i++)
-        {
-            pozycjeKaczki.Add(new PozycjaKaczki { X = random.Next(0, 770), Y = random.Next(0, 170), PatrzyWLewo = random.Next(0, 2) == 0, CzasPrzejscia = random.Next(2, 5) });
-            int index = i;
-            var timer = new System.Threading.Timer(async _ => { await ZmienPozycjeKaczki(index); SpacerowanieKaczki(index); }, null, TimeSpan.FromSeconds(random.Next(1, 5)), Timeout.InfiniteTimeSpan);
-            timeryKaczki.Add(timer);
-        }
     }
     private void KwakanieKaczki() => timerDzwiekKaczki = new System.Threading.Timer(async _ => { await dzwieki.GraDzwiek("mp3/Dzwieki/kaczkaKwacze.mp3"); }, null, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(8));
-    private void SpacerowanieKaczki(int index)
+    private async Task StartKarmienia(string karma)
     {
-        if (index >= timeryKaczki.Count) return;
-        timeryKaczki[index]?.Dispose();
-        timeryKaczki[index] = new System.Threading.Timer(async _ => { await ZmienPozycjeKaczki(index); SpacerowanieKaczki(index); }, null, TimeSpan.FromSeconds(random.Next(3, 8)), Timeout.InfiniteTimeSpan);
+        trzymam = true;
+        int mojaSeria = ++seria;
+        if (!await KarmKaczke(karma))
+        {
+            trzymam = false;
+            return;
+        }
+        await Task.Delay(1000);
+        while (trzymam && mojaSeria == seria)
+        {
+            if (!await KarmKaczke(karma)) break;
+            await Task.Delay(100);
+        }
+        trzymam = false;
     }
-    private async Task ZmienPozycjeKaczki(int index)
+    private async Task<bool> KarmKaczke(string karma)
     {
-        if (index >= pozycjeKaczki.Count) return;
-        var kura = pozycjeKaczki[index];
-        var nowaX = random.Next(0, 770);
-        kura.PatrzyWLewo = nowaX < kura.X;
-        kura.X = nowaX;
-        kura.Y = random.Next(0, 170);
-        kura.CzasPrzejscia = random.Next(2, 5);
-        await InvokeAsync(StateHasChanged);
-    }
-    private async Task KarmKaczke(string karma)
-    {
-        if (!Gracz.JestZwierze("kaczka") || !Gracz.JestWarzywo(karma)) return;
+        if (!Gracz.JestZwierze("kaczka") || !Gracz.JestWarzywo(karma)) return false;
         Gracz.Warzywo(karma).Ilosc--;
         Gracz.Zwierze("kaczka").Nakarmione++;
         if (Gracz.Zwierze("kaczka").Nakarmione >= Gracz.Zwierze("kaczka").DajeProdukt)
         {
+            await InvokeAsync(StateHasChanged);
+            await Task.Delay(300);
             Gracz.Zwierze("kaczka").Nakarmione = 0;
             Gracz.ProduktZ("kaczkaJajo").Ilosc += Gracz.Zwierze("kaczka").Ilosc;
             animujJajo = true;
@@ -94,26 +82,30 @@
             await Task.Delay(1000);
             animujJajo = false;
             await InvokeAsync(StateHasChanged);
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            return false;
         }
+        await InvokeAsync(StateHasChanged);
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        return true;
     }
-    private string StylKaczkiWKaczniku(int index)
+    private async Task UlepszKacznik()
     {
-        if (index >= pozycjeKaczki.Count) return "";
-        var kaczka = pozycjeKaczki[index];
-        return $"left: {kaczka.X}px; top: {kaczka.Y}px; transform: scaleX({(kaczka.PatrzyWLewo ? -1 : 1)}); transition: left {kaczka.CzasPrzejscia}s ease-in-out, top {kaczka.CzasPrzejscia}s ease-in-out;";
-    }
-    private async Task Wyklucie()
-    {
-        if (!Gracz.JestZwierze("kaczka") || !Gracz.JestProduktZ("kaczkaJajo")) return;
-        Gracz.ProduktZ("kaczkaJajo").Ilosc--;
-        Gracz.Zwierze("kaczka").Ilosc++;
+        if (!kaczka.MoznaUpgBudynek || !stacNaUpg) return;
+        Gracz.Przedmiot("drewno").Ilosc -= (kaczka.PoziomBudynku + 1) * 8;
+        Gracz.Przedmiot("walutaGlina").Ilosc -= kaczka.PoziomBudynku + 1;
+        Gracz.Przedmiot("walutaTrzcina").Ilosc -= kaczka.PoziomBudynku + 1;
+        Gracz.Przedmiot("siano").Ilosc -= (kaczka.PoziomBudynku + 4) * 3;
+        kaczka.PoziomBudynku++;
+        kaczka.MoznaUpgBudynek = false;
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.RozbudowaZwierzynca);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Kacznik);
     }
     public void Dispose()
     {
-        foreach (var timer in timeryKaczki)
-            timer?.Dispose();
         timerDzwiekKaczki?.Dispose();
+        trzymam = false;
     }
 }

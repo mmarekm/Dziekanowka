@@ -42,13 +42,13 @@
                 "kura" => 4,
                 "ges" => 4,
                 "indyk" => 4,
-                "kaczka" => 0,
-                "krolik" => 0,
-                "swinia" => 0,
-                "owca" => 0,
-                "alpaka" => 0,
-                "koza" => 0,
-                "krowa" => 0,
+                "kaczka" => 4,
+                "krolik" => 3,
+                "swinia" => 3,
+                "owca" => 2,
+                "alpaka" => 2,
+                "koza" => 2,
+                "krowa" => 2,
                 _ => 0
             };
         public static List<ZwierzeGracza> StartoweZwierzaki() => [ new("kura", 1, 1), new("ges"), new("indyk"), new("kaczka"), new("krolik"), new("swinia"), new("owca"), new("alpaka"), new("koza"), new("krowa") ];

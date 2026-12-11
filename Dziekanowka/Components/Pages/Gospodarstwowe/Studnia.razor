@@ -2,7 +2,7 @@
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 <div class="widok powitanie rel">
-    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/budynki/studnia@(Gracz.PoziomBudynku("studnia")).mp4" type="video/mp4" /></video>
+    <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
     <div class="abs dCenter liczbaMonetStudnia@(Gracz.PoziomBudynku("studnia"))"><img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" />@Gracz.Monety</div>
     <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Gospodarstwo)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs calaSzafaStudniarza@(Gracz.PoziomBudynku("studnia")) @(NieBedzieNalewane ? "nieMoznaKliknac" : "wyroznionyDiv wyroznionyZielonoDiv")" @onclick='async () => await NalejDoButelki(Gracz.PoziomBudynku("studnia"))'></div>
@@ -21,10 +21,9 @@
 </div>
 
 @code {
-    [Parameter]
-    public Gracz Gracz { get; set; } = null!;
-    [Parameter]
-    public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private string sciezkaWideo => $"img/budynki/studnia{Gracz.PoziomBudynku("studnia")}.mp4";
     private int CenaUlepszeniaStudni() => Gracz.KosztUlepszeniaBudynku("studnia");
     private bool MoznaUlepszycStudnie => Gracz.Monety >= CenaUlepszeniaStudni();
     private int PojemnoscPolki(int poziomStudni) => 6 * poziomStudni + 5;

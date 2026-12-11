@@ -1,9 +1,6 @@
 ﻿.zwierzyniecWidok {
     background-image: url('../img/zwierzyniec/zwierzyniecWidok.webp');
 }
-.kacznikWidok {
-    background-image: url('../img/zwierzyniec/kacznikWidok.png');
-}
 .krolikarniaWidok {
     background-image: url('../img/zwierzyniec/krolikarniaWidok.png');
 }
@@ -140,13 +137,6 @@
     bottom: 200px;
     z-index: 2;
 }
-.calyKacznik {
-    top: 730px;
-    left: 355px;
-    width: 850px;
-    height: 250px;
-    z-index: 2;
-}
 .calaKrolikarnia {
     top: 290px;
     left: 220px;
@@ -189,9 +179,6 @@
     height: 640px;
     z-index: 2;
 }
-.kaczkaWKaczniku {
-    width: 80px;
-}
 .krolikWKrolikarni {
     width: 100px;
 }
@@ -209,13 +196,6 @@
 }
 .krowaWOborze {
     width: 500px;
-}
-.kacznikDoZwierzyncaGuzik {
-    bottom: 0;
-    right: 0;
-    width: 560px;
-    height: 259px;
-    z-index: 3;
 }
 .krolikarniaDoZwierzyncaGuzik {
     bottom: 0;
@@ -393,12 +373,6 @@
     font-weight: bold;
     color: tan;
 }
-.liczbaKaczekKacznik {
-    top: 80px;
-    right: 70px;
-    width: 240px;
-    height: 100px;
-}
 .liczbaKrolikowKrolikarnia {
     top: 80px;
     right: 70px;
@@ -489,24 +463,6 @@
     width: 170px;
     height: 220px;
     z-index: 3;
-}
-.liczbaGrochKacznik {
-    right: 440px;
-}
-.guzikGrochKacznik {
-    right: 410px;
-}
-.liczbaCukiniaKacznik {
-    right: 245px;
-}
-.guzikCukiniaKacznik {
-    right: 210px;
-}
-.liczbaBatatKacznik {
-    right: 50px;
-}
-.guzikBatatKacznik {
-    right: 20px;
 }
 .liczbaPietruszkaKrolikarnia {
     right: 470px;
@@ -646,20 +602,6 @@
     height: 40px;
     z-index: 2;
 }
-.progresNakarmieniaIndykow {
-    top: 511px;
-    right: 85px;
-    width: 448px;
-    height: 40px;
-    z-index: 2;
-}
-.progresNakarmieniaKaczek {
-    top: 511px;
-    right: 67px;
-    width: 448px;
-    height: 40px;
-    z-index: 2;
-}
 .progresNakarmieniaKrolika {
     bottom: 210px;
     right: 35px;
@@ -730,12 +672,6 @@
     height: 120px;
     z-index: 2;
 }
-.liczbaJajKacznik {
-    top: 615px;
-    right: 410px;
-    width: 120px;
-    height: 90px;
-}
 .liczbaMlekaObora {
     top: 616px;
     right: 120px;
@@ -765,15 +701,6 @@
     right: 150px;
     width: 200px;
     height: 90px;
-}
-.nadJajemKacznik {
-    top: 596px;
-    right: 69px;
-    width: 305px;
-    height: 129px;
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center center
 }
 .nadMlekiemObora {
     top: 610px;
@@ -827,13 +754,6 @@
     0%, 100% { transform: rotate(0deg); }
     10%, 30%, 50%, 70%, 90% { transform: rotate(-15deg); }
     20%, 40%, 60%, 80% { transform: rotate(15deg); }
-}
-.jajoNaKaczke {
-    top: 442px;
-    left: 813px;
-    width: 141px;
-    height: 72px;
-    z-index: 2;
 }
 .stajniaDoStajenny {
     top: 358px;
