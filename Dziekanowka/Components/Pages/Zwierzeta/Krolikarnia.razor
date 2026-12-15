@@ -2,98 +2,91 @@
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 @implements IDisposable
-<div class="krolikarniaWidok widok rel">
-    <div class="abs krolikarniaDoZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/zwierzyniec/krolikarniaDoZwierzyniec.png" /></button></div>
-    <div class="abs calaKrolikarnia">
-        @for (int i = 0; i < Gracz.Zwierze("krolik").Ilosc; i++)
-        {
-            int index = i;
-            <img class="abs krolikWKrolikarni obrazekSieMiesci" src="img/zwierzyniec/krolik.png" style="@StylKrolikaWKrolikarni(index)" />
-        }
+<div class="widok powitanie rel">
+    <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/krolik.png" />@krolik.Ilosc/@krolik.MaxLiczbaZwierzat</div>
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@Gracz.Zwierze("krolik").Nakarmione" max="@Gracz.Zwierze("krolik").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("krolik").Nakarmione / Gracz.Zwierze("krolik").DajeProdukt * 100) / 10) "></progress></div>   
+    <div class="abs dCenter liczbaGotowychZwierzatBudynek"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png"/>@Gracz.Zwierze("krolik").Gotowe</div>  
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm1DomZwierza @(Gracz.JestZwierze("krolik") && Gracz.JestWarzywo("pietruszka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("pietruszka")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/pietruszka.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("pietruszka").Ilosc)</div>
     </div>
-    <div class="abs liczbaPtakDomek liczbaKrolikowKrolikarnia">@(Gracz.Zwierze("krolik").Ilosc)</div>
-    <div class="abs progresNakarmieniaKrolika"><progress class="pasekPaliwa" value="@Gracz.Zwierze("krolik").Nakarmione" max="@Gracz.Zwierze("krolik").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("krolik").Nakarmione / Gracz.Zwierze("krolik").DajeProdukt * 100) / 10) "></progress></div>
-    <div class="abs liczbaGotowychKrolikowKrolikarnia">@Gracz.Zwierze("krolik").Gotowe</div>
-    <div class="abs ramkaWarzywoKrolikarnia liczbaPietruszkaKrolikarnia">@(Gracz.Warzywo("pietruszka").Ilosc)</div>
-    <div class="abs guzikWarzywoKrolikarnia guzikPietruszkaKrolikarnia @(!Gracz.Zwierze("krolik").WszyscyObsluzeni && Gracz.JestWarzywo("pietruszka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKrolika("pietruszka")'></div>
-    <div class="abs ramkaWarzywoKrolikarnia liczbaMarchewKrolikarnia">@(Gracz.Warzywo("marchew").Ilosc)</div>
-    <div class="abs guzikWarzywoKrolikarnia guzikMarchewKrolikarnia @(!Gracz.Zwierze("krolik").WszyscyObsluzeni && Gracz.JestWarzywo("marchew") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKrolika("marchew")'></div>
-    <div class="abs ramkaWarzywoKrolikarnia liczbaSalataKrolikarnia">@(Gracz.Warzywo("sałata").Ilosc)</div>
-    <div class="abs guzikWarzywoKrolikarnia guzikSalataKrolikarnia @(!Gracz.Zwierze("krolik").WszyscyObsluzeni && Gracz.JestWarzywo("sałata") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmKrolika("sałata")'></div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm2DomZwierza @(Gracz.JestZwierze("krolik") && Gracz.JestWarzywo("marchew") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("marchew")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/marchew.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("marchew").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm3DomZwierza @(Gracz.JestZwierze("krolik") && Gracz.JestWarzywo("sałata") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("sałata")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/sałata.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("sałata").Ilosc)</div>
+    </div>
+    @if (krolik.PoziomBudynku < krolik.MaxPoziomBudynku)
+    {
+        <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszKrolikarnie" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
+        <div class="abs dCenter cenaUpgBudynekZwierza">@((krolik.PoziomBudynku + 1) * 9)<img class="obrazekJakTrzeba" src="img/przedmioty/drewno.png" />@(krolik.PoziomBudynku + 2)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaGlina.png" />@(krolik.PoziomBudynku + 2)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaTrzcina.png" />@((krolik.PoziomBudynku + 2) * 4)<img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" /></div>
+        <div class="abs kwitUrzeduBudynekZwierza"><img class="obrazekJakTrzeba" src="img/zwierzyniec/krolikarnia/certyfikatKrolik@(krolik.MoznaUpgBudynek ? "" : "Nie").png" /></div>
+    }
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
-    private List<PozycjaKrolika> pozycjeKrolika = new();
-    private List<System.Threading.Timer?> timeryKrolika = new();
-    private Random random = new Random();
-    private class PozycjaKrolika
+    private ZwierzeGracza krolik => Gracz.Zwierzeta.First(z => z.Nazwa == "krolik");
+    private int kroliki => krolik.Ilosc < 7 ? krolik.Ilosc : 9;
+    private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= (krolik.PoziomBudynku + 1) * 9 && Gracz.Przedmiot("walutaGlina").Ilosc >= krolik.PoziomBudynku + 2 && Gracz.Przedmiot("walutaTrzcina").Ilosc >= krolik.PoziomBudynku + 2 && Gracz.Przedmiot("siano").Ilosc >= (krolik.PoziomBudynku + 2) * 4;
+    private string sciezkaWideo => $"img/zwierzyniec/krolikarnia/krolikarnia{kroliki}_{krolik.PoziomBudynku}.mp4";
+    private bool trzymam = false;
+    private int seria = 0;
+    private async Task StartKarmienia(string karma)
     {
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double CzasPrzejscia { get; set; } = 2;
-        public bool PatrzyWLewo { get; set; }
-    }
-    protected override void OnInitialized()
-    {
-        if (Gracz.JestZwierze("krolik"))
+        trzymam = true;
+        int mojaSeria = ++seria;
+        if (!await KarmKrolika(karma))
         {
-            InicjalizujKrolika();
+            trzymam = false;
+            return;
         }
-    }
-    private void InicjalizujKrolika()
-    {
-        pozycjeKrolika.Clear();
-        foreach (var timer in timeryKrolika)
-            timer?.Dispose();
-        timeryKrolika.Clear();
-        for (int i = 0; i < Gracz.Zwierze("krolik").Ilosc; i++)
+        await Task.Delay(1000);
+        while (trzymam && mojaSeria == seria)
         {
-            pozycjeKrolika.Add(new PozycjaKrolika { X = random.Next(0, 700), Y = random.Next(0, 350), PatrzyWLewo = random.Next(0, 2) == 0, CzasPrzejscia = random.Next(2, 5) });
-            int index = i;
-            var timer = new System.Threading.Timer(async _ => { await ZmienPozycjeKrolika(index); SpacerowanieKrolika(index); }, null, TimeSpan.FromSeconds(random.Next(1, 5)), Timeout.InfiniteTimeSpan);
-            timeryKrolika.Add(timer);
+            if (!await KarmKrolika(karma)) break;
+            await Task.Delay(100);
         }
+        trzymam = false;
     }
-    private void SpacerowanieKrolika(int index)
+    private async Task<bool> KarmKrolika(string karma)
     {
-        if (index >= timeryKrolika.Count) return;
-        timeryKrolika[index]?.Dispose();
-        timeryKrolika[index] = new System.Threading.Timer(async _ => { await ZmienPozycjeKrolika(index); SpacerowanieKrolika(index); }, null, TimeSpan.FromSeconds(random.Next(3, 8)), Timeout.InfiniteTimeSpan);
-    }
-    private async Task ZmienPozycjeKrolika(int index)
-    {
-        if (index >= pozycjeKrolika.Count) return;
-        var kura = pozycjeKrolika[index];
-        var nowaX = random.Next(0, 700);
-        kura.PatrzyWLewo = nowaX < kura.X;
-        kura.X = nowaX;
-        kura.Y = random.Next(0, 350);
-        kura.CzasPrzejscia = random.Next(2, 5);
-        await InvokeAsync(StateHasChanged);
-    }
-    private async Task KarmKrolika(string karma)
-    {
-        if (Gracz.Zwierze("krolik").WszyscyObsluzeni || !Gracz.JestWarzywo(karma)) return;
+        if (Gracz.Zwierze("krolik").WszyscyObsluzeni || !Gracz.JestWarzywo(karma)) return false;
         Gracz.Warzywo(karma).Ilosc--;
         Gracz.Zwierze("krolik").Nakarmione++;
         if (Gracz.Zwierze("krolik").Nakarmione >= Gracz.Zwierze("krolik").DajeProdukt)
         {
             Gracz.Zwierze("krolik").Nakarmione = 0;
             Gracz.Zwierze("krolik").Gotowe++;
+            await InvokeAsync(StateHasChanged);
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            return false;
         }
+        await InvokeAsync(StateHasChanged);
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        return true;
     }
-    private string StylKrolikaWKrolikarni(int index)
+    private async Task UlepszKrolikarnie()
     {
-        if (index >= pozycjeKrolika.Count) return "";
-        var krolik = pozycjeKrolika[index];
-        return $"left: {krolik.X}px; top: {krolik.Y}px; transform: scaleX({(krolik.PatrzyWLewo ? -1 : 1)}); transition: left {krolik.CzasPrzejscia}s ease-in-out, top {krolik.CzasPrzejscia}s ease-in-out;";
+        if (!krolik.MoznaUpgBudynek || !stacNaUpg) return;
+        Gracz.Przedmiot("drewno").Ilosc -= (krolik.PoziomBudynku + 1) * 9;
+        Gracz.Przedmiot("walutaGlina").Ilosc -= krolik.PoziomBudynku + 2;
+        Gracz.Przedmiot("walutaTrzcina").Ilosc -= krolik.PoziomBudynku + 2;
+        Gracz.Przedmiot("siano").Ilosc -= (krolik.PoziomBudynku + 2) * 4;
+        krolik.PoziomBudynku++;
+        krolik.MoznaUpgBudynek = false;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.RozbudowaZwierzynca);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Krolikarnia);
     }
     public void Dispose()
     {
-        foreach (var timer in timeryKrolika)
-            timer?.Dispose();
+        trzymam = false;
     }
 }

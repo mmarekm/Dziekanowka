@@ -25,16 +25,16 @@
         };
         public int Cena => Nazwa switch
         {
-            "kura" => Ilosc < 1 ? 20 : Ilosc * 10 + 30,
-            "ges" => Ilosc < 1 ? 30 : Ilosc * 12 + 40,
-            "indyk" => Ilosc < 1 ? 28 : Ilosc * 5 + 37,
-            "kaczka" => Ilosc < 1 ? 23 : Ilosc * 11 + 30,
-            "krolik" => 40,
-            "swinia" => 50,
-            "owca" => Ilosc < 1 ? 40 : Ilosc * 20 + 45,
-            "alpaka" => Ilosc * 50 + 100,
-            "koza" => Ilosc < 1 ? 35 : Ilosc * 15 + 50,
-            "krowa" => Ilosc < 1 ? 55 : Ilosc * 40 + 60,
+            "kura" => Ilosc < 1 ? 60 : Ilosc * 25 + 90,
+            "ges" => Ilosc < 1 ? 90 : Ilosc * 36 + 120,
+            "indyk" => Ilosc < 1 ? 84 : Ilosc * 25 + 111,
+            "kaczka" => Ilosc < 1 ? 69 : Ilosc * 33 + 90,
+            "krolik" => 120,
+            "swinia" => 150,
+            "owca" => Ilosc < 1 ? 120 : Ilosc * 60 + 135,
+            "alpaka" => Ilosc * 150 + 300,
+            "koza" => Ilosc < 1 ? 105 : Ilosc * 45 + 150,
+            "krowa" => Ilosc < 1 ? 165 : Ilosc * 120 + 180,
             _ => 0
         };
         public int MaxPoziomBudynku => Nazwa switch
@@ -45,12 +45,12 @@
                 "kaczka" => 4,
                 "krolik" => 3,
                 "swinia" => 3,
-                "owca" => 2,
+                "owca" => 3,
                 "alpaka" => 2,
-                "koza" => 2,
+                "koza" => 3,
                 "krowa" => 2,
                 _ => 0
             };
-        public static List<ZwierzeGracza> StartoweZwierzaki() => [ new("kura", 1, 1), new("ges"), new("indyk"), new("kaczka"), new("krolik"), new("swinia"), new("owca"), new("alpaka"), new("koza"), new("krowa") ];
+        public static List<ZwierzeGracza> StartoweZwierzaki() => [ new("kura", 1, 1), new("ges"), new("indyk"), new("kaczka"), new("krolik"), new("swinia"), new("owca"), new("alpaka"), new("koza"), new("krowa", 0, 1) ];
     }
 }

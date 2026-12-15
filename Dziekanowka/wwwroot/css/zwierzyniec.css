@@ -1,9 +1,6 @@
 ﻿.zwierzyniecWidok {
     background-image: url('../img/zwierzyniec/zwierzyniecWidok.webp');
 }
-.krolikarniaWidok {
-    background-image: url('../img/zwierzyniec/krolikarniaWidok.png');
-}
 .chlewWidok {
     background-image: url('../img/zwierzyniec/chlewWidok.png');
 }
@@ -137,13 +134,6 @@
     bottom: 200px;
     z-index: 2;
 }
-.calaKrolikarnia {
-    top: 290px;
-    left: 220px;
-    width: 800px;
-    height: 450px;
-    z-index: 2;
-}
 .calyChlew {
     top: 500px;
     left: 300px;
@@ -179,9 +169,6 @@
     height: 640px;
     z-index: 2;
 }
-.krolikWKrolikarni {
-    width: 100px;
-}
 .swiniaWChlewie {
     width: 500px;
 }
@@ -196,13 +183,6 @@
 }
 .krowaWOborze {
     width: 500px;
-}
-.krolikarniaDoZwierzyncaGuzik {
-    bottom: 0;
-    right: 0;
-    width: 359px;
-    height: 244px;
-    z-index: 3;
 }
 .chlewDoZwierzyncaGuzik {
     bottom: 0;
@@ -373,12 +353,6 @@
     font-weight: bold;
     color: tan;
 }
-.liczbaKrolikowKrolikarnia {
-    top: 80px;
-    right: 70px;
-    width: 300px;
-    height: 100px;
-}
 .liczbaSwinChlew {
     top: 80px;
     right: 31px;
@@ -446,41 +420,6 @@
     width: 152px;
     height: 220px;
     z-index: 3;
-}
-.ramkaWarzywoKrolikarnia {
-    top: 490px;
-    width: 90px;
-    height: 36px;
-    z-index: 2;
-    border-radius: 10px;
-    background-color: darkorange;
-    font-size: 36px;
-    text-align: center;
-    opacity: 0.7;
-}
-.guzikWarzywoKrolikarnia {
-    top: 465px;
-    width: 170px;
-    height: 220px;
-    z-index: 3;
-}
-.liczbaPietruszkaKrolikarnia {
-    right: 470px;
-}
-.guzikPietruszkaKrolikarnia {
-    right: 430px;
-}
-.liczbaMarchewKrolikarnia {
-    right: 275px;
-}
-.guzikMarchewKrolikarnia {
-    right: 232px;
-}
-.liczbaSalataKrolikarnia {
-    right: 80px;
-}
-.guzikSalataKrolikarnia {
-    right: 36px;
 }
 .liczbaPasternakChlew {
     right: 464px;
@@ -602,13 +541,6 @@
     height: 40px;
     z-index: 2;
 }
-.progresNakarmieniaKrolika {
-    bottom: 210px;
-    right: 35px;
-    width: 548px;
-    height: 80px;
-    z-index: 2;
-}
 .progresNakarmieniaOwcy {
     bottom: 457px;
     right: 89px;
@@ -644,13 +576,14 @@
     height: 80px;
     z-index: 2;
 }
-.liczbaGotowychKrolikowKrolikarnia {
-    font-size: 50px;
-    top: 310px;
-    right: 335px;
-    height: 52px;
-    width: 140px;
-    text-align: center;
+.liczbaGotowychZwierzatBudynek {
+    font-size: 40px;
+    color: green;
+    top: 220px;
+    left: 50px;
+    height: 50px;
+    width: 200px;
+    gap: 10px;
 }
 .liczbaGotowychSwinChlew {
     font-size: 50px;
