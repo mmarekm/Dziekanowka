@@ -5,7 +5,7 @@
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoPieniedzy/gieldaWidok.mp4" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoPieniedzy)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs lMonetGielda"><img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" />@Gracz.Monety</div>
+    <div class="abs dCenter lMonetGielda"><img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" />@Gracz.Monety</div>
     <div class="abs notowaniaGieldy">
         @foreach (var gielda in gieldy)
         {
@@ -20,7 +20,7 @@
                 </div>
                 <div class="abs wykresKazdejAkcji gieldawykres@(gielda)">
                     <div class="abs wykresRysunkowyGielda"><svg class="wykresSvg" viewBox="0 0 450 130" preserveAspectRatio="none"><polyline points="@PunktyWykresu(gielda)" fill="none" stroke="#3c3489" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></svg></div>
-                    <div class="abs infoLiczbaGielda wartoscAkcji">@CenaAkcji(gielda)</div>
+                    <div class="abs dCenter infoLiczbaGielda wartoscAkcji">@CenaAkcji(gielda)</div>
                 </div>
             </div>
         }

@@ -1,4 +1,6 @@
-﻿namespace Dziekanowka.Mechanizm
+﻿using Dziekanowka.Mechanizm;
+
+namespace Dziekanowka.Mechanizm
 {
     public enum EkranGry
     {
@@ -128,6 +130,7 @@
         RatuszUrzadKury,
         RatuszUrzadGesi,
         RatuszUrzadIndyka,
+        RatuszUrzadKaczki,
         AnimacjaTraktora,
         AnimacjaTraktoraPowrot,
         AutobusJedzie,
@@ -197,6 +200,73 @@
         RzezbiarzWrecza,
         UrzadKurAkceptuje,
         UrzadGesiAkceptuje,
-        UrzadIndykaAkceptuje
+        UrzadIndykaAkceptuje,
+        UrzadKaczkiAkceptuje
+    }
+    public static class EkranGryPomocnicze
+    {
+        public static readonly HashSet<EkranGry> EkranyBezParametrow =
+        [
+            EkranGry.AnimacjaTraktora, EkranGry.AnimacjaTraktoraPowrot, EkranGry.CzyszczeniePola, EkranGry.CzyszczenieDrzewa, EkranGry.GrzybyZnalezione, EkranGry.RybaZlowiona, EkranGry.AltruistaJaskiniowyDaje,
+                EkranGry.PsySasiadaSzczekaja, EkranGry.KoszenieTrawy, EkranGry.SamochodDoMiasta, EkranGry.SamochodDoDomu, EkranGry.PtaszkiZjedza, EkranGry.AutobusJedzie, EkranGry.AutobusJedzie21, EkranGry.AutobusJedzie22, EkranGry.AutobusJedzie3, EkranGry.PociagJedzie,
+                EkranGry.GarnekGotowanie, EkranGry.PatelniaSmazenie, EkranGry.PieczenieChleba, EkranGry.PieczenieCiasta, EkranGry.PieczenieWedliny, EkranGry.MaselnicaPraca, EkranGry.SerowarniaPraca, EkranGry.ZarnaPraca, EkranGry.PlatkarkaPraca,
+                EkranGry.BeczkaPraca, EkranGry.MlynekPraca, EkranGry.WyciskarkaPraca, EkranGry.KawaPraca, EkranGry.WejscieDoGalerii, EkranGry.UzyskanieObrazu, EkranGry.ChlopiecZje, EkranGry.KotZje, EkranGry.FanZdrowyRadosc, EkranGry.BabciaDajeKwiaty,
+                EkranGry.MlekoLeciWDomMleka, EkranGry.KuchniaPracuje, EkranGry.WinoMorskieDlaPlebana, EkranGry.WniesionoBuleczke, EkranGry.LesneMyszyZjedza, EkranGry.BonusZaOwce, EkranGry.DzieciCiekaweCiesza, EkranGry.ZjedzaPlatki, EkranGry.CiastoDlaStajennego,
+                EkranGry.PociagCzarnyDoTunelu, EkranGry.PociagCzarnyZTunelu, EkranGry.KlaunNalewaKawe, EkranGry.DoczekalPiorIFuter, EkranGry.SzyjeZPiorIFutra, EkranGry.SprzedajeTowarZGliny, EkranGry.SprzedajeTowarZTrzciny, EkranGry.BiletWStodole, EkranGry.WjazdStacjaKopalnie, EkranGry.WyjazdStacjaKopalnie,
+                EkranGry.WjazdKopalniaGliny, EkranGry.ChlopiecStodolaOtrzymal, EkranGry.KopalniaGlinyWygrana, EkranGry.KopalniaGlinyPrzegrana, EkranGry.PlynieNaWyspeTrzcin, EkranGry.RybacyKarmieni, EkranGry.KopalniaTrzcinyWygrana, EkranGry.KopalniaTrzcinyRemis, EkranGry.KopalniaTrzcinyPrzegrana,
+                EkranGry.ZielarzDostal, EkranGry.LingwistaDostal, EkranGry.BankierDziala, EkranGry.RatuszSentymentalnyDostal, EkranGry.AutobusTargowisko, EkranGry.RzezbiarzWrecza, EkranGry.RozbudowaZwierzynca,
+                EkranGry.UrzadKurAkceptuje, EkranGry.UrzadGesiAkceptuje, EkranGry.UrzadIndykaAkceptuje, EkranGry.UrzadKaczkiAkceptuje
+        ];
+        public static bool CzyBezParametrow(EkranGry ekran) => EkranyBezParametrow.Contains(ekran);
+        public static EkranGry PrecyzujEkranStartowy(EkranGry ekran) => ekran switch
+        {
+            EkranGry.AnimacjaTraktora or EkranGry.AnimacjaTraktoraPowrot => EkranGry.Gospodarstwo,
+            EkranGry.CzyszczeniePola or EkranGry.CzyszczenieDrzewa => EkranGry.PoleIntro,
+            EkranGry.PsySasiadaSzczekaja or EkranGry.SamochodDoMiasta or EkranGry.SamochodDoDomu => EkranGry.ZaBrama,
+            EkranGry.KoszenieTrawy => EkranGry.GarazGospodarczy,
+            EkranGry.RozbudowaZwierzynca => EkranGry.Zwierzyniec,
+            EkranGry.PtaszkiZjedza or EkranGry.GarnekGotowanie or EkranGry.PatelniaSmazenie or EkranGry.PieczenieChleba or EkranGry.PieczenieCiasta or EkranGry.PieczenieWedliny or EkranGry.WyciskarkaPraca or EkranGry.KawaPraca => EkranGry.DomKuchnia,
+            EkranGry.MaselnicaPraca or EkranGry.SerowarniaPraca or EkranGry.ZarnaPraca or EkranGry.PlatkarkaPraca or EkranGry.BeczkaPraca or EkranGry.MlynekPraca => EkranGry.Przetwornia,
+            EkranGry.LasGrzyby or EkranGry.GrzybyZnalezione => EkranGry.LasIntro,
+            EkranGry.AutobusJedzie or EkranGry.AutobusJedzie21 => EkranGry.Miasto1,
+            EkranGry.AutobusJedzie22 or EkranGry.AutobusJedzie3 => EkranGry.Miasto2,
+            EkranGry.PociagJedzie or EkranGry.PociagCzarnyDoTunelu or EkranGry.PociagCzarnyZTunelu or EkranGry.WyjazdStacjaKopalnie => EkranGry.Stacja,
+            EkranGry.RybaZlowiona => EkranGry.LasJezioro,
+            EkranGry.WejscieDoGalerii => EkranGry.BibliotekaIntro,
+            EkranGry.UzyskanieObrazu => EkranGry.BibliotekaPani,
+            EkranGry.ChlopiecZje or EkranGry.KotZje => EkranGry.Kiosk,
+            EkranGry.FanZdrowyRadosc => EkranGry.FanZdrowy,
+            EkranGry.AutostopDoSerowLesnych or EkranGry.ZwierzPuszczaDoSerowLesnych => EkranGry.MiastoLesne,
+            EkranGry.MlekoLeciWDomMleka => EkranGry.DomMleka,
+            EkranGry.KuchniaPracuje => EkranGry.KuchniaMorska,
+            EkranGry.WinoMorskieDlaPlebana => EkranGry.MiastoMorskie,
+            EkranGry.WniesionoBuleczke => EkranGry.DomSlodkichBulek,
+            EkranGry.LesneMyszyZjedza => EkranGry.SeryLesne,
+            EkranGry.BonusZaOwce => EkranGry.OwceGorskie,
+            EkranGry.ZjedzaPlatki => EkranGry.GorskiePlatki,
+            EkranGry.CiastoDlaStajennego => EkranGry.Stajenny,
+            EkranGry.DzieciCiekaweCiesza => EkranGry.DzieciCiekawe,
+            EkranGry.BabciaDajeKwiaty => EkranGry.WiesSurowkaKwiaty,
+            EkranGry.KlaunNalewaKawe => EkranGry.PotrzebaKawy,
+            EkranGry.SzyjeZPiorIFutra => EkranGry.ManufakturaPiorIFuter,
+            EkranGry.DoczekalPiorIFuter => EkranGry.OczekujacyPiorIFuter,
+            EkranGry.SprzedajeTowarZGliny => EkranGry.TargowiskoGlina,
+            EkranGry.SprzedajeTowarZTrzciny => EkranGry.TargowiskoTrzcina,
+            EkranGry.BiletWStodole or EkranGry.ChlopiecStodolaOtrzymal => EkranGry.Stodola,
+            EkranGry.ZielarzDostal => EkranGry.Apteka,
+            EkranGry.LingwistaDostal => EkranGry.SzkolaJezykiPortier,
+            EkranGry.BankierDziala => EkranGry.Bank,
+            EkranGry.AltruistaJaskiniowyDaje => EkranGry.StacjaJaskinia,
+            EkranGry.RatuszSentymentalnyDostal => EkranGry.RatuszSentymentalny,
+            EkranGry.AutobusTargowisko => EkranGry.MiastoHandlu,
+            EkranGry.RzezbiarzWrecza => EkranGry.RzezbiarzDrewno,
+            EkranGry.UrzadKurAkceptuje => EkranGry.RatuszUrzadKury,
+            EkranGry.UrzadGesiAkceptuje => EkranGry.RatuszUrzadGesi,
+            EkranGry.UrzadIndykaAkceptuje => EkranGry.RatuszUrzadIndyka,
+            EkranGry.UrzadKaczkiAkceptuje => EkranGry.RatuszUrzadKaczki,
+            EkranGry.PlynieNaWyspeTrzcin or EkranGry.RybacyKarmieni or EkranGry.KopalniaTrzcinyWygrana or EkranGry.KopalniaTrzcinyRemis or EkranGry.KopalniaTrzcinyPrzegrana or EkranGry.KopalniaTrzciny => EkranGry.LasRodzinaRybakow,
+            EkranGry.WjazdStacjaKopalnie or EkranGry.KopalniaGliny or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana or EkranGry.KopalniaGlinyPrzegrana => EkranGry.StacjaKopalnie,
+            _ => ekran
+        };
     }
 }

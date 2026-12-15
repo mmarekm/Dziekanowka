@@ -2,9 +2,9 @@
 @using Dziekanowka.Gracza
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoLesneWidok.mp4" type="video/mp4" /></video>
-    <div class="abs miastoLesneCel miastoLesneNaStacje"><button class="wyroznionyGuzik" @onclick="NaStacje"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaLesna.png" /></button></div>
-    <div class="abs miastoLesneCel lesneDoFanaZdrowia"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.FanZdrowy)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaLesna.png" /></button></div>
-    <div class="abs miastoLesneCel miastoLesneDoSerow"><button class="wyroznionyGuzik" @onclick="DoSerowLesnych"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaLesna.png" /></button></div>
+    <div class="abs miastoLesneNaStacje" @onclick="NaStacje"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs lesneDoFanaZdrowia" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.FanZdrowy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoLesneDoSerow" @onclick="DoSerowLesnych"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 
 @code {

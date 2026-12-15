@@ -704,14 +704,20 @@
     transform: rotate(-15deg);
 }
 .miastoLesneNaStacje {
-    top: 420px;
-    left: 495px;
-    transform: rotate(-70deg);
+    top: 100px;
+    left: 550px;
+    width: 550px;
+    height: 200px;
+    transform: rotate(-10deg);
+    z-index: 2;
 }
 .miastoLesneDoSerow {
-    bottom: 100px;
-    right: 760px;
-    transform: rotate(5deg);
+    bottom: 70px;
+    right: 405px;
+    width: 350px;
+    height: 220px;
+    transform: rotate(-20deg);
+    z-index: 2;
 }
 .miastoBialeNaStacje {
     top: 300px;
@@ -834,15 +840,13 @@
 .poblyskuje {
     animation: poblysk 2s ease-in-out infinite;
 }
-.miastoLesneCel {
-    width: 100px;
-    height: 16px;
-    z-index: 2;
-}
 .lesneDoFanaZdrowia {
-    bottom: 140px;
-    left: 385px;
-    transform: rotate(-165deg);
+    bottom: 200px;
+    left: 100px;
+    width: 500px;
+    height: 300px;
+    transform: rotate(-20deg);
+    z-index: 2;
 }
 .misjaFanZdrowy {
     top: 40px;
@@ -1405,29 +1409,35 @@
     display: block;
 }
 .miastoHandluCel {
-    width: 100px;
-    height: 75px;
+    width: 150px;
+    height: 150px;
     z-index: 2;
+    border-radius: 50%;
 }
+    .miastoHandluCel button {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+    }
 .miastoHandluNaStacje {
-    top: 50px;
-    right: 550px;
-    transform: rotate(70deg);
+    top: 100px;
+    right: 100px;
+    width: 400px;
+    height: 200px;
+    z-index: 2;
+    transform: rotate(20deg);
 }
 .miastoHandluDoTargowiskoBilety {
-    right: 130px;
-    top: 680px;
-    transform: rotate(-40deg) scaleX(-1);
+    right: 300px;
+    top: 640px;
 }
 .miastoHandluDoTargowiskoGlina {
-    top: 480px;
-    left: 530px;
-    transform: rotate(-50deg);
+    top: 330px;
+    left: 540px;
 }
 .miastoHandluDoTargowiskoTrzcina {
-    top: 622px;
-    left: 207px;
-    transform: rotate(-30deg);
+    top: 670px;
+    left: 280px;
 }
 .stanBiletuMiastoHandlu {
     width: 100px;
@@ -1704,9 +1714,6 @@
     width: 50px;
     height: 130px;
     font-size: 33px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: navy;
 }
 .lAkcjiGracza {
@@ -1723,9 +1730,6 @@
     bottom: 50px;
     gap: 30px;
     left: 1000px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 .stacjaJaskiniaDoAltruisty {
     width: 300px;
@@ -1788,6 +1792,9 @@
 .urzedyIntroDoUrzadIndyka {
     left: 1000px;
 }
+.urzedyIntroDoUrzadKaczki {
+    left: 1430px;
+}
 .urzadZwierzaAkceptuje {
     top: 100px;
     left: 20px;
@@ -1809,9 +1816,6 @@
     height: 300px;
     left: 5px;
     top: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: 30px;
     font-size: 90px;
     background-color: rgba(212, 175, 55, 0.3);
@@ -1826,9 +1830,6 @@
     height: 50px;
     left: 700px;
     bottom: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: 30px;
     font-size: 40px;
     background-color: rgba(212, 175, 55, 0.9);
