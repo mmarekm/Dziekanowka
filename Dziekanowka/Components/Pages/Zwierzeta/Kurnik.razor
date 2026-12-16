@@ -23,7 +23,7 @@
         <img class="obrazekJakTrzeba" src="img/przedmioty/zboza/jeczmien.png" draggable="false" />
         <div class="liczbaPokarmuDomZwierza">@(Gracz.Zboze("jeczmien").Ilosc)</div>
     </div>
-    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kura").Nakarmione" max="@Gracz.Zwierze("kura").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kura").Nakarmione / Gracz.Zwierze("kura").DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@kura.Nakarmione" max="@kura.DajeProdukt" style="--procent: @((int)((double)kura.Nakarmione / kura.DajeProdukt * 100) / 10) "></progress></div>
     @if (kura.PoziomBudynku < kura.MaxPoziomBudynku)
     {
         <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszKurnik" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
@@ -70,13 +70,13 @@
     {
         if (!Gracz.JestZwierze("kura") || !(karma != "jeczmien" ? Gracz.JestWarzywo(karma) : Gracz.JestZboze(karma))) return false;
         (karma != "jeczmien" ? Gracz.Warzywo(karma) : Gracz.Zboze(karma)).Ilosc--;
-        Gracz.Zwierze("kura").Nakarmione++;
-        if (Gracz.Zwierze("kura").Nakarmione >= Gracz.Zwierze("kura").DajeProdukt)
+        kura.Nakarmione++;
+        if (kura.Nakarmione >= kura.DajeProdukt)
         {
             await InvokeAsync(StateHasChanged);
             await Task.Delay(300);
-            Gracz.Zwierze("kura").Nakarmione = 0;
-            Gracz.ProduktZ("kuraJajo").Ilosc += Gracz.Zwierze("kura").Ilosc;
+            kura.Nakarmione = 0;
+            Gracz.ProduktZ("kuraJajo").Ilosc += kura.Ilosc;
             animujJajo = true;
             await InvokeAsync(StateHasChanged);
             await Task.Delay(1000);

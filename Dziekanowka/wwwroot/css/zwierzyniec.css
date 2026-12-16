@@ -1,12 +1,6 @@
 ﻿.zwierzyniecWidok {
     background-image: url('../img/zwierzyniec/zwierzyniecWidok.webp');
 }
-.chlewWidok {
-    background-image: url('../img/zwierzyniec/chlewWidok.png');
-}
-.owczarniaWidok {
-    background-image: url('../img/zwierzyniec/owczarniaWidok.png');
-}
 .alpakariumWidok {
     background-image: url('../img/zwierzyniec/alpakariumWidok.png');
 }
@@ -134,20 +128,6 @@
     bottom: 200px;
     z-index: 2;
 }
-.calyChlew {
-    top: 500px;
-    left: 300px;
-    width: 980px;
-    height: 490px;
-    z-index: 2;
-}
-.calaOwczarnia {
-    bottom: 10px;
-    left: 200px;
-    width: 900px;
-    height: 600px;
-    z-index: 2;
-}
 .caleAlpakarium {
     bottom: 170px;
     left: 450px;
@@ -169,12 +149,6 @@
     height: 640px;
     z-index: 2;
 }
-.swiniaWChlewie {
-    width: 500px;
-}
-.owcaWOwczarni {
-    width: 270px;
-}
 .alpakaWAlpakarium {
     width: 300px;
 }
@@ -183,20 +157,6 @@
 }
 .krowaWOborze {
     width: 500px;
-}
-.chlewDoZwierzyncaGuzik {
-    bottom: 0;
-    right: 0;
-    width: 334px;
-    height: 226px;
-    z-index: 3;
-}
-.owczarniaDoZwierzyncaGuzik {
-    bottom: 0;
-    right: 0;
-    width: 217px;
-    height: 137px;
-    z-index: 3;
 }
 .alpakariumDoZwierzyncaGuzik {
     bottom: 0;
@@ -344,6 +304,14 @@
     gap: 25px;
     z-index: 5;
 }
+.produkt2ZwierzecyBudynek {
+    top: 550px;
+    left: 30px;
+    width: 250px;
+    height: 80px;
+    gap: 25px;
+    z-index: 5;
+}
 .produktZwierzaObrazek {
     width: 75px;
     height: 80px;
@@ -352,18 +320,6 @@
     font-size: 64px;
     font-weight: bold;
     color: tan;
-}
-.liczbaSwinChlew {
-    top: 80px;
-    right: 31px;
-    width: 200px;
-    height: 100px;
-}
-.liczbaOwiecOwczarnia {
-    top: 100px;
-    right: 65px;
-    width: 170px;
-    height: 100px;
 }
 .liczbaAlpakAlpakarium {
     bottom: 20px;
@@ -415,30 +371,6 @@
     font-size: 36px;
     text-align: center;
 }
-.guzikWarzywoOwczarnia {
-    top: 286px;
-    width: 152px;
-    height: 220px;
-    z-index: 3;
-}
-.liczbaPasternakChlew {
-    right: 464px;
-}
-.guzikPasternakChlew {
-    right: 420px;
-}
-.liczbaZiemniakChlew {
-    right: 260px;
-}
-.guzikZiemniakChlew {
-    right: 222px;
-}
-.liczbaJablkoChlew {
-    right: 65px;
-}
-.guzikJablkoChlew {
-    right: 21px;
-}
 .liczbaGrykaObora {
     right: 440px;
 }
@@ -474,24 +406,6 @@
 }
 .guzikDyniaKoziarnia {
     right: 35px;
-}
-.liczbaBrukselkaOwczarnia {
-    right: 420px;
-}
-.guzikBrukselkaOwczarnia {
-    right: 387px;
-}
-.liczbaRzodkiewkaOwczarnia {
-    right: 240px;
-}
-.guzikRzodkiewkaOwczarnia {
-    right: 207px;
-}
-.liczbaSzpinakOwczarnia {
-    right: 60px;
-}
-.guzikSzpinakOwczarnia {
-    right: 27px;
 }
 .ramkaPokarmAlpakarium {
     width: 70px;
@@ -535,17 +449,10 @@
     bottom: 18px;
 }
 .progresNakarmieniaZwierza {
-    top: 360px;
+    top: 350px;
     left: 30px;
     width: 400px;
     height: 40px;
-    z-index: 2;
-}
-.progresNakarmieniaOwcy {
-    bottom: 457px;
-    right: 89px;
-    width: 400px;
-    height: 1px;
     z-index: 2;
 }
 .progresNakarmieniaAlpaki {
@@ -555,9 +462,9 @@
     height: 1px;
     z-index: 2;
 }
-.progresWelnyOwcy {
-    bottom: 380px;
-    right: 89px;
+.progres2Zwierza {
+    top: 480px;
+    left: 30px;
     width: 400px;
     height: 1px;
     z-index: 2;
@@ -585,14 +492,6 @@
     width: 200px;
     gap: 10px;
 }
-.liczbaGotowychSwinChlew {
-    font-size: 50px;
-    top: 310px;
-    right: 325px;
-    height: 52px;
-    width: 120px;
-    text-align: center;
-}
 .liczbaSianoStajnia {
     font-size: 80px;
     font-weight: bold;
@@ -611,18 +510,6 @@
     width: 200px;
     height: 90px;
 }
-.liczbaMlekaOwca {
-    top: 750px;
-    right: 300px;
-    width: 120px;
-    height: 70px;
-}
-.liczbaWelnaOwca {
-    top: 750px;
-    right: 10px;
-    width: 120px;
-    height: 70px;
-}
 .liczbaWelnyAlpakarnia {
     bottom: 30px;
     right: 320px;
@@ -640,24 +527,6 @@
     right: 430px;
     width: 83px;
     height: 109px;
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center center
-}
-.nadMlekiemOwczarnia {
-    top: 708px;
-    right: 440px;
-    width: 109px;
-    height: 151px;
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center center
-}
-.nadWelnaOwczarnia {
-    top: 706px;
-    right: 145px;
-    width: 145px;
-    height: 149px;
     z-index: 5;
     pointer-events: none;
     transform-origin: center center

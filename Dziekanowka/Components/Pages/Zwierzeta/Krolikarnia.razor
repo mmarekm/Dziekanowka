@@ -6,8 +6,8 @@
     <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/krolik.png" />@krolik.Ilosc/@krolik.MaxLiczbaZwierzat</div>
-    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@Gracz.Zwierze("krolik").Nakarmione" max="@Gracz.Zwierze("krolik").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("krolik").Nakarmione / Gracz.Zwierze("krolik").DajeProdukt * 100) / 10) "></progress></div>   
-    <div class="abs dCenter liczbaGotowychZwierzatBudynek"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png"/>@Gracz.Zwierze("krolik").Gotowe</div>  
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@krolik.Nakarmione" max="@krolik.DajeProdukt" style="--procent: @((int)((double)krolik.Nakarmione / krolik.DajeProdukt * 100) / 10) "></progress></div>   
+    <div class="abs dCenter liczbaGotowychZwierzatBudynek"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png"/>@krolik.Gotowe</div>
     <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm1DomZwierza @(Gracz.JestZwierze("krolik") && Gracz.JestWarzywo("pietruszka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("pietruszka")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
         <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/pietruszka.png" draggable="false" />
         <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("pietruszka").Ilosc)</div>
@@ -56,13 +56,13 @@
     }
     private async Task<bool> KarmKrolika(string karma)
     {
-        if (Gracz.Zwierze("krolik").WszyscyObsluzeni || !Gracz.JestWarzywo(karma)) return false;
+        if (!Gracz.JestZwierze("krolik") || krolik.WszyscyObsluzeni || !Gracz.JestWarzywo(karma)) return false;
         Gracz.Warzywo(karma).Ilosc--;
-        Gracz.Zwierze("krolik").Nakarmione++;
-        if (Gracz.Zwierze("krolik").Nakarmione >= Gracz.Zwierze("krolik").DajeProdukt)
+        krolik.Nakarmione++;
+        if (krolik.Nakarmione >= krolik.DajeProdukt)
         {
-            Gracz.Zwierze("krolik").Nakarmione = 0;
-            Gracz.Zwierze("krolik").Gotowe++;
+            krolik.Nakarmione = 0;
+            krolik.Gotowe++;
             await InvokeAsync(StateHasChanged);
             await ladowanieGracza.ZapiszAktualnegoGracza();
             return false;

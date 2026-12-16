@@ -39,7 +39,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.GrzybyZnalezione or EkranGry.RybaZlowiona or EkranGry.UzyskanieObrazu or EkranGry.BonusZaOwce or EkranGry.DzieciCiekaweCiesza or EkranGry.BabciaDajeKwiaty or EkranGry.BiletWStodole or EkranGry.RzezbiarzWrecza => "mp3/Dzwieki/fanfaraKrotka.mp3",
                 EkranGry.GarnekGotowanie or EkranGry.PatelniaSmazenie or EkranGry.PieczenieChleba or EkranGry.PieczenieCiasta or EkranGry.PieczenieWedliny or EkranGry.MaselnicaPraca or EkranGry.SerowarniaPraca or EkranGry.ZarnaPraca
                 or EkranGry.PlatkarkaPraca or EkranGry.BeczkaPraca or EkranGry.MlynekPraca or EkranGry.WyciskarkaPraca or EkranGry.WinoMorskieDlaPlebana or EkranGry.SzyjeZPiorIFutra or EkranGry.SprzedajeTowarZGliny or EkranGry.SprzedajeTowarZTrzciny
-                or EkranGry.RybacyKarmieni or EkranGry.BankierDziala => "mp3/Tla/akcjaSprawna.mp3",
+                or EkranGry.SprzedajePozwolenieZwierza or EkranGry.RybacyKarmieni or EkranGry.BankierDziala => "mp3/Tla/akcjaSprawna.mp3",
                 EkranGry.FanZdrowy or EkranGry.AutostopDoSerowLesnych or EkranGry.PrzystanekDoSerowLesnych or EkranGry.ZwierzPuszczaDoSerowLesnych or EkranGry.SeryLesne => "mp3/Tla/miastolesne.mp3",
                 EkranGry.DomMleka or EkranGry.ManufakturaPiorIFuter => "mp3/Tla/miastobiale.mp3",
                 EkranGry.KuchniaMorska => "mp3/Tla/miastomorskie.mp3",
@@ -47,7 +47,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.DzieciCiekawe or EkranGry.WiesSurowkaKwiaty => "mp3/Tla/miastowiejskie.mp3",
                 EkranGry.PotrzebaKawy or EkranGry.HodowcaKawy => "mp3/Tla/miastokawy.mp3",
                 EkranGry.OczekujacyPiorIFuter or EkranGry.InfoMisjaSny => "mp3/Tla/miastosnow.mp3",
-                EkranGry.TargowiskoBilety or EkranGry.TargowiskoGlina or EkranGry.TargowiskoTrzcina or EkranGry.AutobusTargowisko => "mp3/Tla/miastohandlu.mp3",
+                EkranGry.TargowiskoBilety or EkranGry.TargowiskoGlina or EkranGry.TargowiskoTrzcina or EkranGry.AutobusTargowisko or EkranGry.TargowiskoSzemrane => "mp3/Tla/miastohandlu.mp3",
                 EkranGry.Bank or EkranGry.Gielda or EkranGry.Ratusz or EkranGry.RatuszSentymentalny or EkranGry.RatuszUrzedyIntro => "mp3/Tla/miastopieniedzy.mp3",
                 EkranGry.RatuszUrzadKury or EkranGry.UrzadKurAkceptuje => "mp3/Tla/kurnik.mp3",
                 EkranGry.RatuszUrzadGesi or EkranGry.UrzadGesiAkceptuje => "mp3/Tla/gesiarnia.mp3",

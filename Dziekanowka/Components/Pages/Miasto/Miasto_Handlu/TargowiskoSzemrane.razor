@@ -1,0 +1,20 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoHandlu/targowiskoSzemraneWidok.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoHandlu)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs targowiskoSzemraneLPasztetu targowiskoSzemraneWaluta dCenter"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/krolikJedzenie.png" />@lPasztet</div>
+    <div class="abs targowiskoSzemraneLBoczku targowiskoSzemraneWaluta dCenter"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaBoczek.png" />@lBoczek</div>
+    <div class="abs dCenter targowiskoSzemraneTransakcja targowiskoSzemraneTransakcjaKrolik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/krolikarnia/certyfikatKrolik.png" />@((krolik.PoziomBudynku + 1) * 7)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/krolikJedzenie.png" /></div>
+    <div class="abs dCenter targowiskoSzemraneTransakcja targowiskoSzemraneTransakcjaSwinia"><img class="obrazekJakTrzeba" src="img/zwierzyniec/chlew/certyfikatSwinia.png" />@((swinia.PoziomBudynku + 1) * 7)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaBoczek.png" /></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private int lPasztet => Gracz.ProduktZ("krolikJedzenie").Ilosc;
+    private int lBoczek => Gracz.ProduktZ("swiniaBoczek").Ilosc;
+    private ZwierzeGracza krolik => Gracz.Zwierzeta.First(z => z.Nazwa == "krolik");
+    private ZwierzeGracza swinia => Gracz.Zwierzeta.First(z => z.Nazwa == "swinia");
+}

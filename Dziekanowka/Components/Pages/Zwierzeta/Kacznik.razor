@@ -7,7 +7,7 @@
     <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/kaczkaIdzie.png" />@kaczka.Ilosc/@kaczka.MaxLiczbaZwierzat</div>
-    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@Gracz.Zwierze("kaczka").Nakarmione" max="@Gracz.Zwierze("kaczka").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("kaczka").Nakarmione / Gracz.Zwierze("kaczka").DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@kaczka.Nakarmione" max="@kaczka.DajeProdukt" style="--procent: @((int)((double)kaczka.Nakarmione / kaczka.DajeProdukt * 100) / 10) "></progress></div>
     <div class="abs dCenter produktZwierzecyBudynek">
         <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/jajo.png" /></div>
         <div class="lProduktowBudynek">@(Gracz.ProduktZ("kaczkaJajo").Ilosc)</div>
@@ -70,13 +70,13 @@
     {
         if (!Gracz.JestZwierze("kaczka") || !Gracz.JestWarzywo(karma)) return false;
         Gracz.Warzywo(karma).Ilosc--;
-        Gracz.Zwierze("kaczka").Nakarmione++;
-        if (Gracz.Zwierze("kaczka").Nakarmione >= Gracz.Zwierze("kaczka").DajeProdukt)
+        kaczka.Nakarmione++;
+        if (kaczka.Nakarmione >= kaczka.DajeProdukt)
         {
             await InvokeAsync(StateHasChanged);
             await Task.Delay(300);
-            Gracz.Zwierze("kaczka").Nakarmione = 0;
-            Gracz.ProduktZ("kaczkaJajo").Ilosc += Gracz.Zwierze("kaczka").Ilosc;
+            kaczka.Nakarmione = 0;
+            Gracz.ProduktZ("kaczkaJajo").Ilosc += kaczka.Ilosc;
             animujJajo = true;
             await InvokeAsync(StateHasChanged);
             await Task.Delay(1000);

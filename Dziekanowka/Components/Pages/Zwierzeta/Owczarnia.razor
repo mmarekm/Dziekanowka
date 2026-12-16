@@ -3,124 +3,126 @@
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
 @implements IDisposable
-<div class="owczarniaWidok widok rel">
-    <div class="abs owczarniaDoZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/zwierzyniec/owczarniaDoZwierzyniec.png" /></button></div>
-    <div class="abs calaOwczarnia">
-        @for (int i = 0; i < Gracz.Zwierze("owca").Ilosc; i++)
-        {
-            int index = i;
-            <img class="abs owcaWOwczarni obrazekSieMiesci" src="img/zwierzyniec/owca.png" style="@StylOwcyWOWczarni(index)" />
-        }
+<div class="widok powitanie rel">
+    <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/owca.png" />@owca.Ilosc/@owca.MaxLiczbaZwierzat</div>
+    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@owca.Nakarmione" max="@owca.DajeProdukt" style="--procent: @((int)((double)owca.Nakarmione / owca.DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs dCenter produktZwierzecyBudynek">
+        <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/dom/kuchnia/owcaMleko.png" /></div>
+        <div class="lProduktowBudynek">@(Gracz.ProduktZ("owcaMleko").Ilosc)</div>
+    </div> 
+    <div class="abs progres2Zwierza"><progress class="pasekPaliwa" value="@owca.Gotowe" max="10" style="--procent: @((int)(double)owca.Gotowe / 100) "></progress></div>
+    <div class="abs dCenter produkt2ZwierzecyBudynek">
+        <div class="produktZwierzaObrazek @(animujWelna ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/owczaWelna.png" /></div>
+        <div class="lProduktowBudynek">@(Gracz.ProduktZ("owcaWelna").Ilosc)</div>
     </div>
-    <div class="abs liczbaPtakDomek liczbaOwiecOwczarnia">@(Gracz.Zwierze("owca").Ilosc)</div>
-    <div class="abs progresNakarmieniaOwcy"><progress class="pasekPaliwa" value="@Gracz.Zwierze("owca").Nakarmione" max="@Gracz.Zwierze("owca").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("owca").Nakarmione / Gracz.Zwierze("owca").DajeProdukt * 100) / 10) "></progress></div>
-    <div class="abs progresWelnyOwcy"><progress class="pasekPaliwa" value="@Gracz.Zwierze("owca").Gotowe" max="10" style="--procent: @((int)(double)Gracz.Zwierze("owca").Gotowe / 100) "></progress></div>
-    <div class="abs lJajBud liczbaMlekaOwca">@(Gracz.ProduktZ("owcaMleko").Ilosc)</div>
-    <div class="abs nadMlekiemOwczarnia @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/owczeMlekoOwczarnia.png" /></div>
-    <div class="abs lJajBud liczbaWelnaOwca">@(Gracz.ProduktZ("owcaWelna").Ilosc)</div>
-    <div class="abs nadWelnaOwczarnia @(animujWelna ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/owczaWelnaOwczarnia.png" /></div>
-    <div class="abs ramkaWarzywKurnik liczbaBrukselkaOwczarnia">@(Gracz.Warzywo("brukselka").Ilosc)</div>
-    <div class="abs guzikWarzywoOwczarnia guzikBrukselkaOwczarnia @(Gracz.JestZwierze("owca") && Gracz.JestWarzywo("brukselka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmOwce("brukselka")'></div>
-    <div class="abs ramkaWarzywKurnik liczbaRzodkiewkaOwczarnia">@(Gracz.Warzywo("rzodkiewka").Ilosc)</div>
-    <div class="abs guzikWarzywoOwczarnia guzikRzodkiewkaOwczarnia @(Gracz.JestZwierze("owca") && Gracz.JestWarzywo("rzodkiewka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmOwce("rzodkiewka")'></div>
-    <div class="abs ramkaWarzywKurnik liczbaSzpinakOwczarnia">@(Gracz.Warzywo("szpinak").Ilosc)</div>
-    <div class="abs guzikWarzywoOwczarnia guzikSzpinakOwczarnia @(Gracz.JestZwierze("owca") && Gracz.JestWarzywo("szpinak") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmOwce("szpinak")'></div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm1DomZwierza @(Gracz.JestZwierze("owca") && Gracz.JestWarzywo("brukselka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("brukselka")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/brukselka.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("brukselka").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm2DomZwierza @(Gracz.JestZwierze("owca") && Gracz.JestWarzywo("rzodkiewka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("rzodkiewka")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/rzodkiewka.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("rzodkiewka").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm3DomZwierza @(Gracz.JestZwierze("owca") && Gracz.JestWarzywo("szpinak") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("szpinak")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/szpinak.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("szpinak").Ilosc)</div>
+    </div>
+    @if (owca.PoziomBudynku < owca.MaxPoziomBudynku)
+    {
+        <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszOwczarnie" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
+        <div class="abs dCenter cenaUpgBudynekZwierza">@((owca.PoziomBudynku + 2) * 8)<img class="obrazekJakTrzeba" src="img/przedmioty/drewno.png" />@(owca.PoziomBudynku + 2)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaGlina.png" />@(owca.PoziomBudynku + 3)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaTrzcina.png" />@((owca.PoziomBudynku + 3) * 5)<img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" /></div>
+        <div class="abs kwitUrzeduBudynekZwierza"><img class="obrazekJakTrzeba" src="img/zwierzyniec/owczarnia/certyfikatOwca@(owca.MoznaUpgBudynek ? "" : "Nie").png" /></div>
+    }
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private ZwierzeGracza owca => Gracz.Zwierzeta.First(z => z.Nazwa == "owca");
+    private int owce => owca.Ilosc < 7 ? owca.Ilosc : 9;
+    private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= (owca.PoziomBudynku + 2) * 8 && Gracz.Przedmiot("walutaGlina").Ilosc >= owca.PoziomBudynku + 2 && Gracz.Przedmiot("walutaTrzcina").Ilosc >= owca.PoziomBudynku + 3 && Gracz.Przedmiot("siano").Ilosc >= (owca.PoziomBudynku + 3) * 5;
+    private string sciezkaWideo => $"img/zwierzyniec/owczarnia/owczarnia{owce}_{owca.PoziomBudynku}.mp4";
+    private bool trzymam = false;
+    private int seria = 0;
     private bool animujJajo = false;
     private bool animujWelna = false;
-    private List<PozycjaOwcy> pozycjeOwcy = new();
     private System.Threading.Timer? timerDzwiekOwcy;
-    private List<System.Threading.Timer?> timeryOwcy = new();
-    private Random random = new Random();
-    private class PozycjaOwcy
-    {
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double CzasPrzejscia { get; set; } = 2;
-        public bool PatrzyWLewo { get; set; }
-    }
     protected override void OnInitialized()
     {
         if (Gracz.JestZwierze("owca"))
-        {
-            InicjalizujOwce();
             MekOwcy();
-        }
-    }
-    private void InicjalizujOwce()
-    {
-        pozycjeOwcy.Clear();
-        foreach (var timer in timeryOwcy)
-            timer?.Dispose();
-        timeryOwcy.Clear();
-        for (int i = 0; i < Gracz.Zwierze("owca").Ilosc; i++)
-        {
-            pozycjeOwcy.Add(new PozycjaOwcy { X = random.Next(0, 630), Y = random.Next(0, 330), PatrzyWLewo = random.Next(0, 2) == 0, CzasPrzejscia = random.Next(4, 7) });
-            int index = i;
-            var timer = new System.Threading.Timer(async _ => { await ZmienPozycjeOwcy(index); SpacerowanieOwcy(index); }, null, TimeSpan.FromSeconds(random.Next(5, 13)), Timeout.InfiniteTimeSpan);
-            timeryOwcy.Add(timer);
-        }
     }
     private void MekOwcy() => timerDzwiekOwcy = new System.Threading.Timer(async _ => { await dzwieki.GraDzwiek("mp3/Dzwieki/mekOwcy.mp3"); }, null, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(8));
-    private void SpacerowanieOwcy(int index)
+    private async Task StartKarmienia(string karma)
     {
-        if (index >= timeryOwcy.Count) return;
-        timeryOwcy[index]?.Dispose();
-        timeryOwcy[index] = new System.Threading.Timer(async _ => { await ZmienPozycjeOwcy(index); SpacerowanieOwcy(index); }, null, TimeSpan.FromSeconds(random.Next(8, 16)), Timeout.InfiniteTimeSpan);
-    }
-    private async Task ZmienPozycjeOwcy(int index)
-    {
-        if (index >= pozycjeOwcy.Count) return;
-        var kura = pozycjeOwcy[index];
-        var nowaX = random.Next(0, 630);
-        kura.PatrzyWLewo = nowaX < kura.X;
-        kura.X = nowaX;
-        kura.Y = random.Next(0, 330);
-        kura.CzasPrzejscia = random.Next(4, 7);
-        await InvokeAsync(StateHasChanged);
-    }
-    private async Task KarmOwce(string karma)
-    {
-        if (!Gracz.JestZwierze("owca") || !Gracz.JestWarzywo(karma)) return;
-        Gracz.Warzywo(karma).Ilosc--;
-        Gracz.Zwierze("owca").Nakarmione++;
-        if (Gracz.Zwierze("owca").Nakarmione >= Gracz.Zwierze("owca").DajeProdukt)
+        trzymam = true;
+        int mojaSeria = ++seria;
+        if (!await KarmOwce(karma))
         {
-            Gracz.Zwierze("owca").Nakarmione = 0;
-            Gracz.Zwierze("owca").Gotowe += Gracz.Zwierze("owca").Ilosc;
-            if (Gracz.Zwierze("owca").Gotowe > 9)
+            trzymam = false;
+            return;
+        }
+        await Task.Delay(1000);
+        while (trzymam && mojaSeria == seria)
+        {
+            if (!await KarmOwce(karma)) break;
+            await Task.Delay(100);
+        }
+        trzymam = false;
+    }
+    private async Task<bool> KarmOwce(string karma)
+    {
+        if (!Gracz.JestZwierze("owca") || !Gracz.JestWarzywo(karma)) return false;
+        Gracz.Warzywo(karma).Ilosc--;
+        owca.Nakarmione++;
+        if (owca.Nakarmione >= owca.DajeProdukt)
+        {
+            await InvokeAsync(StateHasChanged);
+            await Task.Delay(300);
+            owca.Nakarmione = 0;
+            owca.Gotowe += owca.Ilosc;
+            if (owca.Gotowe > 9)
             {
-                Gracz.Zwierze("owca").Gotowe = 0;
-                Gracz.ProduktZ("owcaWelna").Ilosc ++;
+                owca.Gotowe = 0;
+                Gracz.ProduktZ("owcaWelna").Ilosc++;
                 animujWelna = true;
                 await InvokeAsync(StateHasChanged);
                 await Task.Delay(1000);
                 animujWelna = false;
                 await InvokeAsync(StateHasChanged);
             }
-            Gracz.ProduktZ("owcaMleko").Ilosc += Gracz.Zwierze("owca").Ilosc;
+            Gracz.ProduktZ("owcaMleko").Ilosc += owca.Ilosc;
             animujJajo = true;
             await InvokeAsync(StateHasChanged);
             await Task.Delay(1000);
             animujJajo = false;
             await InvokeAsync(StateHasChanged);
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            return false;
         }
+        await InvokeAsync(StateHasChanged);
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        return true;
     }
-    private string StylOwcyWOWczarni(int index)
+    private async Task UlepszOwczarnie()
     {
-        if (index >= pozycjeOwcy.Count) return "";
-        var owca = pozycjeOwcy[index];
-        return $"left: {owca.X}px; top: {owca.Y}px; transform: scaleX({(owca.PatrzyWLewo ? -1 : 1)}); transition: left {owca.CzasPrzejscia}s ease-in-out, top {owca.CzasPrzejscia}s ease-in-out;";
+        if (!owca.MoznaUpgBudynek || !stacNaUpg) return;
+        Gracz.Przedmiot("drewno").Ilosc -= (owca.PoziomBudynku +2) * 8;
+        Gracz.Przedmiot("walutaGlina").Ilosc -= owca.PoziomBudynku + 2;
+        Gracz.Przedmiot("walutaTrzcina").Ilosc -= owca.PoziomBudynku + 3;
+        Gracz.Przedmiot("siano").Ilosc -= (owca.PoziomBudynku + 3) * 5;
+        owca.PoziomBudynku++;
+        owca.MoznaUpgBudynek = false;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.RozbudowaZwierzynca);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Owczarnia);
     }
     public void Dispose()
     {
-        foreach (var timer in timeryOwcy)
-            timer?.Dispose();
         timerDzwiekOwcy?.Dispose();
+        trzymam = false;
     }
 }
