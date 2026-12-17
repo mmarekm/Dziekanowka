@@ -119,6 +119,8 @@ namespace Dziekanowka.Mechanizm
         TargowiskoGlina,
         TargowiskoTrzcina,
         TargowiskoSzemrane,
+        TargowiskoNabial,
+        TargowiskoMiesny,
         KopalniaGliny,
         KopalniaTrzciny,
         MiastoPieniedzy,

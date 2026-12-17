@@ -5,16 +5,19 @@
 <div class="widok powitanie rel ovHidden">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoHandluWidok.mp4" type="video/mp4" /></video>
     <div class="abs miastoHandluNaStacje" @onclick="NaStacje"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
-    <div class="abs miastoHandluCel miastoHandluDoTargowiskoBilety" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.TargowiskoBilety)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
-    <div class="abs miastoHandluCel miastoHandluDoTargowiskoGlina" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.TargowiskoGlina)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
-    <div class="abs miastoHandluCel miastoHandluDoTargowiskoTrzcina" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.TargowiskoTrzcina)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
-    <div class="abs miastoHandluCel miastoHandluDoTargowiskoSzemrane" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.TargowiskoSzemrane)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    @foreach (var cel in cele)
+    {
+        <div class="abs miastoHandluCel @cel.Klasa" @onclick="() => NaZmianeEkranu.InvokeAsync(cel.Ekran)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    }
     <div class="abs autobusAnimacjaTargowisko @klasaAutobusu" @onclick="WsiadzDoAutobusu"><img class="obrazekWypelnia" src="img/miasto/miastoHandlu/drewnianyAutobus.png" /></div>
     <div class="abs stanBiletuMiastoHandlu"><img src="img/przedmioty/biletAutobusTargowisko@(jestBilet ? "" : "Nie").png" class="obrazekJakTrzeba" /></div>
 </div>
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private static readonly (string Klasa, EkranGry Ekran)[] cele = [
+        ("miastoHandluDoTargowiskoBilety", EkranGry.TargowiskoBilety), ("miastoHandluDoTargowiskoGlina", EkranGry.TargowiskoGlina), ("miastoHandluDoTargowiskoTrzcina", EkranGry.TargowiskoTrzcina),
+        ("miastoHandluDoTargowiskoSzemrane", EkranGry.TargowiskoSzemrane), ("miastoHandluDoTargowiskoNabial", EkranGry.TargowiskoNabial), ("miastoHandluDoTargowiskoMiesny", EkranGry.TargowiskoMiesny) ];
     private string klasaAutobusu = "autobusUkrytyTargowisko";
     private bool moznaWsiasc = false;
     private bool jestBilet => Gracz.Statystyki.Bonusy.Contains("biletAutobusTargowisko");

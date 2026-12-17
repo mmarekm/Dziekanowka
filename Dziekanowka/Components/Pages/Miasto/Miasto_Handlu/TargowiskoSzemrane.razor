@@ -5,16 +5,60 @@
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoHandlu/targowiskoSzemraneWidok.mp4" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoHandlu)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="abs targowiskoSzemraneLPasztetu targowiskoSzemraneWaluta dCenter"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/krolikJedzenie.png" />@lPasztet</div>
+    <div class="abs dCenter targowiskoSzemraneTransakcja targowiskoSzemraneTransakcjaKrolik @(StacNaCertyfikat(krolik) ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="() => DajCertyfikat(krolik)"><img class="obrazekJakTrzeba" src="img/zwierzyniec/krolikarnia/certyfikatKrolik.png" />@Koszt(krolik)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/krolikJedzenie.png" /></div>
     <div class="abs targowiskoSzemraneLBoczku targowiskoSzemraneWaluta dCenter"><img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaBoczek.png" />@lBoczek</div>
-    <div class="abs dCenter targowiskoSzemraneTransakcja targowiskoSzemraneTransakcjaKrolik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/krolikarnia/certyfikatKrolik.png" />@((krolik.PoziomBudynku + 1) * 7)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/krolikJedzenie.png" /></div>
-    <div class="abs dCenter targowiskoSzemraneTransakcja targowiskoSzemraneTransakcjaSwinia"><img class="obrazekJakTrzeba" src="img/zwierzyniec/chlew/certyfikatSwinia.png" />@((swinia.PoziomBudynku + 1) * 7)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaBoczek.png" /></div>
+    <div class="abs dCenter targowiskoSzemraneTransakcja targowiskoSzemraneTransakcjaSwinia @(StacNaCertyfikat(swinia) ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="() => DajCertyfikat(swinia)"><img class="obrazekJakTrzeba" src="img/zwierzyniec/chlew/certyfikatSwinia.png" />@Koszt(swinia)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/swiniaBoczek.png" /></div>
+    <div class="abs @KlasaPowitania">40<img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/walutaGlina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/siano.png" /></div>
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool Powitaj { get; set; } = false;
+    private bool Znikanie { get; set; } = false;
+    private string KlasaPowitania => Powitaj ? (Znikanie ? "powitanieDzienne zanikaj" : "powitanieDzienne") : "ukryty";
     private int lPasztet => Gracz.ProduktZ("krolikJedzenie").Ilosc;
     private int lBoczek => Gracz.ProduktZ("swiniaBoczek").Ilosc;
     private ZwierzeGracza krolik => Gracz.Zwierzeta.First(z => z.Nazwa == "krolik");
     private ZwierzeGracza swinia => Gracz.Zwierzeta.First(z => z.Nazwa == "swinia");
+    private static int Koszt(ZwierzeGracza z) => (z.PoziomBudynku + 1) * 7;
+    private string Produkt(ZwierzeGracza z) => z == krolik ? "krolikJedzenie" : "swiniaBoczek";
+    private bool StacNaCertyfikat(ZwierzeGracza z) => Gracz.ProduktZ(Produkt(z)).Ilosc >= Koszt(z);
+    protected override async Task OnInitializedAsync()
+    {
+        if (Gracz.Statystyki.OtwarteOkno == "szemranyDaje")
+        {
+            Gracz.Statystyki.OtwarteOkno = "";
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            Powitaj = true;
+            Znikanie = false;
+            StateHasChanged();
+            await Task.Delay(100);
+            Znikanie = true;
+            StateHasChanged();
+            await Task.Delay(4000);
+            Powitaj = false;
+            Znikanie = false;
+            StateHasChanged();
+        }
+    }
+    private async Task DajCertyfikat(ZwierzeGracza zwierze)
+    {
+        if (!StacNaCertyfikat(zwierze)) return;
+        Gracz.ProduktZ(Produkt(zwierze)).Ilosc -= Koszt(zwierze);
+        if (zwierze.PoziomBudynku < zwierze.MaxPoziomBudynku)
+            zwierze.MoznaUpgBudynek = true;
+        else
+        {
+            Gracz.Przedmiot("drewno").Ilosc += 40;
+            Gracz.Przedmiot("walutaGlina").Ilosc++;
+            Gracz.Przedmiot("walutaTrzcina").Ilosc++;
+            Gracz.DajSiano();
+            Gracz.Statystyki.OtwarteOkno = "szemranyDaje";
+        }
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.SprzedajePozwolenieZwierza);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.TargowiskoSzemrane);
+    }
 }

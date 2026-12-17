@@ -1,0 +1,28 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoHandlu/targowiskoMiesnyWidok.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoHandlu)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs targowiskoBiletyPozycja targowiskoBiletyLMonet"><img class="obrazekSieMiesci" src="img/przedmioty/moneta.png" /> @Gracz.Monety</div>
+    @foreach (var produkt in produkty)
+    {
+        <div class="abs dCenter targowiskoMiesnyTowar targowiskoMiesny@(produkt.Produkt) @(StacGracza(produkt.Cena) ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="() => KupProdukt(produkt.Produkt, produkt.Cena)"><div class="abs lGraczaTargowiskoNabial">@Gracz.ProduktZ(produkt.Produkt).Ilosc</div><img class="obrazekJakTrzeba" src="img/dom/kuchnia/@(produkt.Produkt).png" />@produkt.Cena<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /></div>
+    }
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private static readonly (string Produkt, int Cena)[] produkty = [("kuraJedzenie", 51), ("gesJedzenie", 71), ("indykJedzenie", 71), ("kaczkaJedzenie", 61), ("krolikJedzenie", 91), ("swiniaSzynka", 71), ("swiniaSchab", 71), ("swiniaBoczek", 71), ("krowaRostbef", 81), ("krowaAntrykot", 81), ("krowaLopatka", 81), ("krowaPoledwica", 81), ("owcaJedzenie", 96), ("kozaJedzenie", 66)];
+    private bool StacGracza(int cena) => Gracz.Monety >= cena;
+    private async Task KupProdukt(string produkt, int cena)
+    {
+        if (StacGracza(cena))
+        {
+            Gracz.Monety -= cena;
+            Gracz.ProduktZ(produkt).Ilosc++;
+            await ladowanieGracza.ZapiszGracza(Gracz);
+        }
+    }
+}

@@ -47,7 +47,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.DzieciCiekawe or EkranGry.WiesSurowkaKwiaty => "mp3/Tla/miastowiejskie.mp3",
                 EkranGry.PotrzebaKawy or EkranGry.HodowcaKawy => "mp3/Tla/miastokawy.mp3",
                 EkranGry.OczekujacyPiorIFuter or EkranGry.InfoMisjaSny => "mp3/Tla/miastosnow.mp3",
-                EkranGry.TargowiskoBilety or EkranGry.TargowiskoGlina or EkranGry.TargowiskoTrzcina or EkranGry.AutobusTargowisko or EkranGry.TargowiskoSzemrane => "mp3/Tla/miastohandlu.mp3",
+                EkranGry.TargowiskoBilety or EkranGry.TargowiskoGlina or EkranGry.TargowiskoTrzcina or EkranGry.AutobusTargowisko or EkranGry.TargowiskoSzemrane or EkranGry.TargowiskoNabial => "mp3/Tla/miastohandlu.mp3",
                 EkranGry.Bank or EkranGry.Gielda or EkranGry.Ratusz or EkranGry.RatuszSentymentalny or EkranGry.RatuszUrzedyIntro => "mp3/Tla/miastopieniedzy.mp3",
                 EkranGry.RatuszUrzadKury or EkranGry.UrzadKurAkceptuje => "mp3/Tla/kurnik.mp3",
                 EkranGry.RatuszUrzadGesi or EkranGry.UrzadGesiAkceptuje => "mp3/Tla/gesiarnia.mp3",
