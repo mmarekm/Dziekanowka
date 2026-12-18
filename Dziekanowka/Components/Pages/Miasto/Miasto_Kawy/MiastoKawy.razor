@@ -2,9 +2,9 @@
 @using Dziekanowka.Gracza
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoKawyWidok.mp4" type="video/mp4" /></video>
-    <div class="abs miastoKawyCel miastoKawyNaStacje"><button class="wyroznionyGuzik" @onclick="NaStacje"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaKawy.png" /></button></div>    
-    <div class="abs miastoKawyCel miastoKawyDoHodowcy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.HodowcaKawy)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaKawy.png" /></button></div>
-    <div class="abs miastoKawyCel miastoKawyDoPotrzebaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.PotrzebaKawy)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaKawy.png" /></button></div>
+    <div class="abs miastoKawyNaStacje" @onclick="NaStacje"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoKawyDoHodowcy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.HodowcaKawy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoKawyDoPotrzebaKawy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.PotrzebaKawy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;

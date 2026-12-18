@@ -740,15 +740,12 @@
     right: 150px;
     transform: rotate(65deg);
 }
-.miastoKawyCel {
-    width: 100px;
-    height: 60px;
-    z-index: 2;
-}
 .miastoKawyNaStacje {
-    top: 420px;
+    top: 200px;
     left: 400px;
-    transform: rotate(-15deg);
+    width: 300px;
+    height: 200px;
+    z-index: 2;
 }
 .miastoPieniedzyCel {
     width: 100px;
@@ -761,9 +758,11 @@
     transform: rotate(-90deg);
 }
 .miastoKawyDoHodowcy {
-    bottom: 70px;
+    bottom: 100px;
     left: 200px;
-    transform: rotate(-90deg) scaleY(-1);
+    width: 300px;
+    height: 300px;
+    z-index: 2;
 }
 .hodowcaDoMiastaKawy {
     bottom: 0;
@@ -1165,9 +1164,11 @@
     z-index: 2;
 }
 .miastoKawyDoPotrzebaKawy {
-    left: 850px;
-    bottom: 250px;
-    transform: rotate(-90deg);
+    left: 930px;
+    bottom: 180px;
+    width: 200px;
+    height: 200px;
+    z-index: 2;
 }
 .dajKaweSmutnym {
     width: 400px;
