@@ -1044,6 +1044,23 @@
     width: 150px;
     height: 150px;
 }
+.kupWelneOwceGorskie {
+    right: 30px;
+    top: 40px;
+    width: 300px;
+    height: 120px;
+    font-size: 50px;
+    color: yellow;
+    gap: 20px;
+}
+.lWelnyOwce {
+    right: 0;
+    bottom: 0;
+    width: 50px;
+    height: 40px;
+    color: lime;
+    font-size: 39px;
+}
 .potrzebneSniadanieGoralowi {
     top: 420px;
     left: 350px;
@@ -1986,4 +2003,39 @@
     gap: 30px;
     font-size: 40px;
     background-color: rgba(212, 175, 55, 0.9);
+}
+.miastoChmurNaStacje {
+    width: 600px;
+    height: 600px;
+    right: 5px;
+    bottom: 110px;
+    z-index: 2;
+}
+.miastoChmurIntroDoMiastoChmur {
+    width: 165px;
+    height: 100px;
+    left: 400px;
+    bottom: 450px;
+    z-index: 2;
+}
+.miastoChmurDoOwczarza {
+    width: 100px;
+    height: 50px;
+    top: 10px;
+    right: 330px;
+    z-index: 2;
+}
+.miastoChmurDoMiastoChmurIntro {
+    width: 400px;
+    height: 80px;
+    bottom: 5px;
+    left: 850px;
+    z-index: 2;
+}
+.owczarzDoMiastoChmur {
+    left: 5px;
+    top: 300px;
+    width: 150px;
+    height: 200px;
+    z-index: 2;
 }

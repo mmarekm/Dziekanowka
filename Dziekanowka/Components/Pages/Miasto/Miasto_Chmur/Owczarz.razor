@@ -1,0 +1,54 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/owczarzWidok.mp4" type="video/mp4" /></video>
+    <div class="abs owczarzDoMiastoChmur" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoChmur)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs dCenter urzadZwierzaAkceptuje @(moznaAkceptacja ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="OwczarzDaje">@(owca.PoziomBudynku + 1)<img class="obrazekJakTrzeba" src="img/zwierzyniec/owczaWelna.png" /></div>
+    <div class="abs @KlasaPowitania">100<img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" /></div>
+</div>
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool Powitaj { get; set; } = false;
+    private bool Znikanie { get; set; } = false;
+    private string KlasaPowitania => Powitaj ? (Znikanie ? "powitanieDzienne zanikaj" : "powitanieDzienne") : "ukryty";
+    private ZwierzeGracza owca => Gracz.Zwierzeta.First(z => z.Nazwa == "owca");
+    private bool moznaAkceptacja => Gracz.ProduktZ("owcaWelna").Ilosc >= owca.PoziomBudynku + 1;
+    protected override async Task OnInitializedAsync()
+    {
+        if (Gracz.Statystyki.OtwarteOkno == "owczarzDaje")
+        {
+            Gracz.Statystyki.OtwarteOkno = "";
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            Powitaj = true;
+            Znikanie = false;
+            StateHasChanged();
+            await Task.Delay(100);
+            Znikanie = true;
+            StateHasChanged();
+            await Task.Delay(4000);
+            Powitaj = false;
+            Znikanie = false;
+            StateHasChanged();
+        }
+    }
+    private async Task OwczarzDaje()
+    {
+        if (Gracz.ProduktZ("owcaWelna").Ilosc >= (owca.PoziomBudynku + 1))
+        {
+            Gracz.ProduktZ("owcaWelna").Ilosc -= owca.PoziomBudynku + 1;
+            if (owca.PoziomBudynku < owca.MaxPoziomBudynku)
+                owca.MoznaUpgBudynek = true;
+            else
+            {
+                Gracz.Przedmiot("drewno").Ilosc += 100;
+                Gracz.Statystyki.OtwarteOkno = "owczarzDaje";
+            }
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            await NaZmianeEkranu.InvokeAsync(EkranGry.OwczarzDaje);
+            await Task.Delay(8000);
+            await NaZmianeEkranu.InvokeAsync(EkranGry.Owczarz);
+        }
+    }
+}

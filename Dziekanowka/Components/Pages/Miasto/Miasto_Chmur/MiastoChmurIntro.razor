@@ -1,0 +1,16 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoChmurIntro.mp4" type="video/mp4" /></video>
+    <div class="abs miastoChmurNaStacje" @onclick="NaStacje"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoChmurIntroDoMiastoChmur" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoChmur)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+</div>
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    public async Task NaStacje()
+    {
+        Gracz.Statystyki.Stacja = "miastoChmur";
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Stacja);
+    }
+}

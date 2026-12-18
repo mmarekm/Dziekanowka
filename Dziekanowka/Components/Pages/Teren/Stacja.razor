@@ -90,6 +90,10 @@
             <img class="obrazekWypelnia" src="img/miasto/pociag.png" />
             <div class="abs celPociaguTor2"><img class="obrazekContain" src="img/miasto/stacje/miastoPieniedzyLabel.png" /></div>
         </div>
+        <div class="abs pociagKazdyAnimacjaTor2Metropolia1 pociag50metropolia2Tor3Animacja @pociagi[50].klasa" @onclick="() => WsiadzDoPociagu(50)">
+            <img class="obrazekWypelnia" src="img/miasto/pociag.png" />
+            <div class="abs celPociaguTor2"><img class="obrazekContain" src="img/miasto/stacje/miastoChmurLabel.png" /></div>
+        </div>
     }
 </div>
 @if (wyswietlonyRozklad)
@@ -153,7 +157,8 @@
     private string stacja => Gracz.Statystyki.Stacja;
     private int czas = 0;
     private bool wyswietlonyRozklad = false;
-    private Dictionary<int, (string klasa, bool moznaWsiasc)> pociagi = Enumerable.Range(1, 49).ToDictionary(nr => nr, _ => ("", false));
+    private const int liczbaPociagow = 54;
+    private Dictionary<int, (string klasa, bool moznaWsiasc)> pociagi = Enumerable.Range(1, liczbaPociagow).ToDictionary(nr => nr, _ => ("", false));
     private bool CzyMetropolia => BazaPociagow.CzyMetropolia(stacja);
     private IEnumerable<(string obrazek, int[] godziny)> AktualnyRozklad() => BazaPociagow.AktualnyRozklad(stacja);
     private string KlasaAnimacji(int nr) => $"pociag{nr}{stacja}Animacja";

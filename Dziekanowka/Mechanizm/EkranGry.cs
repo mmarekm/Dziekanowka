@@ -134,6 +134,9 @@ namespace Dziekanowka.Mechanizm
         RatuszUrzadGesi,
         RatuszUrzadIndyka,
         RatuszUrzadKaczki,
+        MiastoChmurIntro,
+        MiastoChmur,
+        Owczarz,
         AnimacjaTraktora,
         AnimacjaTraktoraPowrot,
         AutobusJedzie,
@@ -205,7 +208,9 @@ namespace Dziekanowka.Mechanizm
         UrzadKurAkceptuje,
         UrzadGesiAkceptuje,
         UrzadIndykaAkceptuje,
-        UrzadKaczkiAkceptuje
+        UrzadKaczkiAkceptuje,
+        PoSchodachDoOwczarza,
+        OwczarzDaje
     }
     public static class EkranGryPomocnicze
     {
@@ -219,7 +224,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.PociagCzarnyDoTunelu, EkranGry.PociagCzarnyZTunelu, EkranGry.KlaunNalewaKawe, EkranGry.DoczekalPiorIFuter, EkranGry.SzyjeZPiorIFutra, EkranGry.SprzedajeTowarZGliny, EkranGry.SprzedajeTowarZTrzciny, EkranGry.SprzedajePozwolenieZwierza, 
                 EkranGry.BiletWStodole, EkranGry.WjazdStacjaKopalnie, EkranGry.WyjazdStacjaKopalnie, EkranGry.WjazdKopalniaGliny, EkranGry.ChlopiecStodolaOtrzymal, EkranGry.KopalniaGlinyWygrana, EkranGry.KopalniaGlinyPrzegrana, 
                 EkranGry.PlynieNaWyspeTrzcin, EkranGry.RybacyKarmieni, EkranGry.KopalniaTrzcinyWygrana, EkranGry.KopalniaTrzcinyRemis, EkranGry.KopalniaTrzcinyPrzegrana, EkranGry.ZielarzDostal, EkranGry.LingwistaDostal, EkranGry.BankierDziala, EkranGry.RatuszSentymentalnyDostal,
-                EkranGry.AutobusTargowisko, EkranGry.RzezbiarzWrecza, EkranGry.RozbudowaZwierzynca, EkranGry.UrzadKurAkceptuje, EkranGry.UrzadGesiAkceptuje, EkranGry.UrzadIndykaAkceptuje, EkranGry.UrzadKaczkiAkceptuje
+                EkranGry.AutobusTargowisko, EkranGry.RzezbiarzWrecza, EkranGry.RozbudowaZwierzynca, EkranGry.UrzadKurAkceptuje, EkranGry.UrzadGesiAkceptuje, EkranGry.UrzadIndykaAkceptuje, EkranGry.UrzadKaczkiAkceptuje, EkranGry.PoSchodachDoOwczarza, EkranGry.OwczarzDaje
         ];
         public static bool CzyBezParametrow(EkranGry ekran) => EkranyBezParametrow.Contains(ekran);
         public static EkranGry PrecyzujEkranStartowy(EkranGry ekran) => ekran switch
@@ -269,6 +274,8 @@ namespace Dziekanowka.Mechanizm
             EkranGry.UrzadGesiAkceptuje => EkranGry.RatuszUrzadGesi,
             EkranGry.UrzadIndykaAkceptuje => EkranGry.RatuszUrzadIndyka,
             EkranGry.UrzadKaczkiAkceptuje => EkranGry.RatuszUrzadKaczki,
+            EkranGry.PoSchodachDoOwczarza => EkranGry.MiastoChmur,
+            EkranGry.OwczarzDaje => EkranGry.Owczarz,
             EkranGry.PlynieNaWyspeTrzcin or EkranGry.RybacyKarmieni or EkranGry.KopalniaTrzcinyWygrana or EkranGry.KopalniaTrzcinyRemis or EkranGry.KopalniaTrzcinyPrzegrana or EkranGry.KopalniaTrzciny => EkranGry.LasRodzinaRybakow,
             EkranGry.WjazdStacjaKopalnie or EkranGry.KopalniaGliny or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana or EkranGry.KopalniaGlinyPrzegrana => EkranGry.StacjaKopalnie,
             _ => ekran

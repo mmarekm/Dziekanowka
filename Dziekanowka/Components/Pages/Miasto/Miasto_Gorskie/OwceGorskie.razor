@@ -8,6 +8,7 @@
     <div class="abs lPastwiskoGorskie lMonetPastwiskoGorskie @(efektZloty ? "efektZaswiecenia" : "")">@Gracz.Monety</div>
     <div class="abs lOwiecPastwiskoGorskie">@Gracz.Zwierze("owca").Ilosc</div>
     <div class="abs karmienieOwiecNaPastwiskuGorskim @((!jestRzodkiewka || !Gracz.Statystyki.Bonusy.Contains("owceGorskie")) ? "nieMoznaKliknac" : "klikalneDivZielone")" @onclick="MonetyZaOwce"></div>
+    <div class="abs dCenter kupWelneOwceGorskie @(Gracz.Monety < 250 ? "nieMoznaKliknac" : "klikalneDivZielone")" @onclick="KupWelne"><div class="abs lWelnyOwce">@Gracz.ProduktZ("owcaWelna").Ilosc</div>250<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /><img class="obrazekJakTrzeba" src="img/zwierzyniec/owczaWelna.png" /></div>
     <div class="abs hodowcaPrawyDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoGorskie)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
 </div>
 @code {
@@ -38,6 +39,13 @@
         StateHasChanged();
         await Task.Delay(400);
         efektZloty = false;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+    }
+    private async Task KupWelne()
+    {
+        if (Gracz.Monety < 250) return;
+        Gracz.Monety -= 250;
+        Gracz.ProduktZ("owcaWelna").Ilosc++;
         await ladowanieGracza.ZapiszAktualnegoGracza();
     }
 }

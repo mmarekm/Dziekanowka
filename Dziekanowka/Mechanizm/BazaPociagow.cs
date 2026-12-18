@@ -7,7 +7,7 @@
         public static string CelPociagu(int nrPociagu) => nrPociagu switch
         {
             1 or 6 or 10 or 18 or 30 => "miastoLesne",
-            2 or 4 or 13 or 16 or 35 or 39 => "miasto3",
+            2 or 4 or 13 or 16 or 35 or 39 or 53 => "miasto3",
             3 or 5 or 11 or 20 or 37 => "miastoBiale",
             7 or 8 or 9 or 14 or 22 or 31 => "miastoMorskie",
             12 or 24 or 27 => "miastoGorskie",
@@ -16,8 +16,9 @@
             33 or 36 => "miastoSnow",
             38 or 40 or 42 => "miastoHandlu",
             15 or 17 or 19 or 21 or 23 or 26 or 29 or 34 or 41 or 45 or 47 => "metropolia1",
-            46 or 49 => "metropolia2",
-            48 => "miastoPieniedzy",
+            46 or 49 or 51 => "metropolia2",
+            48 or 52 => "miastoPieniedzy",
+            50 or 54 => "miastoChmur",
             _ => throw new ArgumentOutOfRangeException()
         };
         public static readonly Dictionary<int, int[]> OdjazdyPociagu = new()
@@ -70,7 +71,12 @@
             { 45, [19, 51, 72] },
             { 47, [4, 26, 49, 74] },
             { 48, [8, 28, 58, 88] },
-            { 49, [10, 40, 70] }
+            { 50, [15, 50, 85] },
+            { 49, [10, 40, 70] },
+            { 51, [13, 26, 52, 78] },
+            { 52, [39, 91] },
+            { 53, [65] },
+            { 54, [20] }
         };
         public static readonly Dictionary<string, int[]> PociagiZeStacji = new()
         {
@@ -83,9 +89,10 @@
             { "miastoKawy", [29, 30, 31] },
             { "miastoSnow", [34, 35, 37] },
             { "miastoHandlu", [39, 41, 43, 44] },
-            { "miastoPieniedzy", [49] },
+            { "miastoPieniedzy", [49, 54] },
             { "metropolia1", [16, 18, 20, 22, 24, 25, 28, 33, 40, 45, 46] },
-            { "metropolia2", [47, 48] }
+            { "metropolia2", [47, 48, 50] },
+            { "miastoChmur", [51, 52, 53] }
         };
         public static IEnumerable<(string obrazek, int[] godziny)> AktualnyRozklad(string stacja) => PociagiDoWsiadania(stacja).Select(nr => ($"{EtykietaRozkladu(nr)}Label.png", OdjazdyPociagu[nr]));
         public static IEnumerable<int> PociagiDoWsiadania(string stacja) => PociagiZeStacji.TryGetValue(stacja, out var numery) ? numery.Where(nr => nr != 27) : [];
@@ -106,6 +113,7 @@
             "miastoHandlu" => EkranGry.MiastoHandlu,
             "miastoWiejskie" => EkranGry.MiastoWiejskie,
             "miastoPieniedzy" => EkranGry.MiastoPieniedzy,
+            "miastoChmur" => EkranGry.MiastoChmurIntro,
             _ => throw new ArgumentOutOfRangeException()
         };
         public static bool PrawyTor(string nazwa, string stacja) => (nazwa, stacja) switch
@@ -124,9 +132,11 @@
             ("pociag25", "metropolia1") => true,
             ("pociag28", "metropolia1") => true,
             ("pociag45", "metropolia1") => true,
+            ("pociag50", "metropolia2") =>true,
             ("pociag30", "miastoKawy") => true,
             ("pociag31", "miastoKawy") => true,
             ("pociag37", "miastoSnow") => true,
+            ("pociag54", "miastoPieniedzy") => true,
             _ => false
         };
         public static string StronaPrzyjazdu(string nazwa, string stacja) => PrawyTor(nazwa, stacja) ? "pociagNaPrawo" : "pociagNaLewo";
