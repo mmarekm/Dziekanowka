@@ -113,6 +113,7 @@ namespace Dziekanowka.Mechanizm
         WiesSurowkaKwiaty,
         PotrzebaKawy,
         HodowcaKawy,
+        PozwolenieKozy,
         OczekujacyPiorIFuter,
         InfoMisjaSny,
         TargowiskoBilety,
@@ -210,7 +211,8 @@ namespace Dziekanowka.Mechanizm
         UrzadIndykaAkceptuje,
         UrzadKaczkiAkceptuje,
         PoSchodachDoOwczarza,
-        OwczarzDaje
+        OwczarzDaje,
+        DostanPozwolenieKozy
     }
     public static class EkranGryPomocnicze
     {
@@ -222,7 +224,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.BeczkaPraca, EkranGry.MlynekPraca, EkranGry.WyciskarkaPraca, EkranGry.KawaPraca, EkranGry.WejscieDoGalerii, EkranGry.UzyskanieObrazu, EkranGry.ChlopiecZje, EkranGry.KotZje, EkranGry.FanZdrowyRadosc, EkranGry.BabciaDajeKwiaty,
                 EkranGry.MlekoLeciWDomMleka, EkranGry.KuchniaPracuje, EkranGry.WinoMorskieDlaPlebana, EkranGry.WniesionoBuleczke, EkranGry.LesneMyszyZjedza, EkranGry.BonusZaOwce, EkranGry.DzieciCiekaweCiesza, EkranGry.ZjedzaPlatki, EkranGry.CiastoDlaStajennego,
                 EkranGry.PociagCzarnyDoTunelu, EkranGry.PociagCzarnyZTunelu, EkranGry.KlaunNalewaKawe, EkranGry.DoczekalPiorIFuter, EkranGry.SzyjeZPiorIFutra, EkranGry.SprzedajeTowarZGliny, EkranGry.SprzedajeTowarZTrzciny, EkranGry.SprzedajePozwolenieZwierza, 
-                EkranGry.BiletWStodole, EkranGry.WjazdStacjaKopalnie, EkranGry.WyjazdStacjaKopalnie, EkranGry.WjazdKopalniaGliny, EkranGry.ChlopiecStodolaOtrzymal, EkranGry.KopalniaGlinyWygrana, EkranGry.KopalniaGlinyPrzegrana, 
+                EkranGry.BiletWStodole, EkranGry.WjazdStacjaKopalnie, EkranGry.WyjazdStacjaKopalnie, EkranGry.WjazdKopalniaGliny, EkranGry.ChlopiecStodolaOtrzymal, EkranGry.KopalniaGlinyWygrana, EkranGry.KopalniaGlinyPrzegrana, EkranGry.DostanPozwolenieKozy,
                 EkranGry.PlynieNaWyspeTrzcin, EkranGry.RybacyKarmieni, EkranGry.KopalniaTrzcinyWygrana, EkranGry.KopalniaTrzcinyRemis, EkranGry.KopalniaTrzcinyPrzegrana, EkranGry.ZielarzDostal, EkranGry.LingwistaDostal, EkranGry.BankierDziala, EkranGry.RatuszSentymentalnyDostal,
                 EkranGry.AutobusTargowisko, EkranGry.RzezbiarzWrecza, EkranGry.RozbudowaZwierzynca, EkranGry.UrzadKurAkceptuje, EkranGry.UrzadGesiAkceptuje, EkranGry.UrzadIndykaAkceptuje, EkranGry.UrzadKaczkiAkceptuje, EkranGry.PoSchodachDoOwczarza, EkranGry.OwczarzDaje
         ];
@@ -257,6 +259,7 @@ namespace Dziekanowka.Mechanizm
             EkranGry.DzieciCiekaweCiesza => EkranGry.DzieciCiekawe,
             EkranGry.BabciaDajeKwiaty => EkranGry.WiesSurowkaKwiaty,
             EkranGry.KlaunNalewaKawe => EkranGry.PotrzebaKawy,
+            EkranGry.DostanPozwolenieKozy => EkranGry.PozwolenieKozy,
             EkranGry.SzyjeZPiorIFutra => EkranGry.ManufakturaPiorIFuter,
             EkranGry.DoczekalPiorIFuter => EkranGry.OczekujacyPiorIFuter,
             EkranGry.SprzedajeTowarZGliny => EkranGry.TargowiskoGlina,

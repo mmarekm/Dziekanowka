@@ -1,5 +1,6 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
+@using System.Globalization
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
 @implements IDisposable
@@ -23,7 +24,7 @@
         <img class="obrazekJakTrzeba" src="img/przedmioty/zboza/jeczmien.png" draggable="false" />
         <div class="liczbaPokarmuDomZwierza">@(Gracz.Zboze("jeczmien").Ilosc)</div>
     </div>
-    <div class="abs progresNakarmieniaZwierza"><progress class="pasekPaliwa" value="@kura.Nakarmione" max="@kura.DajeProdukt" style="--procent: @((int)((double)kura.Nakarmione / kura.DajeProdukt * 100) / 10) "></progress></div>
+    <div class="abs progresNakarmieniaZwierza"><div class="pasekPlynny"><div class="pasekPlynnyWypelnienie @KlasaPaska" style="@StylWypelnienia"></div></div></div>
     @if (kura.PoziomBudynku < kura.MaxPoziomBudynku)
     {
         <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszKurnik" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
@@ -35,6 +36,10 @@
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private double Ulamek => kura.DajeProdukt <= 0 ? 0 : Math.Clamp((double)kura.Nakarmione / kura.DajeProdukt, 0, 1);
+    private string ProcentNakarmienia => (Ulamek * 100).ToString("0.##", CultureInfo.InvariantCulture);
+    private string KlasaPaska => Ulamek < 0.3 ? "pasekNiski" : Ulamek < 0.8 ? "pasekSredni" : "pasekWysoki";
+    private string StylWypelnienia => $"width: {ProcentNakarmienia}%";
     private ZwierzeGracza kura => Gracz.Zwierzeta.First(z => z.Nazwa == "kura");
     private int kury => kura.Ilosc < 7 ? kura.Ilosc : 9;
     private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= (kura.PoziomBudynku + 1) * 5 && Gracz.Przedmiot("walutaGlina").Ilosc >= kura.PoziomBudynku + 1 && Gracz.Przedmiot("walutaTrzcina").Ilosc >= kura.PoziomBudynku + 1 && Gracz.Przedmiot("siano").Ilosc >= (kura.PoziomBudynku + 1) * 3;

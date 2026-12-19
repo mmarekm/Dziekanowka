@@ -1170,6 +1170,13 @@
     height: 200px;
     z-index: 2;
 }
+.miastoKawyDoPozwolenieKozy {
+    width: 200px;
+    height: 200px;
+    top: 480px;
+    left: 700px;
+    z-index: 2;
+}
 .dajKaweSmutnym {
     width: 400px;
     height: 200px;
@@ -1973,6 +1980,15 @@
     width: 200px;
     height: 60px;
     color: purple;
+    font-size: 50px;
+}
+.kozaAkceptuje {
+    top: 100px;
+    left: 20px;
+    gap: 30px;
+    width: 200px;
+    height: 60px;
+    color: yellow;
     font-size: 50px;
 }
 .oazaDoRzezbiarza {

@@ -5,6 +5,7 @@
     <div class="abs miastoKawyNaStacje" @onclick="NaStacje"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs miastoKawyDoHodowcy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.HodowcaKawy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
     <div class="abs miastoKawyDoPotrzebaKawy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.PotrzebaKawy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoKawyDoPozwolenieKozy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.PozwolenieKozy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
