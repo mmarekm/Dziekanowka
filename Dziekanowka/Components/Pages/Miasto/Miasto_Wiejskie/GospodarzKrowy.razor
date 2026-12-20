@@ -1,0 +1,58 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoWiejskie/gospodarzKrowy.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoWiejskie)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter kozaAkceptuje @(moznaAkceptacja ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="UrzadAkceptuje">@((krowa.PoziomBudynku + 1) * 15)<img class="obrazekJakTrzeba" src="img/dom/kuchnia/krowaMleko.png" /></div>
+    <div class="abs @KlasaPowitania">100<img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" />10<img class="obrazekSieMiesci" src="img/przedmioty/walutaGlina.png" />10<img class="obrazekSieMiesci" src="img/przedmioty/walutaTrzcina.png" />1<img class="obrazekSieMiesci" src="img/przedmioty/siano.png" /></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool Powitaj { get; set; } = false;
+    private bool Znikanie { get; set; } = false;
+    private string KlasaPowitania => Powitaj ? (Znikanie ? "powitanieDzienne zanikaj" : "powitanieDzienne") : "ukryty";
+    private ZwierzeGracza krowa => Gracz.Zwierzeta.First(z => z.Nazwa == "krowa");
+    private bool moznaAkceptacja => Gracz.ProduktZ("krowaMleko").Ilosc >= (krowa.PoziomBudynku + 1) * 15;
+    protected override async Task OnInitializedAsync()
+    {
+        if (Gracz.Statystyki.OtwarteOkno == "certyfikatKrowy")
+        {
+            Gracz.Statystyki.OtwarteOkno = "";
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            Powitaj = true;
+            Znikanie = false;
+            StateHasChanged();
+            await Task.Delay(100);
+            Znikanie = true;
+            StateHasChanged();
+            await Task.Delay(4000);
+            Powitaj = false;
+            Znikanie = false;
+            StateHasChanged();
+        }
+    }
+    private async Task UrzadAkceptuje()
+    {
+        if (Gracz.ProduktZ("krowaMleko").Ilosc >= (krowa.PoziomBudynku + 1) * 15)
+        {
+            Gracz.ProduktZ("krowaMleko").Ilosc -= (krowa.PoziomBudynku + 1) * 15;
+            if (krowa.PoziomBudynku < krowa.MaxPoziomBudynku)
+                krowa.MoznaUpgBudynek = true;
+            else
+            {
+                Gracz.Przedmiot("drewno").Ilosc += 100;
+                Gracz.Przedmiot("walutaGlina").Ilosc += 10;
+                Gracz.Przedmiot("walutaTrzcina").Ilosc += 10;
+                Gracz.DajSiano();
+                Gracz.Statystyki.OtwarteOkno = "certyfikatKrowy";
+            }
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            await NaZmianeEkranu.InvokeAsync(EkranGry.CertyfikatKrowy);
+            await Task.Delay(8000);
+            await NaZmianeEkranu.InvokeAsync(EkranGry.GospodarzKrowy);
+        }
+    }
+}

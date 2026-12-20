@@ -7,7 +7,7 @@
 <div class="widok powitanie rel">
     <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
     <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
-    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/koza.png" />@koza.Ilosc/@koza.MaxLiczbaZwierzat</div>  
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/koza.png" />@koza.Ilosc/@koza.MaxLiczbaZwierzat</div>
     <div class="abs progresNakarmieniaZwierza"><div class="pasekPlynny"><div class="pasekPlynnyWypelnienie @KlasaPaska" style="@StylWypelnienia"></div></div></div>
     <div class="abs dCenter produktZwierzecyBudynek">
         <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/kozieMlekoBanka.png" /></div>

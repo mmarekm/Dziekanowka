@@ -111,6 +111,7 @@ namespace Dziekanowka.Mechanizm
         AltruistaJaskiniowy,
         DzieciCiekawe,
         WiesSurowkaKwiaty,
+        GospodarzKrowy,
         PotrzebaKawy,
         HodowcaKawy,
         PozwolenieKozy,
@@ -212,13 +213,14 @@ namespace Dziekanowka.Mechanizm
         UrzadKaczkiAkceptuje,
         PoSchodachDoOwczarza,
         OwczarzDaje,
-        DostanPozwolenieKozy
+        DostanPozwolenieKozy,
+        CertyfikatKrowy
     }
     public static class EkranGryPomocnicze
     {
         public static readonly HashSet<EkranGry> EkranyBezParametrow =
         [
-            EkranGry.AnimacjaTraktora, EkranGry.AnimacjaTraktoraPowrot, EkranGry.CzyszczeniePola, EkranGry.CzyszczenieDrzewa, EkranGry.GrzybyZnalezione, EkranGry.RybaZlowiona, EkranGry.AltruistaJaskiniowyDaje,
+            EkranGry.AnimacjaTraktora, EkranGry.AnimacjaTraktoraPowrot, EkranGry.CzyszczeniePola, EkranGry.CzyszczenieDrzewa, EkranGry.GrzybyZnalezione, EkranGry.RybaZlowiona, EkranGry.AltruistaJaskiniowyDaje, EkranGry.CertyfikatKrowy,
                 EkranGry.PsySasiadaSzczekaja, EkranGry.KoszenieTrawy, EkranGry.SamochodDoMiasta, EkranGry.SamochodDoDomu, EkranGry.PtaszkiZjedza, EkranGry.AutobusJedzie, EkranGry.AutobusJedzie21, EkranGry.AutobusJedzie22, EkranGry.AutobusJedzie3, EkranGry.PociagJedzie,
                 EkranGry.GarnekGotowanie, EkranGry.PatelniaSmazenie, EkranGry.PieczenieChleba, EkranGry.PieczenieCiasta, EkranGry.PieczenieWedliny, EkranGry.MaselnicaPraca, EkranGry.SerowarniaPraca, EkranGry.ZarnaPraca, EkranGry.PlatkarkaPraca,
                 EkranGry.BeczkaPraca, EkranGry.MlynekPraca, EkranGry.WyciskarkaPraca, EkranGry.KawaPraca, EkranGry.WejscieDoGalerii, EkranGry.UzyskanieObrazu, EkranGry.ChlopiecZje, EkranGry.KotZje, EkranGry.FanZdrowyRadosc, EkranGry.BabciaDajeKwiaty,
@@ -279,6 +281,7 @@ namespace Dziekanowka.Mechanizm
             EkranGry.UrzadKaczkiAkceptuje => EkranGry.RatuszUrzadKaczki,
             EkranGry.PoSchodachDoOwczarza => EkranGry.MiastoChmur,
             EkranGry.OwczarzDaje => EkranGry.Owczarz,
+            EkranGry.CertyfikatKrowy => EkranGry.GospodarzKrowy,
             EkranGry.PlynieNaWyspeTrzcin or EkranGry.RybacyKarmieni or EkranGry.KopalniaTrzcinyWygrana or EkranGry.KopalniaTrzcinyRemis or EkranGry.KopalniaTrzcinyPrzegrana or EkranGry.KopalniaTrzciny => EkranGry.LasRodzinaRybakow,
             EkranGry.WjazdStacjaKopalnie or EkranGry.KopalniaGliny or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana or EkranGry.KopalniaGlinyPrzegrana => EkranGry.StacjaKopalnie,
             _ => ekran

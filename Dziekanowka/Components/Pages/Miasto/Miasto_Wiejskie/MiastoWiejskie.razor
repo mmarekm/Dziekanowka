@@ -2,9 +2,10 @@
 @using Dziekanowka.Gracza
 <div class="widok powitanie rel">
     <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/miastoWiejskieWidok.mp4" type="video/mp4" /></video>
-    <div class="abs miastoWiejskieCel miastoWiejskieNaStacje"><button class="wyroznionyGuzik" @onclick="NaStacje"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaWiejska.png" /></button></div>
-    <div class="abs miastoWiejskieCel miastoWiejskieDoDzieciCiekawe"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DzieciCiekawe)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaWiejska.png" /></button></div>
-    <div class="abs miastoWiejskieCel miastoWiejskieDoSurowkaKwiaty"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.WiesSurowkaKwiaty)"><img class="obrazekJakTrzeba" src="img/miasto/strzalkaWiejska.png" /></button></div>
+    <div class="abs miastoWiejskieNaStacje" @onclick="NaStacje"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoWiejskieDoDzieciCiekawe" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.DzieciCiekawe)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoWiejskieDoSurowkaKwiaty" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.WiesSurowkaKwiaty)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs miastoWiejskieDoGospodarzKrowy" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.GospodarzKrowy)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
 </div>
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;

@@ -736,9 +736,12 @@
     transform: rotate(-100deg);
 }
 .miastoWiejskieNaStacje {
-    top: 630px;
-    right: 150px;
-    transform: rotate(65deg);
+    bottom: 100px;
+    right: 30px;
+    width: 250px;
+    height: 150px;
+    transform: rotate(-45deg);
+    z-index: 2;
 }
 .miastoKawyNaStacje {
     top: 200px;
@@ -1084,20 +1087,29 @@
     font-size: 80px;
     color: floralwhite;
 }
-.miastoWiejskieCel {
-    width: 100px;
-    height: 55px;
+.miastoWiejskieDoDzieciCiekawe {
+    bottom: 220px;
+    left: 300px;
+    transform: rotate(-60deg);
+    width: 200px;
+    height: 300px;
     z-index: 2;
 }
-.miastoWiejskieDoDzieciCiekawe {
-    bottom: 115px;
-    left: 560px;
-    transform: rotate(-130deg);
-}
 .miastoWiejskieDoSurowkaKwiaty {
-    bottom: 130px;
-    right: 400px;
-    transform: rotate(-110deg);
+    bottom: 200px;
+    right: 450px;
+    width: 300px;
+    height: 300px;
+    transform: rotate(40deg);
+    z-index: 2;
+}
+.miastoWiejskieDoGospodarzKrowy {
+    top: 145px;
+    left: 420px;
+    width: 170px;
+    height: 120px;
+    z-index: 2;
+    transform: rotate(20deg);
 }
 .dacObrazkiDzieciomCiekawym {
     left: 855px;

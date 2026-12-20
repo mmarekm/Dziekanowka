@@ -47,7 +47,7 @@
                 "swinia" => 3,
                 "owca" => 3,
                 "alpaka" => 2,
-                "koza" => 3,
+                "koza" => 2,
                 "krowa" => 2,
                 _ => 0
             };

@@ -56,6 +56,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.RatuszUrzadKaczki or EkranGry.UrzadKaczkiAkceptuje => "mp3/Tla/kacznik.mp3",
                 EkranGry.OwczarzDaje or EkranGry.Owczarz => "mp3/Tla/owczarnia.mp3",
                 EkranGry.PozwolenieKozy or EkranGry.DostanPozwolenieKozy => "mp3/Tla/koziarnia.mp3",
+                EkranGry.GospodarzKrowy or EkranGry.CertyfikatKrowy => "mp3/Tla/obora.mp3",
                 EkranGry.AltruistaJaskiniowy => "mp3/Tla/stacjajaskinia.mp3",
                 EkranGry.WyjazdStacjaKopalnie or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana => "mp3/Tla/stacjakopalnie.mp3",
                 EkranGry.KopalniaGlinyPrzegrana => "mp3/Tla/kopalniagliny.mp3",
