@@ -726,9 +726,12 @@
     filter: drop-shadow(0px 10px 4px rgba(0, 0, 0, 0.4));
 }
 .miastoMorskieNaStacje {
-    top: 233px;
-    left: 1050px;
-    transform: rotate(-135deg);
+    top: 100px;
+    left: 800px;
+    width: 400px;
+    height: 130px;
+    transform: rotate(-20deg);
+    z-index: 2;
 }
 .miastoGorskieNaStacje {
     top: 570px;
@@ -955,15 +958,13 @@
     font-weight: bold;
     gap: 30px;
 }
-.miastoMorskieCel {
-    width: 90px;
-    height: 45px;
-    z-index: 2;
-}
 .morskieDoKuchni {
-    top: 500px;
-    right: 375px;
-    transform: rotate(-60deg);
+    top: 150px;
+    right: 380px;
+    width: 300px;
+    height: 375px;
+    transform: rotate(60deg);
+    z-index: 2;
 }
 .misjaKuchniaMorska {
     bottom: 60px;
@@ -972,9 +973,27 @@
     height: 200px;
 }
 .morskieDoPlebana {
-    left: 220px;
-    bottom: 70px;
-    transform: rotate(-135deg);
+    left: 40px;
+    bottom: 150px;
+    width: 200px;
+    height: 200px;
+    transform: rotate(60deg);
+    z-index: 2;
+}
+.morskieNaMolo {
+    width: 200px;
+    height: 100px;
+    right: 70px;
+    top: 360px;
+    transform: rotate(-35deg);
+    z-index: 2;
+}
+.moloNaWyspeAlpaki {
+    top: 380px;
+    left: 350px;
+    width: 400px;
+    height: 130px;
+    z-index: 2;
 }
 .okienkoMiastoMorskie {
     top: 50px;

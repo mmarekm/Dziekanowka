@@ -1,0 +1,55 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/wyspaAlpaki.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Molo)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter urzadZwierzaAkceptuje @(moznaAkceptacja ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="UrzadAkceptuje">@((alpaka.PoziomBudynku + 1) * 500)<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" /></div>
+    <div class="abs @KlasaPowitania">500<img class="obrazekSieMiesci" src="img/przedmioty/drewno.png" /></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private bool Powitaj { get; set; } = false;
+    private bool Znikanie { get; set; } = false;
+    private string KlasaPowitania => Powitaj ? (Znikanie ? "powitanieDzienne zanikaj" : "powitanieDzienne") : "ukryty";
+    private ZwierzeGracza alpaka => Gracz.Zwierzeta.First(z => z.Nazwa == "alpaka");
+    private bool moznaAkceptacja => Gracz.Monety >= (alpaka.PoziomBudynku + 1) * 500;
+    protected override async Task OnInitializedAsync()
+    {
+        if (Gracz.Statystyki.OtwarteOkno == "wyspaAlpaki")
+        {
+            Gracz.Statystyki.OtwarteOkno = "";
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            Powitaj = true;
+            Znikanie = false;
+            StateHasChanged();
+            await Task.Delay(100);
+            Znikanie = true;
+            StateHasChanged();
+            await Task.Delay(4000);
+            Powitaj = false;
+            Znikanie = false;
+            StateHasChanged();
+        }
+    }
+    private async Task UrzadAkceptuje()
+    {
+        if (Gracz.Monety >= (alpaka.PoziomBudynku + 1) * 500)
+        {
+            Gracz.Monety -= (alpaka.PoziomBudynku + 1) * 500;
+            if (alpaka.PoziomBudynku < alpaka.MaxPoziomBudynku)
+                alpaka.MoznaUpgBudynek = true;
+            else
+            {
+                Gracz.Przedmiot("drewno").Ilosc += 500;
+                Gracz.Statystyki.OtwarteOkno = "wyspaAlpaki";
+            }
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            await NaZmianeEkranu.InvokeAsync(EkranGry.TaniecAlpaki);
+            await Task.Delay(10000);
+            await NaZmianeEkranu.InvokeAsync(EkranGry.WyspaAlpaki);
+        }
+    }
+}

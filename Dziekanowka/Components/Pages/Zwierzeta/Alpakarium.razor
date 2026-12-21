@@ -1,112 +1,115 @@
 ﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
+@using System.Globalization
 @inject LadowanieGracza ladowanieGracza
 @inject Dzwieki dzwieki
 @implements IDisposable
-<div class="alpakariumWidok widok rel">
-    <div class="abs alpakariumDoZwierzyncaGuzik"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img src="img/zwierzyniec/alpakariumDoZwierzyniec.png" /></button></div>
-    <div class="abs caleAlpakarium">
-        @for (int i = 0; i < Gracz.Zwierze("alpaka").Ilosc; i++)
-        {
-            int index = i;
-            <img class="abs alpakaWAlpakarium obrazekSieMiesci" src="img/zwierzyniec/alpaka.png" style="@StylAlpakiWAlpakarium(index)" />
-        }
+<div class="widok powitanie rel">
+    <video @key="sciezkaWideo" class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="@(sciezkaWideo)" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zwierzyniec)" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs dCenter liczbaZwierzaZwierzyniec"><img class="obrazekJakTrzeba" src="img/Zwierzyniec/alpaka.png" />@alpaka.Ilosc/@alpaka.MaxLiczbaZwierzat</div>
+    <div class="abs progresNakarmieniaZwierza"><div class="pasekPlynny"><div class="pasekPlynnyWypelnienie @KlasaPaska" style="@StylWypelnienia"></div></div></div>
+    <div class="abs dCenter produktZwierzecyBudynek">
+        <div class="produktZwierzaObrazek @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/owczaWelna.png" /></div>
+        <div class="lProduktowBudynek">@(Gracz.ProduktZ("alpakaWelna").Ilosc)</div>
     </div>
-    <div class="abs liczbaPtakDomek liczbaAlpakAlpakarium">@(Gracz.Zwierze("alpaka").Ilosc)</div>
-    <div class="abs progresNakarmieniaAlpaki"><progress class="pasekPaliwa" value="@Gracz.Zwierze("alpaka").Nakarmione" max="@Gracz.Zwierze("alpaka").DajeProdukt" style="--procent: @((int)((double)Gracz.Zwierze("alpaka").Nakarmione / Gracz.Zwierze("alpaka").DajeProdukt * 100) / 10) "></progress></div>
-    <div class="abs lJajBud liczbaWelnyAlpakarnia">@(Gracz.ProduktZ("alpakaWelna").Ilosc)</div>
-    <div class="abs nadWelnaAlpakarium @(animujJajo ? "jajoKuryAnimacja" : "")"><img class="obrazekSieMiesci" src="img/zwierzyniec/alpakWelnaAlpakarium.png" /></div>
-    <div class="abs ramkaPokarmAlpakarium liczbaKoniczynaAlpakarium">@(Gracz.Warzywo("koniczyna").Ilosc)</div>
-    <div class="abs guzikPokarmAlpakarium guzikKoniczynaAlpakarium @(Gracz.JestZwierze("alpaka") && Gracz.JestWarzywo("koniczyna") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmAlpake("koniczyna")'></div>
-    <div class="abs ramkaPokarmAlpakarium liczbaZytoAlpakarium">@(Gracz.Zboze("zyto").Ilosc)</div>
-    <div class="abs guzikPokarmAlpakarium guzikZytoAlpakarium @(Gracz.JestZwierze("alpaka") && Gracz.JestZboze("zyto") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmAlpake("zyto")'></div>
-    <div class="abs ramkaPokarmAlpakarium liczbaGruszkaAlpakarium">@(Gracz.Owoc("gruszka").Ilosc)</div>
-    <div class="abs guzikPokarmAlpakarium guzikGruszkaAlpakarium @(Gracz.JestZwierze("alpaka") && Gracz.JestOwoc("gruszka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='async () => await KarmAlpake("gruszka")'></div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm1DomZwierza @(Gracz.JestZwierze("alpaka") && Gracz.JestZboze("zyto") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("zyto")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/zboza/zyto.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Zboze("zyto").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm2DomZwierza @(Gracz.JestZwierze("alpaka") && Gracz.JestWarzywo("koniczyna") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("koniczyna")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/warzywa/koniczyna.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Warzywo("koniczyna").Ilosc)</div>
+    </div>
+    <div class="abs dCenter guzikPokarmDomZwierza guzikPokarm3DomZwierza @(Gracz.JestZwierze("alpaka") && Gracz.JestOwoc("gruszka") ? "klikalneDivZielone" : "nieMoznaKliknac")" @onmousedown='async () => await StartKarmienia("gruszka")' @onmouseup="() => trzymam = false" @onmouseleave="() => trzymam = false">
+        <img class="obrazekJakTrzeba" src="img/przedmioty/owoce/gruszka.png" draggable="false" />
+        <div class="liczbaPokarmuDomZwierza">@(Gracz.Owoc("gruszka").Ilosc)</div>
+    </div>
+    @if (alpaka.PoziomBudynku < alpaka.MaxPoziomBudynku)
+    {
+        <div class="abs ulepszBudynekZwierza"><button @onclick="UlepszAlpakarnie" class="wyroznionyGuzik"><img class="obrazekJakTrzeba" src="img/zwierzyniec/upgrade.png" /></button></div>
+        <div class="abs dCenter cenaUpgBudynekZwierza">@((alpaka.PoziomBudynku + 4) * 20)<img class="obrazekJakTrzeba" src="img/przedmioty/drewno.png" />@(alpaka.PoziomBudynku + 5)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaGlina.png" />@(alpaka.PoziomBudynku + 8)<img class="obrazekJakTrzeba" src="img/przedmioty/walutaTrzcina.png" />@((alpaka.PoziomBudynku + 9) * 10)<img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" /></div>
+        <div class="abs kwitUrzeduBudynekZwierza"><img class="obrazekJakTrzeba" src="img/zwierzyniec/alpakarnia/certyfikatAlpaka@(alpaka.MoznaUpgBudynek ? "" : "Nie").png" /></div>
+    }
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private double Ulamek => alpaka.DajeProdukt <= 0 ? 0 : Math.Clamp((double)alpaka.Nakarmione / alpaka.DajeProdukt, 0, 1);
+    private string ProcentNakarmienia => (Ulamek * 100).ToString("0.##", CultureInfo.InvariantCulture);
+    private string KlasaPaska => Ulamek < 0.3 ? "pasekNiski" : Ulamek < 0.8 ? "pasekSredni" : "pasekWysoki";
+    private string StylWypelnienia => $"width: {ProcentNakarmienia}%";
+    private ZwierzeGracza alpaka => Gracz.Zwierzeta.First(z => z.Nazwa == "alpaka");
+    private int alpaki => alpaka.Ilosc < 7 ? alpaka.Ilosc : 9;
+    private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= (alpaka.PoziomBudynku + 4) * 20 && Gracz.Przedmiot("walutaGlina").Ilosc >= alpaka.PoziomBudynku + 5 && Gracz.Przedmiot("walutaTrzcina").Ilosc >= alpaka.PoziomBudynku + 8 && Gracz.Przedmiot("siano").Ilosc >= (alpaka.PoziomBudynku + 9) * 10;
+    private string sciezkaWideo => $"img/zwierzyniec/alpakarnia/alpakarnia{alpaki}_{alpaka.PoziomBudynku}.mp4";
     private bool animujJajo = false;
-    private List<PozycjaAlpaki> pozycjeAlpaki = new();
     private System.Threading.Timer? timerDzwiekAlpaki;
-    private List<System.Threading.Timer?> timeryAlpaki = new();
-    private Random random = new Random();
-    private class PozycjaAlpaki
-    {
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double CzasPrzejscia { get; set; } = 2;
-        public bool PatrzyWLewo { get; set; }
-    }
+    private bool trzymam = false;
+    private int seria = 0;
     protected override void OnInitialized()
     {
         if (Gracz.JestZwierze("alpaka"))
-        {
-            InicjalizujAlpaki();
             MruczenieAlpaki();
-        }
-    }
-    private void InicjalizujAlpaki()
-    {
-        pozycjeAlpaki.Clear();
-        foreach (var timer in timeryAlpaki)
-            timer?.Dispose();
-        timeryAlpaki.Clear();
-        for (int i = 0; i < Gracz.Zwierze("alpaka").Ilosc; i++)
-        {
-            pozycjeAlpaki.Add(new PozycjaAlpaki { X = random.Next(0, 900), Y = random.Next(0, 100), PatrzyWLewo = random.Next(0, 2) == 0, CzasPrzejscia = random.Next(3, 6) });
-            int index = i;
-            var timer = new System.Threading.Timer(async _ => { await ZmienPozycjeAlpaki(index); SpacerowanieAlpaki(index); }, null, TimeSpan.FromSeconds(random.Next(6, 11)), Timeout.InfiniteTimeSpan);
-            timeryAlpaki.Add(timer);
-        }
     }
     private void MruczenieAlpaki() => timerDzwiekAlpaki = new System.Threading.Timer(async _ => { await dzwieki.GraDzwiek("mp3/Dzwieki/mruczenieAlpaki.mp3"); }, null, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(8));
-    private void SpacerowanieAlpaki(int index)
+    private async Task StartKarmienia(string karma)
     {
-        if (index >= timeryAlpaki.Count) return;
-        timeryAlpaki[index]?.Dispose();
-        timeryAlpaki[index] = new System.Threading.Timer(async _ => { await ZmienPozycjeAlpaki(index); SpacerowanieAlpaki(index); }, null, TimeSpan.FromSeconds(random.Next(6, 11)), Timeout.InfiniteTimeSpan);
+        trzymam = true;
+        int mojaSeria = ++seria;
+        if (!await KarmAlpake(karma))
+        {
+            trzymam = false;
+            return;
+        }
+        await Task.Delay(1000);
+        while (trzymam && mojaSeria == seria)
+        {
+            if (!await KarmAlpake(karma)) break;
+            await Task.Delay(100);
+        }
+        trzymam = false;
     }
-    private async Task ZmienPozycjeAlpaki(int index)
-    {
-        if (index >= pozycjeAlpaki.Count) return;
-        var kura = pozycjeAlpaki[index];
-        var nowaX = random.Next(0, 900);
-        kura.PatrzyWLewo = nowaX < kura.X;
-        kura.X = nowaX;
-        kura.Y = random.Next(0, 100);
-        kura.CzasPrzejscia = random.Next(3, 6);
-        await InvokeAsync(StateHasChanged);
-    }
-    private async Task KarmAlpake(string karma)
+    private async Task<bool> KarmAlpake(string karma)
     {
         bool jestPokarm = karma == "zyto" ? Gracz.JestZboze("zyto") : karma == "koniczyna" ? Gracz.JestWarzywo("koniczyna") : Gracz.JestOwoc(karma);
-        if (!Gracz.JestZwierze("alpaka") || !jestPokarm) return;
+        if (!Gracz.JestZwierze("alpaka") || !jestPokarm) return false;
         _ = karma == "zyto" ? Gracz.Zboze(karma).Ilosc-- : karma == "koniczyna" ? Gracz.Warzywo(karma).Ilosc-- : Gracz.Owoc(karma).Ilosc--;
         Gracz.Zwierze("alpaka").Nakarmione++;
-        if (Gracz.Zwierze("alpaka").Nakarmione >= Gracz.Zwierze("alpaka").DajeProdukt)
+        if (alpaka.Nakarmione >= alpaka.DajeProdukt)
         {
-            Gracz.Zwierze("alpaka").Nakarmione = 0;
-            Gracz.ProduktZ("alpakaWelna").Ilosc += Gracz.Zwierze("alpaka").Ilosc;
+            alpaka.Nakarmione = 0;
+            Gracz.ProduktZ("alpakaWelna").Ilosc += alpaka.Ilosc;
             animujJajo = true;
             await InvokeAsync(StateHasChanged);
             await Task.Delay(1000);
             animujJajo = false;
             await InvokeAsync(StateHasChanged);
+            await ladowanieGracza.ZapiszAktualnegoGracza();
+            return false;
         }
+        await InvokeAsync(StateHasChanged);
         await ladowanieGracza.ZapiszAktualnegoGracza();
+        return true;
     }
-    private string StylAlpakiWAlpakarium(int index)
+    private async Task UlepszAlpakarnie()
     {
-        if (index >= pozycjeAlpaki.Count) return "";
-        var alpaka = pozycjeAlpaki[index];
-        return $"left: {alpaka.X}px; top: {alpaka.Y}px; transform: scaleX({(alpaka.PatrzyWLewo ? -1 : 1)}); transition: left {alpaka.CzasPrzejscia}s ease-in-out, top {alpaka.CzasPrzejscia}s ease-in-out;";
+        if (!alpaka.MoznaUpgBudynek || !stacNaUpg) return;
+        Gracz.Przedmiot("drewno").Ilosc -= (alpaka.PoziomBudynku + 4) * 20;
+        Gracz.Przedmiot("walutaGlina").Ilosc -= alpaka.PoziomBudynku + 5;
+        Gracz.Przedmiot("walutaTrzcina").Ilosc -= alpaka.PoziomBudynku + 8;
+        Gracz.Przedmiot("siano").Ilosc -= (alpaka.PoziomBudynku + 9) * 10;
+        alpaka.PoziomBudynku++;
+        alpaka.MoznaUpgBudynek = false;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.RozbudowaZwierzynca);
+        await Task.Delay(7000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.Alpakarium);
     }
     public void Dispose()
     {
-        foreach (var timer in timeryAlpaki)
-            timer?.Dispose();
         timerDzwiekAlpaki?.Dispose();
+        trzymam = false;
     }
 }

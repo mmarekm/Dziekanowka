@@ -105,6 +105,8 @@ namespace Dziekanowka.Mechanizm
         DomMleka,
         ManufakturaPiorIFuter,
         KuchniaMorska,
+        Molo,
+        WyspaAlpaki,
         GorskiePlatki,
         OwceGorskie,
         StacjaJaskinia,
@@ -214,15 +216,17 @@ namespace Dziekanowka.Mechanizm
         PoSchodachDoOwczarza,
         OwczarzDaje,
         DostanPozwolenieKozy,
-        CertyfikatKrowy
+        CertyfikatKrowy,
+        DoWyspyAlpaki,
+        TaniecAlpaki
     }
     public static class EkranGryPomocnicze
     {
         public static readonly HashSet<EkranGry> EkranyBezParametrow =
         [
-            EkranGry.AnimacjaTraktora, EkranGry.AnimacjaTraktoraPowrot, EkranGry.CzyszczeniePola, EkranGry.CzyszczenieDrzewa, EkranGry.GrzybyZnalezione, EkranGry.RybaZlowiona, EkranGry.AltruistaJaskiniowyDaje, EkranGry.CertyfikatKrowy,
+            EkranGry.AnimacjaTraktora, EkranGry.AnimacjaTraktoraPowrot, EkranGry.CzyszczeniePola, EkranGry.CzyszczenieDrzewa, EkranGry.GrzybyZnalezione, EkranGry.RybaZlowiona, EkranGry.AltruistaJaskiniowyDaje, EkranGry.CertyfikatKrowy, EkranGry.DoWyspyAlpaki,
                 EkranGry.PsySasiadaSzczekaja, EkranGry.KoszenieTrawy, EkranGry.SamochodDoMiasta, EkranGry.SamochodDoDomu, EkranGry.PtaszkiZjedza, EkranGry.AutobusJedzie, EkranGry.AutobusJedzie21, EkranGry.AutobusJedzie22, EkranGry.AutobusJedzie3, EkranGry.PociagJedzie,
-                EkranGry.GarnekGotowanie, EkranGry.PatelniaSmazenie, EkranGry.PieczenieChleba, EkranGry.PieczenieCiasta, EkranGry.PieczenieWedliny, EkranGry.MaselnicaPraca, EkranGry.SerowarniaPraca, EkranGry.ZarnaPraca, EkranGry.PlatkarkaPraca,
+                EkranGry.GarnekGotowanie, EkranGry.PatelniaSmazenie, EkranGry.PieczenieChleba, EkranGry.PieczenieCiasta, EkranGry.PieczenieWedliny, EkranGry.MaselnicaPraca, EkranGry.SerowarniaPraca, EkranGry.ZarnaPraca, EkranGry.PlatkarkaPraca, EkranGry.TaniecAlpaki,
                 EkranGry.BeczkaPraca, EkranGry.MlynekPraca, EkranGry.WyciskarkaPraca, EkranGry.KawaPraca, EkranGry.WejscieDoGalerii, EkranGry.UzyskanieObrazu, EkranGry.ChlopiecZje, EkranGry.KotZje, EkranGry.FanZdrowyRadosc, EkranGry.BabciaDajeKwiaty,
                 EkranGry.MlekoLeciWDomMleka, EkranGry.KuchniaPracuje, EkranGry.WinoMorskieDlaPlebana, EkranGry.WniesionoBuleczke, EkranGry.LesneMyszyZjedza, EkranGry.BonusZaOwce, EkranGry.DzieciCiekaweCiesza, EkranGry.ZjedzaPlatki, EkranGry.CiastoDlaStajennego,
                 EkranGry.PociagCzarnyDoTunelu, EkranGry.PociagCzarnyZTunelu, EkranGry.KlaunNalewaKawe, EkranGry.DoczekalPiorIFuter, EkranGry.SzyjeZPiorIFutra, EkranGry.SprzedajeTowarZGliny, EkranGry.SprzedajeTowarZTrzciny, EkranGry.SprzedajePozwolenieZwierza, 
@@ -282,6 +286,8 @@ namespace Dziekanowka.Mechanizm
             EkranGry.PoSchodachDoOwczarza => EkranGry.MiastoChmur,
             EkranGry.OwczarzDaje => EkranGry.Owczarz,
             EkranGry.CertyfikatKrowy => EkranGry.GospodarzKrowy,
+            EkranGry.DoWyspyAlpaki => EkranGry.Molo,
+            EkranGry.TaniecAlpaki => EkranGry.WyspaAlpaki,
             EkranGry.PlynieNaWyspeTrzcin or EkranGry.RybacyKarmieni or EkranGry.KopalniaTrzcinyWygrana or EkranGry.KopalniaTrzcinyRemis or EkranGry.KopalniaTrzcinyPrzegrana or EkranGry.KopalniaTrzciny => EkranGry.LasRodzinaRybakow,
             EkranGry.WjazdStacjaKopalnie or EkranGry.KopalniaGliny or EkranGry.WjazdKopalniaGliny or EkranGry.KopalniaGlinyWygrana or EkranGry.KopalniaGlinyPrzegrana => EkranGry.StacjaKopalnie,
             _ => ekran

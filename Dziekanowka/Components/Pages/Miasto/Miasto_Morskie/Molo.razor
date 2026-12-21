@@ -1,0 +1,19 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/molo.mp4" type="video/mp4" /></video>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.MiastoMorskie)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+    <div class="abs moloNaWyspeAlpaki" @onclick="NaWyspe"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private async Task NaWyspe()
+    {
+        await NaZmianeEkranu.InvokeAsync(EkranGry.DoWyspyAlpaki);
+        await Task.Delay(10000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.WyspaAlpaki);
+    }
+}
