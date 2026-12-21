@@ -277,8 +277,32 @@
 .zbozePole6 {
     left: 1650px;
 }
+.doSianoPlus {
+    width: 250px;
+    height: 100px;
+    bottom: 160px;
+    z-index: 2;
+}
+.doSianoPlus1 {
+    right: 2px;
+    }
+.doSianoPlus2 {
+    left: 2px;
+}
+.ulepszSianoPole {
+    left: 800px;
+    top: 30px;
+    width: 700px;
+    height: 100px;
+    z-index: 2;
+    font-size: 70px;
+    color: darkgoldenrod;
+    gap: 20px;
+}
 @keyframes ukryj {
-    to { opacity: 0; }
+    to {
+        opacity: 0;
+    }
 }
 @keyframes gornaPolowa {
     0% { opacity: 1; transform: rotate(0deg) translateX(0); }

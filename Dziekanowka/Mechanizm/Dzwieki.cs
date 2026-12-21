@@ -26,6 +26,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.Stajenny => "mp3/Tla/stajnia.mp3",
                 EkranGry.DomWiatrolap or EkranGry.DomSalon or EkranGry.DomKuchnia or EkranGry.KawaPraca or EkranGry.DomSciagawka or EkranGry.DomSkrytka => "mp3/Tla/dom.mp3",
                 EkranGry.PoleIntro or EkranGry.Pole1 or EkranGry.Pole2 or EkranGry.Sad1 or EkranGry.Sad2 => "mp3/Tla/poleIntro.mp3",
+                EkranGry.SianoPlus => "mp3/Tla/zboze.mp3",
                 EkranGry.AnimacjaTraktora or EkranGry.AnimacjaTraktoraPowrot or EkranGry.SamochodDoMiasta or EkranGry.SamochodDoDomu or EkranGry.AutobusJedzie or EkranGry.AutobusJedzie21 or EkranGry.AutobusJedzie22 or EkranGry.AutobusJedzie3 => "mp3/Tla/traktorJazda.mp3",
                 EkranGry.Garaz or EkranGry.GarazGospodarczy => "mp3/Tla/garazgospodarczy.mp3",
                 EkranGry.LasIntro => "mp3/Tla/las.mp3",
@@ -66,7 +67,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.RzezbiarzDrewno or EkranGry.DomSkrytkaFigurki => "mp3/Tla/drewnianaoaza.mp3",
                 EkranGry.ChlopiecZje or EkranGry.KotZje or EkranGry.FanZdrowyRadosc or EkranGry.MlekoLeciWDomMleka or EkranGry.KuchniaPracuje or EkranGry.WniesionoBuleczke or EkranGry.LesneMyszyZjedza or EkranGry.ZjedzaPlatki or EkranGry.CiastoDlaStajennego
                 or EkranGry.KlaunNalewaKawe or EkranGry.DoczekalPiorIFuter or EkranGry.ChlopiecStodolaOtrzymal or EkranGry.ZielarzDostal or EkranGry.LingwistaDostal or EkranGry.AltruistaJaskiniowyDaje or EkranGry.RatuszSentymentalnyDostal
-                or EkranGry.RozbudowaZwierzynca => "mp3/Dzwieki/fanfara.mp3",
+                or EkranGry.RozbudowaZwierzynca or EkranGry.SianoPlusDziala => "mp3/Dzwieki/fanfara.mp3",
                 EkranGry.CzyszczeniePola or EkranGry.CzyszczenieDrzewa or EkranGry.PtaszkiZjedza => null,
                 _ => $"mp3/Tla/{ekran.ToString().ToLower()}.mp3"
             };

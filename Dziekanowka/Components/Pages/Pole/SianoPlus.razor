@@ -1,0 +1,27 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+@inject LadowanieGracza ladowanieGracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/pole/sianoPlus.mp4" type="video/mp4" /></video>
+    <div class="abs dCenter ulepszSianoPole @(stacNaUpg ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="UlepszSiano">@maxSiana<img class="obrazekJakTrzeba" src="img/przedmioty/drewno.png" />@maxSiana<img class="obrazekJakTrzeba" src="img/przedmioty/moneta.png" />@maxSiana<img class="obrazekJakTrzeba" src="img/przedmioty/siano.png" /></div>
+    <div class="abs hodowcaDoMiastaKawy"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.Zboze)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private int maxSiana => Gracz.MaxSiana();
+    private bool stacNaUpg => Gracz.Przedmiot("drewno").Ilosc >= maxSiana && Gracz.Przedmiot("siano").Ilosc >= maxSiana && Gracz.Monety >= maxSiana;
+    private async Task UlepszSiano()
+    {
+        if (!stacNaUpg) return;
+        Gracz.Przedmiot("drewno").Ilosc -= maxSiana;
+        Gracz.Przedmiot("siano").Ilosc -= maxSiana;
+        Gracz.Monety -= maxSiana;
+        Gracz.Przedmioty.First(p => p.Nazwa == "siano").Poziom++;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+        await NaZmianeEkranu.InvokeAsync(EkranGry.SianoPlusDziala);
+        await Task.Delay(10000);
+        await NaZmianeEkranu.InvokeAsync(EkranGry.SianoPlus);
+    }
+}
