@@ -9,20 +9,38 @@
     <div class="abs @KlasaPowitania"><img class="obrazekSieMiesci" src="img/przedmioty/siano.png" /></div>
     <div class="abs lKarczowisko lSiekierKarczowisko">@Gracz.Przedmiot("siekiera").Ilosc</div>
     <div class="abs lKarczowisko lDrewnaKarczowisko">@Gracz.Przedmiot("drewno").Ilosc</div>
+    @if (Gracz.Przedmiot("siekiera").Ilosc >= 1)
+    {
+        <div class="abs wykorzystanieSiekiery dCenter">
+            <select @bind="wykorzystanieSiekiery">
+                @for (int i = 1; i <= Gracz.Przedmiot("siekiera").Ilosc; i++)
+                {
+                    <option value="@i">@i</option>
+                }
+            </select>
+        </div>
+    }
     <div class="abs rabanieKarczowisko @(Gracz.JestPrzedmiot("siekiera") ? "klikalneDivZielone" : "nieMoznaKliknac" )" @onclick="Rabanie"></div>
 </div>
 
 @code {
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+    private int _wykorzystanieSiekiery = 1;
+    private int wykorzystanieSiekiery
+    {
+        get => Math.Min(_wykorzystanieSiekiery, Gracz.Przedmiot("siekiera").Ilosc);
+        set => _wykorzystanieSiekiery = value;
+    }
     private string KlasaPowitania => Powitaj ? (Znikanie ? "powitanieDzienne zanikaj" : "powitanieDzienne") : "ukryty";
     private bool Powitaj { get; set; } = false;
     private bool Znikanie { get; set; } = false;
     private async Task Rabanie()
     {
         if (!Gracz.JestPrzedmiot("siekiera")) return;
-        Gracz.Przedmiot("siekiera").Ilosc--;
-        Gracz.Przedmiot("drewno").Ilosc++;
+        int ilosc = wykorzystanieSiekiery;
+        Gracz.Przedmiot("siekiera").Ilosc -= ilosc;
+        Gracz.Przedmiot("drewno").Ilosc += ilosc;
         await ladowanieGracza.ZapiszAktualnegoGracza();
         await dzwieki.GraDzwiek("mp3/Dzwieki/siekiera.mp3");
     }

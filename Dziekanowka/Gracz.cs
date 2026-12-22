@@ -7,6 +7,7 @@ namespace Dziekanowka
         public string Nazwa { get; set; } = nazwa;
         public string Haslo { get; set; } = "";
         public int Monety { get; set; } = 0;
+        public int Tutorial { get; set; } = 0;
         public Statystyki Statystyki { get; set; } = new Statystyki();
         public List<ZwierzeGracza> Zwierzeta { get; set; } = ZwierzeGracza.StartoweZwierzaki();
         public List<ProduktZwierzecy> ProduktyZwierzece { get; set; } = ProduktZwierzecy.StartoweProdukty();

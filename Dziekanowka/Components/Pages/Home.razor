@@ -12,6 +12,22 @@ else
 {
     <div class="kontener @(czyAnimacjaWyjscia ? "fade-out" : "fade-in")">
         <DynamicComponent Type="@GetComponentType()" Parameters="@GetParameters()" />
+        @if (jestTuTutorial)
+        {
+            @if (tutorial)
+            {
+                <div class="abs tutorial">
+                    <div class="abs dCenter tutorialRysunek"><img class="obrazekJakTrzeba" src="img/tutorial/img@(gracz!.Tutorial).webp" /></div>
+                    <div class="abs dCenter tutorialTresc">@Tutorial.Tresc[gracz.Tutorial]</div>
+                    <div class="abs dCenter tutorialOk @(Tutorial.WarunekOk(gracz.Tutorial, gracz) ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="TutorialOk">@Tutorial.GuzikOk[gracz.Tutorial]</div>
+                    <div class="abs dCenter tutorialNo" @onclick="() => tutorial = false">@Tutorial.GuzikNo[gracz.Tutorial]</div>
+                </div>
+            }
+            else
+            {
+                <div class="doTutorial" @onclick="() => tutorial = true"><img class="obrazekJakTrzeba" src="img/tutorial/kogut.png" /></div>
+            }
+        }
         @if (aktualnyEkran != EkranGry.Start)
         {
             <div class="abs @KlasaPowitania">
@@ -30,6 +46,18 @@ else
 }
 
 @code {
+    private bool jestTuTutorial => aktualnyEkran != EkranGry.Start && Tutorial.EkranTutoriala(gracz!.Tutorial) == aktualnyEkran;
+    private bool tutorial = false;
+    private async Task TutorialOk()
+    {
+        int etap = gracz!.Tutorial;
+        if (!Tutorial.WarunekOk(etap, gracz)) return;
+        Tutorial.WykonajFunkcje(etap, gracz);
+        if (etap < Tutorial.Tresc.Length - 1)
+            gracz.Tutorial++;
+        tutorial = false;
+        await ladowanieGracza.ZapiszAktualnegoGracza();
+    }
     private EkranGry aktualnyEkran = EkranGry.Start;
     private bool czyAnimacjaWyjscia = false;
     private EkranGry nastepnyEkran;
