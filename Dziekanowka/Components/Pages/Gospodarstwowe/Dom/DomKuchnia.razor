@@ -1,5 +1,4 @@
-﻿@using System.Diagnostics;
-@using Dziekanowka.Mechanizm
+﻿@using Dziekanowka.Mechanizm
 @using Dziekanowka.Gracza
 @inject LadowanieGracza ladowanieGracza
 <div class="widok powitanie rel @(widok ? "" : "przygaszony")">
@@ -18,36 +17,11 @@
     @if (wyciskarka)
     {
         <div class="abs handelWyciskarka" @onclick="Handel"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaMarchew @(@WPortfelu("marchew") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("marchew")'><div class="abs wyciskarkalProduktIn">@WPortfelu("marchew")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaBurak @(@WPortfelu("burak") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("burak")'><div class="abs wyciskarkalProduktIn">@WPortfelu("burak")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaPomidor @(@WPortfelu("pomidor") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("pomidor")'><div class="abs wyciskarkalProduktIn">@WPortfelu("pomidor")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaAnanas @(@WPortfelu("ananas") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("ananas")'><div class="abs wyciskarkalProduktIn">@WPortfelu("ananas")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaBorowka @(@WPortfelu("borówka") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("borówka")'><div class="abs wyciskarkalProduktIn">@WPortfelu("borówka")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaBrzoskwinia @(@WPortfelu("brzoskwinia") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("brzoskwinia")'><div class="abs wyciskarkalProduktIn">@WPortfelu("brzoskwinia")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaCytryna @(@WPortfelu("cytryna") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("cytryna")'><div class="abs wyciskarkalProduktIn">@WPortfelu("cytryna")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaGrejpfrut @(@WPortfelu("grejpfrut") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("grejpfrut")'><div class="abs wyciskarkalProduktIn">@WPortfelu("grejpfrut")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaJablko @(@WPortfelu("jabłko") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("jabłko")'><div class="abs wyciskarkalProduktIn">@WPortfelu("jabłko")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaMalina @(@WPortfelu("malina") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("malina")'><div class="abs wyciskarkalProduktIn">@WPortfelu("malina")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaMorela @(@WPortfelu("morela") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("morela")'><div class="abs wyciskarkalProduktIn">@WPortfelu("morela")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaPomarancza @(@WPortfelu("pomarańcza") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("pomarańcza")'><div class="abs wyciskarkalProduktIn">@WPortfelu("pomarańcza")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaPorzeczka @(@WPortfelu("porzeczkaCzarna") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("porzeczkaCzarna")'><div class="abs wyciskarkalProduktIn">@WPortfelu("porzeczkaCzarna")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaTruskawka @(@WPortfelu("truskawka") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("truskawka")'><div class="abs wyciskarkalProduktIn">@WPortfelu("truskawka")</div></div>
-        <div class="abs wyciskarkaProduktIn wyciskarkaWisnia @(@WPortfelu("wiśnia") > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick='() => NaTace("wiśnia")'><div class="abs wyciskarkalProduktIn">@WPortfelu("wiśnia")</div></div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLMarchwiowego">@Gracz.ProduktP("marchewSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLBuraczanego">@Gracz.ProduktP("burakSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLPomidorowego">@Gracz.ProduktP("pomidorSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLAnanasowego">@Gracz.ProduktP("ananasSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLBorowkowego">@Gracz.ProduktP("borówkaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLBrzoskwiniowego">@Gracz.ProduktP("brzoskwiniaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLCytrynowego">@Gracz.ProduktP("cytrynaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLGrejpfrutowego">@Gracz.ProduktP("grejpfrutSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLJablkowego">@Gracz.ProduktP("jabłkoSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLMalinowego">@Gracz.ProduktP("malinaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLMorelowego">@Gracz.ProduktP("morelaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLPomaranczowego">@Gracz.ProduktP("pomarańczaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLPorzeczkowego">@Gracz.ProduktP("porzeczkaCzarnaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLTruskawkowego">@Gracz.ProduktP("truskawkaSok").Ilosc</div>
-        <div class="abs wyciskarkaLCelow wyciskarkaLWisniowego">@Gracz.ProduktP("wiśniaSok").Ilosc</div>
+        @foreach (var (nazwa, klasa, licznik) in wyciskane)
+        {
+            <div class="abs wyciskarkaProduktIn wyciskarka@(klasa) @(WPortfelu(nazwa) > 0 ? "klikalneDivZielone" : "nieMoznaKliknac")" @onclick="() => NaTace(nazwa)"><div class="abs wyciskarkalProduktIn">@WPortfelu(nazwa)</div></div>
+            <div class="abs wyciskarkaLCelow wyciskarkaL@(licznik)">@Gracz.ProduktP($"{nazwa}Sok").Ilosc</div>
+        }
         <div class="abs tacaPodajnikWyciskarka">
             @foreach (var produkt in taca)
             {
@@ -436,7 +410,7 @@
         }
     }
 </div>
-<div class="abs narzedzieKuchnia @(deskaKanapki ? "deskaKanapki" : deskaSurowki ? "deskaSurowki" : deskaSalatki ? "deskaSalatki" : "deskaInne")Widok @(widokDeska ? "" : "aktywne")">
+<div class="abs narzedzieKuchnia @(deskaKanapki ? "deskaKanapki" : deskaSurowki ? "deskaSurowki" : "deskaSalatki")Widok @(widokDeska ? "" : "aktywne")">
     <div class="abs kuchniaNarzedzieConfirm"><button class="wyroznionyGuzik" @onclick="ZamknijNarzedzieDeska" disabled="@(widocznaListaKanapek || widocznaListaSalatek || widocznaListaSurowek)"><img src="img/dom/kuchnia/confirmNarzedziePlus.png" /></button></div>
     @if (deskaKanapki)
     {
@@ -964,50 +938,40 @@
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
     protected override void OnParametersSet()
     {
-        if (Gracz.Statystyki.OtwarteOkno == "wyciskarkaPraca")
+        switch (Gracz.Statystyki.OtwarteOkno)
         {
-            wyciskarka = true;
-            Gracz.Statystyki.OtwarteOkno = "";
+            case "wyciskarkaPraca":
+                wyciskarka = true;
+                break;
+            case "kawaPraca":
+                mlynek = true;
+                break;
+            case "piecPizza":
+                piec = true;
+                piecPizza = true;
+                break;
+            case "garnekGotowanie":
+                garnek = true;
+                break;
+            case "patelniaSmazenie":
+                patelnia = true;
+                break;
+            case "piecChleb":
+                piec = true;
+                piecPieczywo = true;
+                break;
+            case "piecCiasto":
+                piec = true;
+                piecCiasto = true;
+                break;
+            case "piecWedlina":
+                piec = true;
+                piecWedlina = true;
+                break;
+            default:
+                return;
         }
-        else if (Gracz.Statystyki.OtwarteOkno == "kawaPraca")
-        {
-            mlynek = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
-        else if (Gracz.Statystyki.OtwarteOkno == "piecPizza")
-        {
-            piec = true;
-            piecPizza = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
-        else if (Gracz.Statystyki.OtwarteOkno == "garnekGotowanie")
-        {
-            garnek = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
-        else if (Gracz.Statystyki.OtwarteOkno == "patelniaSmazenie")
-        {
-            patelnia = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
-        else if (Gracz.Statystyki.OtwarteOkno == "piecChleb")
-        {
-            piec = true;
-            piecPieczywo = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
-        else if (Gracz.Statystyki.OtwarteOkno == "piecCiasto")
-        {
-            piec = true;
-            piecCiasto = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
-        else if (Gracz.Statystyki.OtwarteOkno == "piecWedlina")
-        {
-            piec = true;
-            piecWedlina = true;
-            Gracz.Statystyki.OtwarteOkno = "";
-        }
+        Gracz.Statystyki.OtwarteOkno = "";
     }
     private bool wyciskarka = false;
     private bool deska = false;
@@ -1020,15 +984,14 @@
     private bool deskaKanapki = false;
     private bool deskaSurowki = false;
     private bool deskaSalatki = false;
-    private bool deskaInne = false;
-    private bool widokDeska => !deskaKanapki && !deskaSurowki && !deskaSalatki && !deskaInne;
+    private bool widokDeska => !deskaKanapki && !deskaSurowki && !deskaSalatki;
     private bool piecPieczywo = false;
     private bool piecPizza = false;
     private bool piecCiasto = false;
     private bool piecWedlina = false;
     private bool widokPiec => !piecPieczywo && !piecPizza && !piecCiasto && !piecWedlina;
+    private (string Nazwa, string Klasa, string Licznik)[] wyciskane = [("marchew", "Marchew", "Marchwiowego"), ("burak", "Burak", "Buraczanego"), ("pomidor", "Pomidor", "Pomidorowego"), ("ananas", "Ananas", "Ananasowego"), ("borówka", "Borowka", "Borowkowego"), ("brzoskwinia", "Brzoskwinia", "Brzoskwiniowego"), ("cytryna", "Cytryna", "Cytrynowego"), ("grejpfrut", "Grejpfrut", "Grejpfrutowego"), ("jabłko", "Jablko", "Jablkowego"), ("malina", "Malina", "Malinowego"), ("morela", "Morela", "Morelowego"), ("pomarańcza", "Pomarancza", "Pomaranczowego"), ("porzeczkaCzarna", "Porzeczka", "Porzeczkowego"), ("truskawka", "Truskawka", "Truskawkowego"), ("wiśnia", "Wisnia", "Wisniowego")];
     private string[] zboza = ["zyto", "jeczmien", "pszenica", "ryz", "owies", "gryka", "orkisz"];
-    private string[] pieczywa => zboza.SelectMany(z => new[] { $"{z}Bulka", $"{z}Chleb" }).ToArray();
     private string[] smalce = ["ges", "kaczka", "swinia"];
     private string[] tluszcze => new[] { "maslo", "awokado" }.Concat(smalce.Select(s => $"{s}Smalec")).ToArray();
     private string[] jajka = ["kura", "ges", "kaczka", "indyk"];
@@ -1100,7 +1063,7 @@
     private bool smietanaCiasto = false;
     private void PrzelaczTwarog() => twarogCiasto = Gracz.JestProduktP("twarog") ? !twarogCiasto : twarogCiasto;
     private void PrzelaczSmietane() => smietanaCiasto = Gracz.JestProduktP("smietana") ? !smietanaCiasto : smietanaCiasto;
-    private bool saSkladnikiNaCiasto => makaCiasto != "" && Gracz.Zboza.First(z => z.Nazwa == makaCiasto).PoziomZakwasu >= 3 && Gracz.JestProduktP("maslo") && jajoCiasto != "" && Gracz.JestProduktZ("miod") && Gracz.JestZywnoscP("cynamon") && Gracz.JestZywnoscP("proszekDoPieczenia");
+    private bool saSkladnikiNaCiasto => makaCiasto != "" && Gracz.Zboza.First(z => z.Nazwa == makaCiasto).PoziomZakwasu >= 3 && Gracz.JestProduktP("maslo") && jajoCiasto != "" && Gracz.JestProduktZ("miod") && Gracz.JestZywnoscP("cynamon") && Gracz.JestZywnoscP("proszekDoPieczenia") && twarogCiasto == smietanaCiasto && (owocCiasto == "" || !twarogCiasto);
     private string gotoweCiasto => !saSkladnikiNaCiasto ? "" : owocCiasto != "" ? $"{owocCiasto}Ciasto" : smietanaCiasto && twarogCiasto ? "sernik" : "babkaPiaskowa";
     private bool saSkladnikiNaPizze => makaPizza != "" && serPizza != "" && Gracz.JestPrzedmiot("pelnaButelka") && Gracz.JestZywnoscP("sol") && Gracz.JestZywnoscP("olej") && Gracz.JestWarzywo("pomidor") && Gracz.JestZywnoscP("bazylia") && Gracz.JestZywnoscP("oregano") && Gracz.Zboza.First(z => z.Nazwa == makaPizza).PoziomZakwasu >= 3;
     private string miesoWedlina = "";
@@ -1109,9 +1072,40 @@
     private string smalecWedlina = "";
     private bool saSkladnikiNaWedline => miesoWedlina != "" && Gracz.JestZywnoscP("sol") && Gracz.JestZywnoscP("czarnyPieprz") && Gracz.JestZywnoscP("majeranek") && Gracz.JestWarzywo("czosnek") && (!wybranyPasztet || (Gracz.JestWarzywo("cebula") && jajoWedlina != "" && smalecWedlina != ""));
     private string wedlinaGotowa => !saSkladnikiNaWedline ? "" : miesoNaWedline[miesoWedlina];
-    private void ZamknijNarzedzie() => wyciskarka = deska = garnek = patelnia = piec = mlynek = zakwas = false;
-    private void ZamknijNarzedziePiec() => piecPieczywo = piecPizza = piecCiasto = piecWedlina = pokazPotwierdzeniePizza = false;
-    private void ZamknijNarzedzieDeska() => deskaKanapki = deskaSurowki = deskaSalatki = deskaInne = false;
+    private async Task Animacja(EkranGry ekran, int ms, string okno)
+    {
+        await NaZmianeEkranu.InvokeAsync(ekran);
+        await Task.Delay(ms);
+        Gracz.Statystyki.OtwarteOkno = okno;
+        await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+    }
+    private void ZamknijNarzedzie()
+    {
+        wyciskarka = deska = garnek = patelnia = piec = mlynek = zakwas = false;
+        tacaWyciskarka.ForEach(p => p.Ilosc = 0);
+        tacaMlynek.ForEach(p => p.Ilosc = 0);
+    }
+    private void ZamknijNarzedziePiec()
+    {
+        piecPieczywo = piecPizza = piecCiasto = piecWedlina = false;
+        pokazPotwierdzeniePizza = twarogCiasto = smietanaCiasto = false;
+        makaPieczywo = smalecPieczywo = jajoDrozdzowka = nadzienieDrozdzowka = "";
+        makaPizza = serPizza = "";
+        makaCiasto = jajoCiasto = owocCiasto = "";
+        miesoWedlina = jajoWedlina = smalecWedlina = "";
+        pieczeniePieczywa = 0;
+        pizzaRobocza.Clear();
+    }
+    private void ZamknijNarzedzieDeska()
+    {
+        deskaKanapki = deskaSurowki = deskaSalatki = false;
+        wybranePieczywoKanapka = wybranyTluszczKanapka = wybranySerKanapka = wybranaWedlinaKanapka = "";
+        wybraneJajoNaSurowce = "";
+        miodNaSalatce = majonezNaSurowce = false;
+        wybraneDodatkiKanapka.Clear();
+        wybraneOwoceSalatka.Clear();
+        wybraneWarzywaSurowka.Clear();
+    }
     public class ProduktNaTace(string nazwa, int ilosc = 0)
     {
         public string Nazwa { get; set; } = nazwa;
@@ -1233,130 +1227,33 @@
         "ryzGotowy" => ["ryz", "sol", "maslo", "pelnaButelka"],
         _ => []
     };
-    private bool MoznaUgotowacDanie()
+    private bool MoznaUgotowacDanie() => Gracz.JestPrzedmiot("drewno") && !string.IsNullOrEmpty(wybranyObiad) && KosztaDania(wybranyObiad).All(MaSkladnik);
+    private bool MaSkladnik(string s) => s switch
     {
-        if (!Gracz.JestPrzedmiot("drewno")) return false;
-        if (string.IsNullOrEmpty(wybranyObiad)) return false;
-        foreach (var skladnik in KosztaDania(wybranyObiad))
-        {
-            if (skladnik == "mleko")
-            {
-                bool ok = !string.IsNullOrEmpty(wybraneMlekoSkladnikObiad) && Gracz.ProduktZ(wybraneMlekoSkladnikObiad).Ilosc >= 2;
-                if (!ok) return false;
-            }
-            else if (skladnik == "ser")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranySerSkladnikObiad) && Gracz.JestProduktP(wybranySerSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "jajo")
-            {
-                bool ok = !string.IsNullOrEmpty(wybraneJajoSkladnikObiad) && Gracz.ProduktZ(wybraneJajoSkladnikObiad).Ilosc >= 3;
-                if (!ok) return false;
-            }
-            else if (skladnik == "tluszcz")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranyTluszczSkladnikObiad) && Gracz.JestDar(wybranyTluszczSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "maka")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaMakaSkladnikObiad) && Gracz.JestProduktP(wybranaMakaSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "bulka")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaBulkaSkladnikObiad) && Gracz.JestProduktP(wybranaBulkaSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "mieloneMieso")
-            {
-                bool ok = !string.IsNullOrEmpty(wybraneMieloneMiesoSkladnikObiad) && Gracz.JestProduktP(wybraneMieloneMiesoSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "swiniSzynkaLubSchab")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaCzescSwiniSkladnikObiad) && Gracz.JestProduktZ(wybranaCzescSwiniSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "krowyLopatkaLubPoledwica")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaCzescKrowySkladnikObiad) && Gracz.JestProduktZ(wybranaCzescKrowySkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "krowyRostbefLubAntrykotLubswiniSzynkaLubSchab")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaCzescSwiniLubKrowySkladnikObiad) && Gracz.JestProduktZ(wybranaCzescSwiniLubKrowySkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "twarogLubSer")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranyTwarogLubSerSkladnikObiad) && Gracz.JestProduktP(wybranyTwarogLubSerSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "grzyb")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranyGrzybSkladnikObiad) && Gracz.JestGrzyb(wybranyGrzybSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "kapusta")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaKapustaSkladnikObiad) && Gracz.JestWarzywo(wybranaKapustaSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "nadzienieSlodkie")
-            {
-                bool ok = !string.IsNullOrEmpty(wybraneNadzienieSlodkieSkladnikObiad) && Gracz.JestDar(wybraneNadzienieSlodkieSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "pelnaButelka")
-            {
-                bool ok = Gracz.JestPrzedmiot("pelnaButelka");
-                if (!ok) return false;
-            }
-            else if (skladnik == "kuraLubIndyk")
-            {
-                bool ok = !string.IsNullOrEmpty(wybraneKuraLubIndykDoRosolu) && Gracz.JestProduktZ(wybraneKuraLubIndykDoRosolu);
-                if (!ok) return false;
-            }
-            else if (skladnik == "ziemniak" || skladnik == "ryz" || skladnik == "jeczmien")
-            {
-                bool ok = Gracz.Dar(skladnik).Ilosc >= 3;
-                if (!ok) return false;
-            }
-            else if (skladnik == "zakwasZytni")
-            {
-                bool ok = Gracz.Zboza.First(z => z.Nazwa == "zyto").PoziomZakwasu >= 3;
-                if (!ok) return false;
-            }
-            else if (skladnik == "makaronLubRyz")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranyMakaronLubRyzDoZupy) && Gracz.JestDar(wybranyMakaronLubRyzDoZupy);
-                if (!ok) return false;
-            }
-            else if (skladnik == "makaronLubZiemniak")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranyMakaronLubZiemniakDoZupy) && Gracz.JestDar(wybranyMakaronLubZiemniakDoZupy);
-                if (!ok) return false;
-            }
-            else if (skladnik == "okonLubPstrag")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranyOkonLubPstragSkladnikObiad) && Gracz.JestRyba(wybranyOkonLubPstragSkladnikObiad);
-                if (!ok) return false;
-            }
-            else if (skladnik == "borowkaLubJezynaLubPorzeczka")
-            {
-                bool ok = !string.IsNullOrEmpty(wybranaJagodaDoDzemu) && Gracz.JestOwoc(wybranaJagodaDoDzemu);
-                if (!ok) return false;
-            }
-            else
-            {
-                bool ok = Gracz.JestDar(skladnik);
-                if (!ok) return false;
-            }
-        }
-        return true;
-    }
+        "mleko" => wybraneMlekoSkladnikObiad != "" && Gracz.ProduktZ(wybraneMlekoSkladnikObiad).Ilosc >= 2,
+        "jajo" => wybraneJajoSkladnikObiad != "" && Gracz.ProduktZ(wybraneJajoSkladnikObiad).Ilosc >= 3,
+        "ser" => wybranySerSkladnikObiad != "" && Gracz.JestProduktP(wybranySerSkladnikObiad),
+        "tluszcz" => wybranyTluszczSkladnikObiad != "" && Gracz.JestDar(wybranyTluszczSkladnikObiad),
+        "maka" => wybranaMakaSkladnikObiad != "" && Gracz.JestProduktP(wybranaMakaSkladnikObiad),
+        "bulka" => wybranaBulkaSkladnikObiad != "" && Gracz.JestProduktP(wybranaBulkaSkladnikObiad),
+        "mieloneMieso" => wybraneMieloneMiesoSkladnikObiad != "" && Gracz.JestProduktP(wybraneMieloneMiesoSkladnikObiad),
+        "swiniSzynkaLubSchab" => wybranaCzescSwiniSkladnikObiad != "" && Gracz.JestProduktZ(wybranaCzescSwiniSkladnikObiad),
+        "krowyLopatkaLubPoledwica" => wybranaCzescKrowySkladnikObiad != "" && Gracz.JestProduktZ(wybranaCzescKrowySkladnikObiad),
+        "krowyRostbefLubAntrykotLubswiniSzynkaLubSchab" => wybranaCzescSwiniLubKrowySkladnikObiad != "" && Gracz.JestProduktZ(wybranaCzescSwiniLubKrowySkladnikObiad),
+        "twarogLubSer" => wybranyTwarogLubSerSkladnikObiad != "" && Gracz.JestProduktP(wybranyTwarogLubSerSkladnikObiad),
+        "grzyb" => wybranyGrzybSkladnikObiad != "" && Gracz.JestGrzyb(wybranyGrzybSkladnikObiad),
+        "kapusta" => wybranaKapustaSkladnikObiad != "" && Gracz.JestWarzywo(wybranaKapustaSkladnikObiad),
+        "nadzienieSlodkie" => wybraneNadzienieSlodkieSkladnikObiad != "" && Gracz.JestDar(wybraneNadzienieSlodkieSkladnikObiad),
+        "kuraLubIndyk" => wybraneKuraLubIndykDoRosolu != "" && Gracz.JestProduktZ(wybraneKuraLubIndykDoRosolu),
+        "makaronLubRyz" => wybranyMakaronLubRyzDoZupy != "" && Gracz.JestDar(wybranyMakaronLubRyzDoZupy),
+        "makaronLubZiemniak" => wybranyMakaronLubZiemniakDoZupy != "" && Gracz.JestDar(wybranyMakaronLubZiemniakDoZupy),
+        "okonLubPstrag" => wybranyOkonLubPstragSkladnikObiad != "" && Gracz.JestRyba(wybranyOkonLubPstragSkladnikObiad),
+        "borowkaLubJezynaLubPorzeczka" => wybranaJagodaDoDzemu != "" && Gracz.JestOwoc(wybranaJagodaDoDzemu),
+        "pelnaButelka" => Gracz.JestPrzedmiot("pelnaButelka"),
+        "zakwasZytni" => Gracz.Zboza.First(z => z.Nazwa == "zyto").PoziomZakwasu >= 3,
+        "ziemniak" or "ryz" or "jeczmien" => Gracz.Dar(s).Ilosc >= 3,
+        _ => Gracz.JestDar(s)
+    };
     private void WyczyscWyborDania()
     {
         widoczneKosztaDania = false;
@@ -1421,19 +1318,9 @@
         Gracz.Przedmiot("drewno").Ilosc--;
         Gracz.Obiady.First(o => o.Nazwa == wybranyObiad).Ilosc++;      
         if (Obiad.DaniaZGarnka.Any(d => d.Nazwa == wybranyObiad))
-        {
-            await NaZmianeEkranu.InvokeAsync(EkranGry.GarnekGotowanie);
-            await Task.Delay(7300);
-            Gracz.Statystyki.OtwarteOkno = "garnekGotowanie";
-            await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
-        }
+            await Animacja(EkranGry.GarnekGotowanie, 7300, "garnekGotowanie");
         else
-        {
-            await NaZmianeEkranu.InvokeAsync(EkranGry.PatelniaSmazenie);
-            await Task.Delay(7300);
-            Gracz.Statystyki.OtwarteOkno = "patelniaSmazenie";
-            await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
-        }
+            await Animacja(EkranGry.PatelniaSmazenie, 7300, "patelniaSmazenie");
         WyczyscWyborDania();
         await ladowanieGracza.ZapiszAktualnegoGracza();
     }
@@ -1535,19 +1422,13 @@
                 if (UzyskanySok(produkt.Nazwa) > 0)
                 {
                     Gracz.ProduktP($"{produkt.Nazwa}Sok").Ilosc += UzyskanySok(produkt.Nazwa);
-                    await NaZmianeEkranu.InvokeAsync(EkranGry.WyciskarkaPraca);
-                    await Task.Delay(10000);
-                    Gracz.Statystyki.OtwarteOkno = "wyciskarkaPraca";
-                    await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+                    await Animacja(EkranGry.WyciskarkaPraca, 10000, "wyciskarkaPraca");
                 }
         if (mlynek && uzyskanaKawa > 0)
         {
             Gracz.ZywnoscP("kawa").Ilosc += uzyskanaKawa;
             Gracz.Przedmiot("pustaButelka").Ilosc += uzyskanaKawa;
-            await NaZmianeEkranu.InvokeAsync(EkranGry.KawaPraca);
-            await Task.Delay(8000);
-            Gracz.Statystyki.OtwarteOkno = "kawaPraca";
-            await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+            await Animacja(EkranGry.KawaPraca, 8000, "kawaPraca");
         }
         foreach (var produkt in taca)
             produkt.Ilosc = 0;
@@ -1555,6 +1436,7 @@
     }
     private void UpiecPizze()
     {
+        Gracz.Przedmiot("drewno").Ilosc--;
         Gracz.Przedmiot("pelnaButelka").Ilosc--;
         Gracz.Przedmiot("pustaButelka").Ilosc++;
         Gracz.ZywnoscP("sol").Ilosc--;
@@ -1570,7 +1452,7 @@
             Gracz.ProduktyPrzetworzone.First(p => p.Nazwa == "pizza").Pizza.Add(skladnik);
             SkladnikPizzy(skladnik).Ilosc--;
         }
-        Gracz.ProduktP("pizza").Ilosc++;
+        Gracz.ProduktP("pizza").Ilosc = 1;
         makaPizza = "";
         serPizza = "";
         pizzaRobocza.Clear();
@@ -1593,6 +1475,7 @@
             {
                 Gracz.ProduktZ("miod").Ilosc--;
                 Gracz.ProduktZ($"{jajoDrozdzowka}Jajo").Ilosc--;
+                Gracz.Dar(nadzienieDrozdzowka).Ilosc--;
                 Gracz.ProduktP($"{nadzienieDrozdzowka}Buleczka").Ilosc += 2;
                 jajoDrozdzowka = "";
                 nadzienieDrozdzowka = "";
@@ -1605,21 +1488,16 @@
             makaPieczywo = "";
             pieczeniePieczywa = 0;
             await ladowanieGracza.ZapiszAktualnegoGracza();
-            await NaZmianeEkranu.InvokeAsync(EkranGry.PieczenieChleba);
-            await Task.Delay(7300);
-            Gracz.Statystyki.OtwarteOkno = "piecChleb";
-            await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+            await Animacja(EkranGry.PieczenieChleba, 7300, "piecChleb");
             return;
         }
         if (piecPizza && saSkladnikiNaPizze)
         {
             if (Gracz.ProduktP("pizza").Ilosc > 0)
             {
-                pokazPotwierdzeniePizza = true;
-                return;
+                pokazPotwierdzeniePizza = true; return;
             }
             UpiecPizze();
-            Gracz.Przedmiot("drewno").Ilosc--;
             await ladowanieGracza.ZapiszAktualnegoGracza();
             return;
         }
@@ -1646,11 +1524,7 @@
             twarogCiasto = false;
             smietanaCiasto = false;
             await ladowanieGracza.ZapiszAktualnegoGracza();
-
-            await NaZmianeEkranu.InvokeAsync(EkranGry.PieczenieCiasta);
-            await Task.Delay(7300);
-            Gracz.Statystyki.OtwarteOkno = "piecCiasto";
-            await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+            await Animacja(EkranGry.PieczenieCiasta, 7300, "piecCiasto");
             return;
         }
         if (piecWedlina)
@@ -1674,24 +1548,16 @@
                 Gracz.ProduktP(miesoWedlina).Ilosc--;
             Gracz.ProduktP(miesoNaWedline[miesoWedlina]).Ilosc += 4;
             miesoWedlina = "";
-
             Gracz.Przedmiot("drewno").Ilosc--;
             await ladowanieGracza.ZapiszAktualnegoGracza();
-
-            await NaZmianeEkranu.InvokeAsync(EkranGry.PieczenieWedliny);
-            await Task.Delay(7300);
-            Gracz.Statystyki.OtwarteOkno = "piecWedlina";
-            await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+            await Animacja(EkranGry.PieczenieWedliny, 7300, "piecWedlina");
         }
     }
     private async Task UpiecPizzeZAnimacja()
     {
         UpiecPizze();
         await ladowanieGracza.ZapiszAktualnegoGracza();
-        await NaZmianeEkranu.InvokeAsync(EkranGry.PtaszkiZjedza);
-        await Task.Delay(3600);
-        Gracz.Statystyki.OtwarteOkno = "piecPizza";
-        await NaZmianeEkranu.InvokeAsync(EkranGry.DomKuchnia);
+        await Animacja(EkranGry.PtaszkiZjedza, 3600, "piecPizza");
     }
     private async Task KanapkaDoPlecaka()
     {

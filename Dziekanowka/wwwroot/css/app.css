@@ -366,7 +366,7 @@ h1:focus {
 }
 .doTutorial {
     position: fixed;
-    bottom: -100px;
+    bottom: 100px;
     left: -100px;
     width: 400px;
     height: 400px;

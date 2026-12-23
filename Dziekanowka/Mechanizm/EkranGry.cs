@@ -5,6 +5,7 @@ namespace Dziekanowka.Mechanizm
     public enum EkranGry
     {
         Start,
+        Cisza,
         Gospodarstwo,
         Ogrodek,
         DomWiatrolap,
