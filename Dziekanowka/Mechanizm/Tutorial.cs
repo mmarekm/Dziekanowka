@@ -28,10 +28,15 @@ public static class Tutorial
         "...",
         "Tak, chyba już nadszedł czas na pierwszą przejażdżkę autobusem. Od teraz po każdym spotkaniu przybędzie Ci też 5 biletów autobusowych. Zbieraj je, nie zaszkodzi Ci ich nadmiar. Mają nieograniczony termin ważności.\nA przy następnym przystanku znajduje się także interesujące miejsce do którego warto zaglądać nie tylko ze względu na kolejne ruchome obrazki. Ale dalej niech powie Ci tamta pani.",
         "Witaj moje Dziecko! Dobrze zrobił ten Kogut przyprowadzając Cię tutaj. Często tu przychodź, by zagłębić się w interesującej lekturze, a jeszcze lepiej, gdy naprawdę często będziesz otwierać prawdziwe papierowe książki. Tak, to zdecydowanie lepiej będzie dla Twoich oczu. Twój pierzasty Przewodnik powiedział mi, że znajdziesz go w domu różnych zapachów i kolorowych napojów. Biedak miał pewnie na myśli aptekę... Jest przy następnym przystanku. Powodzenia w dalszych przygodach!",
-        "O jesteś w końcu. Dziwnie mi tutaj i jeszcze ten pan się ciągle ze mnie śmieje. Chcę wyjść stąd jak najszybciej, a tyle muszę Ci przekazać... Od teraz co spotkanie będziesz dostawać ode mnie także po 7 biletów na pociąg. Te także radzę Ci zbierać i nie martwić się ich nadmiarem. Tak więc oto ruszamy naprawdę w dalekie trasy. Od teraz będzie trzeba się naprawdę nabiegać, by mnie dogonić. Tak... Na początek znajdziesz mnie rozmawiającego z pewnym panem, który ma dużo do czynienia z piórami w swojej pracowni, Cześć!",
+        "O jesteś w końcu. Dziwnie mi tutaj i jeszcze ten pan się ciągle ze mnie śmieje. Chcę wyjść stąd jak najszybciej, a tyle muszę Ci przekazać... Od teraz co spotkanie będziesz dostawać ode mnie także po 7 biletów na pociąg. Te także radzę Ci zbierać i nie martwić się ich nadmiarem. Tak więc oto ruszamy naprawdę w dalekie trasy. Zobaczysz też, że będzie trzeba się już naprawdę nabiegać, by mnie dogonić. Tak... Na początek znajdziesz mnie rozmawiającego z pewnym panem, który ma dużo do czynienia z piórami w swojej pracowni, Cześć!",
+        "Odbyłem przed chwilą bardzo interesującą rozmowę i powiem Ci, że wcale się nie gniewam na tego pana, że tyle piór od nas bierze. Zobacz ile tu wspaniałych dzieł. Ja też dam Ci solidny zestaw gęsich piór. A co, Wy chodzicie do fryzjerów, to i jemu nie wolno? Masz! Tak... Tak... Przytulnie tutaj i miło... Chyba potrzebuje się zdrzemnąć. Do zobaczenia!",
+        "Nie hałasuj tak, pozwól mu spokojnie spać. Tu się naprawdę dobrze śpi. Tak... Wyspałem się chyba za wszystkie czasy. Widzisz, że tu też masz podpowiedź ze ściągawki. A te senne chmurki to jak baranki, jak owieczki. Znam pewnego pana, który chętnie rozdaje pieniądze właścicielom owieczek. Lecę!",
+        "O, dotarłeś i tutaj! Z owieczkami to jest taki kłopot, że one są bardzo ładne, miłe i w ogóle, ale kompletnie nie słuchają tego, co do nich mówię! Ba! Nie zwracają na mnie zupełnie uwagi! Może dlatego, że owce słuchają tylko swojego pasterza? W każdym razie ja się zmęczyłem i zasłużyłem na mocną kawę. Przyjmij też to, o co wcale nie będzie tak łatwo później - wełnę z prawdziwej owcy!",
+        "Właśnie tłumaczę temu poczciwemu człowiekowi, jak powinien właściwie uprawiać kawę, ale on - mam wrażenie - nie bardzo mnie słucha. U Ciebie ta kawa była taka pyszna, a tu zobacz, kiedy to w końcu ma wyrosnąć... No dobrze. Nie chce słuchać, jego strata. Ty sobie weź od niego gotową kawę, ja nie będę się tu niepotrzebnie gimnastykował przecież. Gimnastykować to ja się będę, ... To ja się będę... Już wiem, gdzie będę! Cześć!",
+        "O właśnie tego mi było potrzeba! Trochę intensywnych ćwiczeń dobrze zrobi każdemu, nieprawdaż? Pamiętaj o regularnych ćwiczeniach, najlepiej na świeżym powietrzu! Ach, gdyby tak wszyscy robili, co do nich należy... Znam miasto, gdzie wszyscy zajmują się jakimiś bzdurami. No ale i tam trzeba czasem się wybrać...",
         ""];
-    public static readonly string[] GuzikOk = [ "No jasne!", "Pamiętam i biorę 3 siekiery.", "Spójrzmy obok.", "Biegnę!", "Oczywiście, lecę!", "Proszę, napij się więc też kawy.", "Czas na budowę gęsiarni!", "Dobrze, buduję, ale...", "Zobaczmy cebulę!", "Oczyszcze pole i idę.", "Pracuję na polu i lecę do rybaków!", "Do dzieła!", "Dajmy mu bułkę!", "Super! Nie mogę się doczekać!", "Wrzucone!", "O tak, napiję się pysznego soku!", "Do miasta!", "Oczywiście!", "", "Wsiadamy do autobusu! Hurra!", "Dziękuję! Do widzenia!", "Wsiadamy do pociągu nareszcie!"];
-    public static readonly string[] GuzikNo = ["Ale...", "Jeszcze się rozglądam...", "Spójrzmy jeszcze na rybki.", "Chwileczkę.", "Słucham??", "Kawa jeszcze niegotowa...", "Muszę pomyśleć...", "Ale...", "Odpocznijmy jeszcze...", "Ojej, ale jak to?", "Pomieszało mi się, daj mi chwilę...", "Czekaj, czekaj, zaraz...", "Ojej, ile tu różnych możliwości...", "Ile tu siana...", "Chwilę zaczekam...", "Popatrzę jeszcze na samochód.", "Wielka ta kuchnia...", "Jej...", "", "Ojej, daleko jedziemy?", "Duża ta biblioteka...", "Ale ja chce się tu rozejrzeć..." ];
+    public static readonly string[] GuzikOk = [ "No jasne!", "Pamiętam i biorę 3 siekiery.", "Spójrzmy obok.", "Biegnę!", "Oczywiście, lecę!", "Proszę, napij się więc też kawy.", "Czas na budowę gęsiarni!", "Dobrze, buduję, ale...", "Zobaczmy cebulę!", "Oczyszcze pole i idę.", "Pracuję na polu i lecę do rybaków!", "Do dzieła!", "Dajmy mu bułkę!", "Super! Nie mogę się doczekać!", "Wrzucone!", "O tak, napiję się pysznego soku!", "Do miasta!", "Oczywiście!", "", "Wsiadamy do autobusu! Hurra!", "Dziękuję! Do widzenia!", "Wsiadamy do pociągu nareszcie!", "Świetnie, fajne pióra!", "Do zobaczenia!", "Ta wełna jest wspaniała!", "Cześć!"];
+    public static readonly string[] GuzikNo = ["Ale...", "Jeszcze się rozglądam...", "Spójrzmy jeszcze na rybki.", "Chwileczkę.", "Słucham??", "Kawa jeszcze niegotowa...", "Muszę pomyśleć...", "Ale...", "Odpocznijmy jeszcze...", "Ojej, ale jak to?", "Pomieszało mi się, daj mi chwilę...", "Czekaj, czekaj, zaraz...", "Ojej, ile tu różnych możliwości...", "Ile tu siana...", "Chwilę zaczekam...", "Popatrzę jeszcze na samochód.", "Wielka ta kuchnia...", "Jej...", "", "Ojej, daleko jedziemy?", "Duża ta biblioteka...", "Ale ja chce się tu rozejrzeć...", "Ale tu ciekawie...", "Chrrr...", "Może pochodzę trochę po górach?", "Cześć?" ];
     public static bool WarunekOk(int etap, Gracz gracz) => etap switch {
             0 => true, 1 => true,
             2 => gracz.JestPrzedmiot("pustaButelka"),
@@ -47,7 +52,7 @@ public static class Tutorial
             14 => gracz.Przedmioty.First(p => p.Nazwa == "siano").Poziom == 2,
             15 => gracz.Przedmioty.First(p => p.Nazwa == "siano").Poziom == 3,
             16 => gracz.JestProduktP("malinaSok"),
-            17 => true, 18 => true, 19 => true, 20 => true, 21 => true,
+            17 => true, 18 => true, 19 => true, 20 => true, 21 => true, 22 => true, 23 => true, 24 => true, 25 => true, 26 => true,
         _ => false };
     public static void WykonajFunkcje(int etap, Gracz gracz)
     {
@@ -128,12 +133,26 @@ public static class Tutorial
             case 19: TezBusBilety(gracz); break;
             case 20: TezBusBilety(gracz); break;
             case 21: FullZestaw(gracz); break;
+            case 22:
+                FullZestaw(gracz);
+                gracz.ProduktZ("gesPioro").Ilosc += 2;
+                break;
+            case 23: FullZestaw(gracz); break;
+            case 24:
+                FullZestaw(gracz);
+                gracz.ProduktZ("owcaWelna").Ilosc++;
+                break;
+            case 25:
+                FullZestaw(gracz);
+                gracz.ZywnoscP("kawa").Ilosc++;
+                break;
+            case 26: FullZestaw(gracz); break;
         }
     }
     private static void FullZestaw(Gracz g)
     {
         TezBusBilety(g);
-        g.Przedmiot("").Ilosc += 7;
+        g.Przedmiot("biletPociag").Ilosc += 7;
     }
     private static void TezBusBilety(Gracz g)
     {
