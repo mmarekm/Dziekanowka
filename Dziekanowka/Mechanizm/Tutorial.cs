@@ -21,10 +21,17 @@ public static class Tutorial
         "Ci mili państwo mieszkają w bardzo ciekawym miejscu. Spójrz! Niedaleko jest wysepka na której rośnie tyle trzciny, ile tylko zapragniesz. Trzeba jedynie rozwiązać pewien prosty teścik...\nCi dobrzy ludzie często pod chmurką przy stole spożywają swe posiłki. A to mi przypomniało o Twojej wspaniałej kuchi i pewnym biednym chłopcu leżącym na sianie w stajni. Dlaczego by nie przygotować mu słodkiej bułeczki? Chwytaj składniki i czekam w kuchni! Ostatni też raz przypominam, że w międzyczasie możesz oczyścić pole i drzewo.",
         "Jesteś na miejscu, świetnie! Zabierzemy się teraz razem za bardziej zaawansowane działanie kuchenne. Tu można naprawdę sporo różnych różności przygotować! A my zrobimy chłopcu niespodziankę: Zaniesiemy mu słodką, pyszną bułeczkę z wisienkami. Wybierz odpowiednie opcje i podążaj za mną (po odwiedzeniu pola, ale już o tym miałem nie przypominać) do stajni, gdzie za drzwiczkami siedzi sobie ten biedaczyna.",
         "O, jesteś! Umiesz grać w karty? Przyłączysz się do nas? Zagraj lepiej z kimś prawdziwym z Twojej Rodziny.\n No dobrze, pochwalę Cię: Bułka była przepyszna. Też się poczęstowałem. Rozejrzyj się, ile tu jest siana! To mi coś przypomina... Tak! Koniecznie udaj się za mną w pewne miejsce! Jest pewien tajemniczy w zbożu! Tak! Chodź, spodoba Ci się! Dam Ci to teraz i wrzucimy to tam! Śmiało!",
-        "",
+        "Zapewniam Cię, że nigdzie indziej nie spotkasz takiego wyjątkowego dołu! Tu, wśród tych wspaniałych, kołyszących się łanów zbóż, to właśnie w tym miejscu masz szansę powiększać pojemność swojej skrzyni na siano. Wystarczy wrzucić trochę monet, drewna, całe swoje siano i już! Teraz zrobisz to aż dwa razy sprawiając zatrzymanie się licznika na liczbie 60! A jeśli już o liczniku mowa, to obejrzyjmy Twój piękny żółty samochod!",
+        "Chyba nikt nie ma takiego wspaniałego samochodu! I ten jego kolor świeżo wyklutych kurczaczków! No ale przed podróżą raz jeszcze wdepnij do kuchni. Tym razem wyciśnij sok ze świeżych malin, a potem wracaj i pojedziemy do miasta. Od tej pory po każdym naszym spotkaniu będziesz miał aż 4 paliwa na podróż do domu i na pole. Czekam w kuchni!",
+        "Tak, ostatnie prace przy wyciskarce i nadszedł w końcu czas na opuszczenie domowych pieleszy i wypłynięcie na głęboką wodę, a raczej wyjechanie na szerokie drogi. Nieopodal znajduje się bardzo urocze miasteczko do którego będziesz często jeździć. A jeszcze częściej przejeżdżać, o czym się przekonasz. Jest tam dobrze zorganiozwana komunikacja autobusowa i jeszcze lepiej kolejowa. Na dobry początek pokażę Ci szkołę. Często ją odwiedzaj!",
+        "Tak więc witaj w mieście! Wiem, że korci Cię, by wsiąść jak najszybciej do autobusu. (Ja przynajmniej tak miałem). Ale powolutku, poczekaj jeszcze. Na wszystko przyjdzie czas. Jeszcze się najeździsz, zobaczysz, obiecuję Ci to.\nA tymczasem zapraszam Cię do tej oto szkoły! Tu możesz się dokształcić przez m.in. trenowanie słówek z języków obcych. A przede wszystkim masz szansę zapoznać się z Czytaniami z bieżącego dnia. Skorzystaj z tej szansy!",
+        "...",
+        "Tak, chyba już nadszedł czas na pierwszą przejażdżkę autobusem. Od teraz po każdym spotkaniu przybędzie Ci też 5 biletów autobusowych. Zbieraj je, nie zaszkodzi Ci ich nadmiar. Mają nieograniczony termin ważności.\nA przy następnym przystanku znajduje się także interesujące miejsce do którego warto zaglądać nie tylko ze względu na kolejne ruchome obrazki. Ale dalej niech powie Ci tamta pani.",
+        "Witaj moje Dziecko! Dobrze zrobił ten Kogut przyprowadzając Cię tutaj. Często tu przychodź, by zagłębić się w interesującej lekturze, a jeszcze lepiej, gdy naprawdę często będziesz otwierać prawdziwe papierowe książki. Tak, to zdecydowanie lepiej będzie dla Twoich oczu. Twój pierzasty Przewodnik powiedział mi, że znajdziesz go w domu różnych zapachów i kolorowych napojów. Biedak miał pewnie na myśli aptekę... Jest przy następnym przystanku. Powodzenia w dalszych przygodach!",
+        "O jesteś w końcu. Dziwnie mi tutaj i jeszcze ten pan się ciągle ze mnie śmieje. Chcę wyjść stąd jak najszybciej, a tyle muszę Ci przekazać... Od teraz co spotkanie będziesz dostawać ode mnie także po 7 biletów na pociąg. Te także radzę Ci zbierać i nie martwić się ich nadmiarem. Tak więc oto ruszamy naprawdę w dalekie trasy. Od teraz będzie trzeba się naprawdę nabiegać, by mnie dogonić. Tak... Na początek znajdziesz mnie rozmawiającego z pewnym panem, który ma dużo do czynienia z piórami w swojej pracowni, Cześć!",
         ""];
-    public static readonly string[] GuzikOk = [ "No jasne!", "Pamiętam i biorę 3 siekiery.", "Spójrzmy obok.", "Biegnę!", "Oczywiście, lecę!", "Proszę, napij się więc też kawy.", "Czas na budowę gęsiarni!", "Dobrze, buduję, ale...", "Zobaczmy cebulę!", "Oczyszcze pole i idę.", "Pracuję na polu i lecę do rybaków!", "Do dzieła!", "Dajmy mu bułkę!", "Super! Nie mogę się doczekać!", "Wrzucone!"];
-    public static readonly string[] GuzikNo = ["Ale...", "Jeszcze się rozglądam...", "Spójrzmy jeszcze na rybki.", "Chwileczkę.", "Słucham??", "Kawa jeszcze niegotowa...", "Muszę pomyśleć...", "Ale...", "Odpocznijmy jeszcze...", "Ojej, ale jak to?", "Pomieszało mi się, daj mi chwilę...", "Czekaj, czekaj, zaraz...", "Ojej, ile tu różnych możliwości...", "Ile tu siana...", "Chwilę zaczekam..." ];
+    public static readonly string[] GuzikOk = [ "No jasne!", "Pamiętam i biorę 3 siekiery.", "Spójrzmy obok.", "Biegnę!", "Oczywiście, lecę!", "Proszę, napij się więc też kawy.", "Czas na budowę gęsiarni!", "Dobrze, buduję, ale...", "Zobaczmy cebulę!", "Oczyszcze pole i idę.", "Pracuję na polu i lecę do rybaków!", "Do dzieła!", "Dajmy mu bułkę!", "Super! Nie mogę się doczekać!", "Wrzucone!", "O tak, napiję się pysznego soku!", "Do miasta!", "Oczywiście!", "", "Wsiadamy do autobusu! Hurra!", "Dziękuję! Do widzenia!", "Wsiadamy do pociągu nareszcie!"];
+    public static readonly string[] GuzikNo = ["Ale...", "Jeszcze się rozglądam...", "Spójrzmy jeszcze na rybki.", "Chwileczkę.", "Słucham??", "Kawa jeszcze niegotowa...", "Muszę pomyśleć...", "Ale...", "Odpocznijmy jeszcze...", "Ojej, ale jak to?", "Pomieszało mi się, daj mi chwilę...", "Czekaj, czekaj, zaraz...", "Ojej, ile tu różnych możliwości...", "Ile tu siana...", "Chwilę zaczekam...", "Popatrzę jeszcze na samochód.", "Wielka ta kuchnia...", "Jej...", "", "Ojej, daleko jedziemy?", "Duża ta biblioteka...", "Ale ja chce się tu rozejrzeć..." ];
     public static bool WarunekOk(int etap, Gracz gracz) => etap switch {
             0 => true, 1 => true,
             2 => gracz.JestPrzedmiot("pustaButelka"),
@@ -37,7 +44,10 @@ public static class Tutorial
             10 => true, 11 => true,
             12 => gracz.JestProduktP("wiśniaBuleczka"),
             13 => true,
-            14 => true, //ze ma poziom na 40
+            14 => gracz.Przedmioty.First(p => p.Nazwa == "siano").Poziom == 2,
+            15 => gracz.Przedmioty.First(p => p.Nazwa == "siano").Poziom == 3,
+            16 => gracz.JestProduktP("malinaSok"),
+            17 => true, 18 => true, 19 => true, 20 => true, 21 => true,
         _ => false };
     public static void WykonajFunkcje(int etap, Gracz gracz)
     {
@@ -105,7 +115,36 @@ public static class Tutorial
                 gracz.Przedmiot("siano").Ilosc = 40;
                 gracz.Przedmiot("drewno").Ilosc = 40;
                 break;
+            case 15:
+                DajNarzedziaIPaliwo(gracz);
+                gracz.Owoc("malina").Ilosc += 3;
+                break;
+            case 16:
+                LepszePaliwo(gracz);
+                gracz.ProduktP("malinaSok").Ilosc--;
+                break;
+            case 17: LepszePaliwo(gracz); break;
+            case 18: LepszePaliwo(gracz); break;
+            case 19: TezBusBilety(gracz); break;
+            case 20: TezBusBilety(gracz); break;
+            case 21: FullZestaw(gracz); break;
         }
+    }
+    private static void FullZestaw(Gracz g)
+    {
+        TezBusBilety(g);
+        g.Przedmiot("").Ilosc += 7;
+    }
+    private static void TezBusBilety(Gracz g)
+    {
+        LepszePaliwo(g);
+        g.Przedmiot("biletAutobus").Ilosc += 5;
+    }
+    private static void LepszePaliwo(Gracz g)
+    {
+        DajNarzedzie(g, "motyka");
+        DajNarzedzie(g, "sekator");
+        g.Paliwo.IloscPaliwa = 4;
     }
     private static void DajNarzedziaIPaliwo(Gracz g)
     {
