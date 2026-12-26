@@ -90,6 +90,8 @@ namespace Dziekanowka.Mechanizm
         SzkolaJezykiGry,
         SzkolaMatematykaIntro,
         SzkolaMatematykaGry,
+        SzkolaGeografia,
+        SzkolaGeografiaMapa,
         BibliotekaIntro,
         BibliotekaCzytelnia,
         BibliotekaPani,

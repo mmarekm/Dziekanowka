@@ -1,0 +1,12 @@
+﻿@using Dziekanowka.Mechanizm
+@using Dziekanowka.Gracza
+<div class="widok powitanie rel">
+    <video class="tlo-wideo" autoplay muted loop playsinline preload="auto"><source src="img/miasto/szkola/szkolaGeografia.mp4" type="video/mp4" /></video>
+    <div class="abs szkolaGeografiaDoIntro" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaIntro)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+    <div class="abs szkolaGeografiaDoMapa" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaGeografiaMapa)"><button class="wyroznionyGuzik niewidzialnyPrzycisk"></button></div>
+</div>
+
+@code {
+    [Parameter] public Gracz Gracz { get; set; } = null!;
+    [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+}

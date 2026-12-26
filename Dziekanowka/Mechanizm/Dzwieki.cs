@@ -35,6 +35,7 @@ namespace Dziekanowka.Mechanizm
                 EkranGry.SzkolaIntro => "mp3/Tla/szkola.mp3",
                 EkranGry.SzkolaJezykiIntro or EkranGry.SzkolaJezykiPortier or EkranGry.SzkolaJezykiSlownik or EkranGry.SzkolaJezykiGry => "mp3/Tla/szkolajezyki.mp3",
                 EkranGry.SzkolaMatematykaIntro or EkranGry.SzkolaMatematykaGry => "mp3/Tla/szkolamatematyka.mp3",
+                EkranGry.SzkolaGeografiaMapa => "mp3/Tla/szkolageografia.mp3",
                 EkranGry.BibliotekaIntro or EkranGry.BibliotekaCzytelnia or EkranGry.BibliotekaGaleria or EkranGry.WejscieDoGalerii or EkranGry.BibliotekaPani => "mp3/Tla/biblioteka.mp3",
                 EkranGry.Stacja or EkranGry.PociagJedzie or EkranGry.PociagCzarnyDoTunelu or EkranGry.PociagCzarnyZTunelu or EkranGry.WjazdStacjaKopalnie => "mp3/Tla/kolej.mp3",
                 EkranGry.GrzybyZnalezione or EkranGry.RybaZlowiona or EkranGry.UzyskanieObrazu or EkranGry.BonusZaOwce or EkranGry.DzieciCiekaweCiesza or EkranGry.BabciaDajeKwiaty or EkranGry.BiletWStodole or EkranGry.RzezbiarzWrecza => "mp3/Dzwieki/fanfaraKrotka.mp3",

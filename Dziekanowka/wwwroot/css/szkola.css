@@ -49,6 +49,7 @@
     left: 80px;
     width: 320px;
     height: 250px;
+    z-index: 2;
     transform: rotate(-45deg);
 }
 .szkolaJezykiIntroDoIntro {
@@ -67,8 +68,31 @@
     transform: rotate(180deg);
     animation: strzalkaDoSlownika 10.1s linear infinite;
 }
+.szkolaIntroDoGeografia {
+    top: 90px;
+    left: 1170px;
+    width: 330px;
+    height: 210px;
+    z-index: 2;
+    transform: rotate(24deg);
+}
+.szkolaGeografiaDoIntro {
+    top: 70px;
+    right: 10px;
+    width: 220px;
+    height: 500px;
+    z-index: 2;
+}
+.szkolaGeografiaDoMapa {
+    top: 230px;
+    left: 880px;
+    width: 150px;
+    height: 150px;
+    z-index: 2;
+}
 @keyframes strzalkaDoSlownika {
-    from { left: 920px; } to { left: 750px; }
+    from { left: 920px; }
+    to { left: 750px; }
 }
 .szkolaJezykiIntroDoGry {
     bottom: 350px;
