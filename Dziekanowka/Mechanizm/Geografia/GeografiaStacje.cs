@@ -11,37 +11,48 @@
             new("Bytów", 17.491, 54.170, ["Korzybie", "Lębork", "Lipusz", "Miastko"]),
             new("Cecenowo", 17.544035, 54.642655, ["Kępno Słupskie"]),
             new("Choczewo", 17.926476, 54.770320, ["Garczegorze", "Wejherowo"]),
+            new("Chojnice", 17.5762269, 53.6878142, ["Lipusz"]), //
+            new("Czarnogłowy", 14.904277, 53.768831, ["Rokita"]),
             new("Darłowo", 16.4043661, 54.4170589, ["Sławno"]),
             new("Garczegorze", 17.7030992, 54.58941, ["Choczewo", "Lębork", "Łeba"]),
-            new("Gdynia Główna", 18.5293044, 54.5208617, ["Reda"]), //
+            new("Gdynia Chylonia", 18.4624442, 54.54616, ["Gdynia Główna", "Gdynia Port Oksywie", "Rumia"]),
+            new("Gdynia Główna", 18.5293044, 54.5208617, ["Gdynia Chylonia"]), //
+            new("Gdynia Port Oksywie", 18.5432222, 54.5425833, ["Gdynia Chylonia", "Rumia"]),
+            new("Goleniów", 14.8396789, 53.5594669, ["Rokita"]), //
             new("Gołogóra", 16.742299, 54.005433, ["Polanów"]),
-            new("Gościno", 15.655690, 54.048271, ["Kołobrzeg", "Lepino Trójkąt", "Lubiechowo", "Skrzydłowo"]),
-            new("Gryfice", 15.1917886, 53.9150081, ["Tąpadły", "Trzebiatów"]), //
+            new("Gościno", 15.655690, 54.048271, ["Kołobrzeg", "Lepino Trójkąt", "Lubiechowo", "Resko"]),
+            new("Gryfice", 15.1917886, 53.9150081, ["Karnice", "Trzebiatów"]), //
             new("Hel", 18.800989, 54.611140, ["Władysławowo"]),
             new("Jacinki", 16.625499, 54.131333, ["Manowo", "Polanów", "Sławno"]),
-            new("Karlino", 15.8832608, 54.0452461, ["Białogard", "Lubiechowo"]), //
+            new("Karlino", 15.8832608, 54.0452461, ["Białogard", "Kołobrzeg", "Lubiechowo"]),
+            new("Karnice", 15.054261, 54.030191, ["Gryfice", "Pogorzelica", "Trzebiatów", "Wysoka Kamieńska"]),
             new("Kartuzy", 18.2066486, 54.3349106, ["Lębork"]), //
             new("Kępno Słupskie", 17.096417, 54.572500, ["Cecenowo", "Komnino", "Słupsk"]),
             new("Kobylnica Słupska", 16.9860681, 54.4423914, ["Korzybie", "Sławno", "Słupsk"]),
-            new("Kołobrzeg", 15.5703, 54.1822856, ["Gościno"]), //
+            new("Kołobrzeg", 15.5703, 54.1822856, ["Gościno", "Karlino", "Mścice", "Trzebiatów"]),
             new("Komnino", 17.123063, 54.609278, ["Kępno Słupskie", "Smołdzino", "Ustka"]),
             new("Korzybie", 16.8737911, 54.2964442, ["Bytów", "Kobylnica Słupska", "Miastko", "Polanów", "Sławno"]),
             new("Koszalin", 16.1697225, 54.1907156, ["Białogard", "Manowo", "Mścice", "Sławno"]),
+            new("Kościerzyna", 17.9940269, 54.1211531, ["Lipusz"]), //
             new("Krokowa", 18.163474, 54.779797, ["Swarzewo"]),
             new("Lębork", 17.7505833, 54.5336953, ["Bytów", "Garczegorze", "Kartuzy", "Słupsk", "Wejherowo"]),
             new("Lepino Trójkąt", 15.723417, 53.924306, ["Białogard", "Gościno", "Sławoborze"]),
-            new("Lipusz", 17.7803692, 54.0968103, ["Bytów"]), //
+            new("Lipusz", 17.7803692, 54.0968103, ["Bytów", "Chojnice", "Kościerzyna"]),
             new("Lubiechowo", 15.838684, 54.065292, ["Gościno", "Karlino", "Włościbórz"]),
             new("Łeba", 17.5526997, 54.7566867, ["Garczegorze"]),
             new("Łobez", 15.6277783, 53.63661, ["Worowo"]), //
             new("Manowo", 16.300098, 54.126262, ["Jacinki", "Koszalin", "Świelino"]),
-            new("Miastko", 16.9653469, 53.9983808, ["Bytów", "Korzybie", "Szczecinek"]), //
+            new("Miastko", 16.9653469, 53.9983808, ["Bytów", "Korzybie", "Szczecinek"]),
+            new("Mielno", 16.0540975, 54.2542172, ["Mścice"]),
             new("Mieszewo", 15.384662, 53.598415, ["Resko"]), //
-            new("Mścice", 16.0736719, 54.2142331, ["Koszalin"]), //
+            new("Mrzeżyno", 15.290272, 54.144032, ["Trzebiatów"]),
+            new("Mścice", 16.0736719, 54.2142331, ["Kołobrzeg", "Koszalin", "Mielno"]),
+            new("Pogorzelica", 15.125172, 54.094088, ["Karnice"]), //
             new("Polanów", 16.679816, 54.116026, ["Bobolice", "Gołogóra", "Jacinki", "Korzybie"]),
-            new("Reda", 18.3532075, 54.5950133, ["Gdynia Główna", "Swarzewo", "Wejherowo"]),
-            new("Resko", 15.405836, 53.773052, ["Mieszewo", "Skrzydłowo", "Worowo", "Wyszogóra"]),
-            new("Skrzydłowo", 15.476273, 53.928366, ["Gościno", "Resko", "Tąpadły"]),
+            new("Reda", 18.3532075, 54.5950133, ["Rumia", "Swarzewo", "Wejherowo"]),
+            new("Resko", 15.405836, 53.773052, ["Gościno", "Mieszewo", "Worowo", "Wyszogóra"]),
+            new("Rokita", 14.8555, 53.7655303, ["Czarnogłowy", "Goleniów", "Wysoka Kamieńska"]),
+            new("Rumia", 18.3866003, 54.5690953, ["Gdynia Chylonia", "Gdynia Port Oksywie", "Reda"]),
             new("Sławno", 16.6712097, 54.3557897, ["Darłowo", "Jacinki", "Kobylnica Słupska", "Korzybie", "Koszalin", "Ustka"]),
             new("Sławoborze", 15.706368, 53.889273, ["Lepino Trójkąt"]),
             new("Słupsk", 17.0165414, 54.4672944, ["Budowo", "Kępno Słupskie", "Kobylnica Słupska", "Lębork", "Ustka"]),
@@ -50,8 +61,7 @@
             new("Szczecinek", 16.7049019, 53.6935083, ["Miastko"]), //
             new("Świdwin", 15.7727336, 53.7811531, ["Worowo"]), //
             new("Świelino", 16.374409, 54.001492, ["Białogard", "Bobolice", "Manowo"]),
-            new("Tąpadły", 15.329006, 53.926719, ["Gryfice", "Skrzydłowo", "Trzebiatów"]),
-            new("Trzebiatów", 15.2775481, 54.0604614, ["Gryfice", "Tąpadły"]), //
+            new("Trzebiatów", 15.2775481, 54.0604614, ["Gryfice", "Karnice", "Kołobrzeg", "Mrzeżyno"]),
             new("Ustka", 16.8622103, 54.5782536, ["Komnino", "Sławno", "Słupsk"]),
             new("Warszawa Aleje Jerozolimskie", 20.942057, 52.205376, ["Warszawa Zachodnia"]), //
             new("Warszawa Główna", 20.984217, 52.225030, ["Warszawa Zachodnia"]),
@@ -63,6 +73,7 @@
             new("Władysławowo", 18.401898, 54.793688, ["Hel", "Swarzewo"]),
             new("Włościbórz", 15.744414, 54.087267, ["Lubiechowo"]),
             new("Worowo", 15.6349686, 53.6888861, ["Łobez", "Resko", "Świdwin"]),
+            new("Wysoka Kamieńska", 14.8321614, 53.8253306, ["Karnice", "Rokita"]), //
             new("Wyszogóra", 15.223073, 53.748385, ["Resko"]) //
         ];
     }
