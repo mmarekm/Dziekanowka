@@ -452,3 +452,89 @@ h1:focus {
     .tutorialOk:active, .tutorialNo:active {
         transform: translateY(6px);
     }
+
+/*TESTOWE*/
+/*TESTOWE*/
+
+.kontenerMapy {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1900px;
+    height: 1000px;
+    overflow: hidden;
+    z-index: 100;
+}
+.oknoWidokuMapy {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 500px;
+    height: 500px;
+    overflow: hidden;
+    outline: none;
+    border: 1px solid red;
+}
+.mapaGeografia {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3000px;
+    height: 3000px;
+    background: white;
+    flex-shrink: 0;
+}
+.punktGeograficzny {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 101;
+    width: max-content;
+    height: 4px;
+}
+.kropkaGeograficzna {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #000;
+    border-radius: 50%;
+}
+.nazwaGeograficzna {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    transform: translateX(-50%);
+    font-size: 8px;
+    line-height: 10px;
+    font-weight: 400;
+    color: #000;
+    white-space: nowrap;
+}
+.linieGeograficzne {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3000px;
+    height: 3000px;
+    pointer-events: none;
+    z-index: 1;
+}
+    .linieGeograficzne line {
+        stroke: #777;
+        stroke-width: 1.5;
+    }
+.graczNaMapie {
+    position: absolute;
+    left: 250px;
+    top: 250px;
+    width: 20px;
+    height: 20px;
+    background: #16a34a;
+    border: 2px solid #14532d;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+    pointer-events: none;
+}
