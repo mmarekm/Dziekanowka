@@ -455,86 +455,51 @@ h1:focus {
 
 /*TESTOWE*/
 /*TESTOWE*/
-
 .kontenerMapy {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 1900px;
-    height: 1000px;
-    overflow: hidden;
-    z-index: 100;
+    inset: 0;
+    overflow: auto;
 }
-.oknoWidokuMapy {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 500px;
-    height: 500px;
-    overflow: hidden;
-    outline: none;
-    border: 1px solid red;
+.sieciowaMapa {
+    position: relative;
+    width: 3000px;
+    height: 3000px;
+    min-width: 3000px;
+    min-height: 3000px;
+    background: #fffdf7;
 }
-.mapaGeografia {
+.mapaPolaczenia {
     position: absolute;
     left: 0;
     top: 0;
     width: 3000px;
     height: 3000px;
-    background: white;
-    flex-shrink: 0;
+    display: block;
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
 }
-.punktGeograficzny {
+    .mapaPolaczenia line {
+        stroke: #222;
+        stroke-width: 1;
+        fill: none;
+    }
+.punktMapy {
     position: absolute;
-    transform: translate(-50%, -50%);
-    z-index: 101;
-    width: max-content;
-    height: 4px;
-}
-.kropkaGeograficzna {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    background: #000;
-    border-radius: 50%;
-}
-.nazwaGeograficzna {
-    position: absolute;
-    left: 50%;
-    bottom: 6px;
-    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    transform: translate(-2px, -2px);
+    white-space: nowrap;
     font-size: 8px;
     line-height: 10px;
-    font-weight: 400;
-    color: #000;
-    white-space: nowrap;
+    color: #222;
+    z-index: 2;
 }
-.linieGeograficzne {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 3000px;
-    height: 3000px;
-    pointer-events: none;
-    z-index: 1;
-}
-    .linieGeograficzne line {
-        stroke: #777;
-        stroke-width: 1.5;
-    }
-.graczNaMapie {
-    position: absolute;
-    left: 250px;
-    top: 250px;
-    width: 20px;
-    height: 20px;
-    background: #16a34a;
-    border: 2px solid #14532d;
-    box-sizing: border-box;
-    transform: translate(-50%, -50%);
-    z-index: 200;
-    pointer-events: none;
+.kwadracikMapy {
+    width: 4px;
+    height: 4px;
+    min-width: 4px;
+    min-height: 4px;
+    background: #222;
 }

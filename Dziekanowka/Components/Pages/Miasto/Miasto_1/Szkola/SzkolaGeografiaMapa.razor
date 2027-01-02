@@ -7,31 +7,27 @@
 <div class="widok powitanie rel">
     <div class="abs hodowcaDoMiastaKawy" style="z-index: 3;"><button class="wyroznionyGuzik" @onclick="async () => await NaZmianeEkranu.InvokeAsync(EkranGry.SzkolaGeografia)"><img class="obrazekContain" src="img/dom/potwierdzenie.png" /></button></div>
     <div class="kontenerMapy">
-        <div class="oknoWidokuMapy" tabindex="0" @onkeydown="ObsluzKlawisz" @onkeydown:preventDefault="true">
-            <div class="mapaGeografia" style="left: @(Format(PrzesuniecieX))px; top: @(Format(PrzesuniecieY))px;">
-                <svg class="linieGeograficzne" width="3000" height="3000" viewBox="0 0 3000 3000">
-                    @foreach (var punkt in GeografiaStacje.Punkty)
-                    {
-                        @foreach (var nazwa in punkt.Sasiedzi)
-                        {
-                            var sasiad = ZnajdzPunkt(nazwa);
-                            if (sasiad != null &&
-                                string.CompareOrdinal(punkt.Nazwa, sasiad.Nazwa) < 0)
-                            {
-                                <line x1="@Format(PozycjaX(punkt))" y1="@Format(PozycjaY(punkt))" x2="@Format(PozycjaX(sasiad))" y2="@Format(PozycjaY(sasiad))" />
-                            }
-                        }
-                    }
-                </svg>
+        <div class="sieciowaMapa">
+            <svg class="mapaPolaczenia" width="3000" height="3000" viewBox="0 0 3000 3000" xmlns="http://www.w3.org/2000/svg">
                 @foreach (var punkt in GeografiaStacje.Punkty)
                 {
-                    <div class="punktGeograficzny" style="left: @(Format(PozycjaX(punkt)))px; top: @(Format(PozycjaY(punkt)))px;">
-                        <div class="kropkaGeograficzna"></div>
-                        <div class="nazwaGeograficzna">@punkt.Nazwa</div>
-                    </div>
+                    @foreach (var sasiadNazwa in punkt.Sasiedzi)
+                    {
+                        var sasiad = GeografiaStacje.Punkty.FirstOrDefault(p => p.Nazwa == sasiadNazwa);
+                        @if (sasiad != null && string.CompareOrdinal(punkt.Nazwa, sasiad.Nazwa) < 0)
+                        {
+                            <line x1="@Format(PozycjaX(punkt))" y1="@Format(PozycjaY(punkt))" x2="@Format(PozycjaX(sasiad))" y2="@Format(PozycjaY(sasiad))" />
+                        }
+                    }
                 }
-            </div>
-            <div class="graczNaMapie"></div>
+            </svg>
+            @foreach (var punkt in GeografiaStacje.Punkty)
+            {
+                <div class="punktMapy" style="left: @(Format(PozycjaX(punkt)))px; top: @(Format(PozycjaY(punkt)))px;">
+                    <div class="kwadracikMapy"></div>
+                    <span>@punkt.Nazwa</span>
+                </div>
+            }
         </div>
     </div>
 </div>
@@ -40,139 +36,21 @@
 
     [Parameter] public Gracz Gracz { get; set; } = null!;
     [Parameter] public EventCallback<EkranGry> NaZmianeEkranu { get; set; }
+
     private const double RozmiarMapy = 3000;
-    private const double Margines = 250;
-    private const double SrodekOkna = 250;
-    private const double Krok = 10;
-    private const double Dokladnosc = 0.001;
-    private const double BladPolozenia = 0.1;
-    private const double TolerancjaGoraDol = 30;
-    private const double TolerancjaLewoPrawo = 60;
-    private double MinX = GeografiaStacje.Punkty.Min(p => p.X);
-    private double MaxX = GeografiaStacje.Punkty.Max(p => p.X);
-    private double MinY = GeografiaStacje.Punkty.Min(p => p.Y);
-    private double MaxY = GeografiaStacje.Punkty.Max(p => p.Y);
-    private string Format(double liczba) => liczba.ToString(CultureInfo.InvariantCulture);
-    private double PozycjaX(Punkt p) => Margines + (p.X - MinX) / (MaxX - MinX) * (RozmiarMapy - 2 * Margines);
-    private double PozycjaY(Punkt p) => Margines + (MaxY - p.Y) / (MaxY - MinY) * (RozmiarMapy - 2 * Margines);
-    private Punkt? ZnajdzPunkt(string nazwa) => GeografiaStacje.Punkty.FirstOrDefault(p => p.Nazwa == nazwa);
-    private Punkt AktualnaStacja = GeografiaStacje.Punkty.First(p => p.Nazwa == "Władysławowo");
-    private double GraczX;
-    private double GraczY;
-    private Punkt? PoczatekOdcinka;
-    private Punkt? KoniecOdcinka;
-    protected override void OnInitialized()
-    {
-        GraczX = PozycjaX(AktualnaStacja);
-        GraczY = PozycjaY(AktualnaStacja);
-    }
-    private double PrzesuniecieX => SrodekOkna - GraczX;
-    private double PrzesuniecieY => SrodekOkna - GraczY;
-    private readonly Dictionary<string, double> Kierunki = new() { ["w"] = 270, ["a"] = 180, ["s"] = 90, ["d"] = 0, ["W"] = 270, ["A"] = 180, ["S"] = 90, ["D"] = 0 };
-    private double RoznicaKatow(double a, double b) => Math.Abs((a - b + 540) % 360 - 180);
-    private double Kat(Punkt a, Punkt b)
-    {
-        double dx = PozycjaX(b) - PozycjaX(a);
-        double dy = PozycjaY(b) - PozycjaY(a);
-        double kat = Math.Atan2(dy, dx) * 180 / Math.PI;
-        return (kat + 360) % 360;
-    }
-    private void ObsluzKlawisz(KeyboardEventArgs e)
-    {
-        if (!Kierunki.TryGetValue(e.Key, out double kierunek)) return;
-        Rusz(kierunek);
-    }
-    private void Rusz(double katDocelowy)
-    {
-        double tolerancja = katDocelowy == 270 || katDocelowy == 90 ? TolerancjaGoraDol : TolerancjaLewoPrawo;
-        Punkt? stacja = ZnajdzStacjePodGraczem();
-        if (stacja != null)
-        {
-            AktualnaStacja = stacja;
-            PoczatekOdcinka = null;
-            KoniecOdcinka = null;
-            WybierzOdcinek(stacja, katDocelowy, tolerancja);
-            return;
-        }
-        if (PoczatekOdcinka == null || KoniecOdcinka == null) return;
-        double dx = PozycjaX(KoniecOdcinka) - PozycjaX(PoczatekOdcinka);
-        double dy = PozycjaY(KoniecOdcinka) - PozycjaY(PoczatekOdcinka);
-        double dlugosc = Math.Sqrt(dx * dx + dy * dy);
-        if (dlugosc <= Dokladnosc) return;
-        double katOdcinka = (Math.Atan2(dy, dx) * 180 / Math.PI + 360) % 360;
-        double roznicaPrzod = RoznicaKatow(katOdcinka, katDocelowy);
-        double roznicaTyl = RoznicaKatow((katOdcinka + 180) % 360, katDocelowy);
-        bool doPrzodu = roznicaPrzod <= tolerancja;
-        bool doTylu = roznicaTyl <= tolerancja;
-        if (!doPrzodu && !doTylu) return;
-        if (doPrzodu && doTylu)
-        {
-            if (roznicaPrzod <= roznicaTyl)
-                doTylu = false;
-            else
-                doPrzodu = false;
-        }
-        double znak = doPrzodu ? 1 : -1;
-        double jednostkowyX = dx / dlugosc;
-        double jednostkowyY = dy / dlugosc;
-        double pozostalo = doPrzodu ? dlugosc - Math.Sqrt(Math.Pow(GraczX - PozycjaX(PoczatekOdcinka), 2) + Math.Pow(GraczY - PozycjaY(PoczatekOdcinka), 2)) : Math.Sqrt(Math.Pow(GraczX - PozycjaX(PoczatekOdcinka), 2) + Math.Pow(GraczY - PozycjaY(PoczatekOdcinka), 2));
-        double ruch = Math.Min(Krok, pozostalo);
-        GraczX += znak * jednostkowyX * ruch;
-        GraczY += znak * jednostkowyY * ruch;
-        if (ruch >= pozostalo - Dokladnosc)
-        {
-            Punkt koncowaStacja = doPrzodu ? KoniecOdcinka : PoczatekOdcinka;
-            GraczX = PozycjaX(koncowaStacja);
-            GraczY = PozycjaY(koncowaStacja);
-            AktualnaStacja = koncowaStacja;
-            PoczatekOdcinka = null;
-            KoniecOdcinka = null;
-        }
-    }
-    private Punkt? ZnajdzStacjePodGraczem()
-    {
-        foreach (var punkt in GeografiaStacje.Punkty)
-        {
-            double dx = GraczX - PozycjaX(punkt);
-            double dy = GraczY - PozycjaY(punkt);
-            if (Math.Sqrt(dx * dx + dy * dy) <= BladPolozenia)
-                return punkt;
-        }
-        return null;
-    }
-    private void WybierzOdcinek(Punkt stacja, double katDocelowy, double tolerancja)
-    {
-        Punkt? najlepszy = null;
-        double najmniejszaRoznica = double.MaxValue;
-        foreach (var nazwa in stacja.Sasiedzi)
-        {
-            var sasiad = ZnajdzPunkt(nazwa);
-            if (sasiad == null) continue;
-            double kat = Kat(stacja, sasiad);
-            double roznica = RoznicaKatow(kat, katDocelowy);
-            if (roznica <= tolerancja && roznica < najmniejszaRoznica)
-            {
-                najmniejszaRoznica = roznica;
-                najlepszy = sasiad;
-            }
-        }
-        if (najlepszy == null) return;
-        PoczatekOdcinka = stacja;
-        KoniecOdcinka = najlepszy;
-        double dx = PozycjaX(najlepszy) - GraczX;
-        double dy = PozycjaY(najlepszy) - GraczY;
-        double dlugosc = Math.Sqrt(dx * dx + dy * dy);
-        if (dlugosc <= Dokladnosc) return;
-        double ruch = Math.Min(Krok, dlugosc);
-        GraczX += dx / dlugosc * ruch;
-        GraczY += dy / dlugosc * ruch;
-        if (ruch >= dlugosc - Dokladnosc)
-        {
-            GraczX = PozycjaX(najlepszy);
-            GraczY = PozycjaY(najlepszy);
-            AktualnaStacja = najlepszy;
-            PoczatekOdcinka = null;
-            KoniecOdcinka = null;
-        }
-    }
+    private const double Margines = 5;
+    private double MinX => GeografiaStacje.Punkty.Min(p => p.X);
+    private double MaxX => GeografiaStacje.Punkty.Max(p => p.X);
+    private double MinY => GeografiaStacje.Punkty.Min(p => p.Y);
+    private double MaxY => GeografiaStacje.Punkty.Max(p => p.Y);
+    private double SzerokoscGeograficznaMetry => GeometriaGeografia.MetryWschodZachod(new Punkt("A", MinX, (MinY + MaxY) / 2, []), new Punkt("B", MaxX, (MinY + MaxY) / 2, []));
+    private double WysokoscGeograficznaMetry => (MaxY - MinY) * 111320.0;
+    private double Skala => (RozmiarMapy - 2 * Margines) / Math.Max(SzerokoscGeograficznaMetry, WysokoscGeograficznaMetry);
+    private double SzerokoscMapy => SzerokoscGeograficznaMetry * Skala;
+    private double WysokoscMapy => WysokoscGeograficznaMetry * Skala;
+    private double PrzesuniecieX => (RozmiarMapy - SzerokoscMapy) / 2;
+    private double PrzesuniecieY => (RozmiarMapy - WysokoscMapy) / 2;
+    private double PozycjaX(Punkt punkt) =>PrzesuniecieX + Margines + GeometriaGeografia.MetryWschodZachod(new Punkt("A", MinX, punkt.Y, []), punkt) * Skala;
+    private double PozycjaY(Punkt punkt) =>PrzesuniecieY + Margines + (MaxY - punkt.Y) * 111320.0 * Skala;
+    private static string Format(double wartosc) => wartosc.ToString("0.###", CultureInfo.InvariantCulture);
 }
